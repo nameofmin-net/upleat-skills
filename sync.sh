@@ -17,7 +17,7 @@ for s in "${SKILLS[@]}"; do
   echo "zip  $s"
 done
 
-# 9개 한 번에 받기용 묶음
+# 직접 만든 스킬 전부 받기용 묶음
 rm -f "$REPO/skills/upleat-skills-all.zip"
 zip -qr -X "$REPO/skills/upleat-skills-all.zip" "${SKILLS[@]}" -x "*/.*" -x "*.DS_Store" -x "*/node_modules/*"
 echo "zip  upleat-skills-all"
@@ -28,4 +28,8 @@ for s in insta-form meeting-report persona-lab uxui-playbook video-meeting-repor
 done
 cp ascii-motion/examples/christmas-tree.html "$REPO/examples/ascii-christmas-tree.html"
 cp ascii-motion/examples/horse-gallop.html "$REPO/examples/ascii-horse-gallop.html"
+
+# 표 페이지 다시 만들기 — 사용 기록(마지막 사용·횟수)도 이때 새로 센다
+# 새 스킬을 설치했다면 tools/gen_data.py에 한 줄 추가 (빠진 스킬은 WARN으로 알려줌)
+python3 "$REPO/tools/gen.py" "$REPO"
 echo "done"
