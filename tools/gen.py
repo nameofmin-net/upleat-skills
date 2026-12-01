@@ -68,6 +68,14 @@ def sorted_rows(rows):
     rest = sorted([r for r in rows if r[0][0] == 1], key=lambda r: r[1])
     return [r[2] for r in used + rest]
 
+def zkb(rel):
+    p = os.path.join(REPO, rel)
+    return round(os.path.getsize(p) / 1024) if os.path.exists(p) else None
+def dl(rel, label='zip'):
+    kb = zkb(rel)
+    return f'<a class="dl" href="{rel}" download>{DL_ICON}{label} {kb}KB</a>' if kb else ''
+def src(url, text): return f' <a class="ex" href="{url}" target="_blank" rel="noopener">{esc(text)} ↗</a>'
+def nolic(text='라이선스 미표기'): return f'<span class="muted" title="재배포 허용 여부를 확인할 수 없어 올리지 않았어요">{esc(text)}</span>'
 DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>'
 
 groups = []
@@ -82,37 +90,45 @@ groups.append(('own', '직접 만든 스킬', 'UPLEAT', 'zip을 받아 ~/.claude
 # 2 개별 설치 외부
 rs = []
 for n, d, c in EXT:
-    if c[0] == 'cmd': cell = f'<code class="cmd">{esc(c[1])}</code>'
-    elif c[0] == 'link': cell = f'<a class="ex" href="{c[1]}" target="_blank" rel="noopener">{esc(c[2])} ↗</a>'
-    else: cell = f'<span class="muted">{esc(c[1])}</span>'
+    z = dl(f'skills/ext/{n}.zip')
+    if z:
+        cell = z + (src(c[1], c[2]) if c[0] == 'link' else '')
+    elif c[0] == 'cmd': cell = nolic() + f'<br><code class="cmd">{esc(c[1])}</code>'
+    elif c[0] == 'link': cell = nolic() + src(c[1], c[2])
+    elif n == 'framer-code-components': cell = nolic() + ' <span class="muted">· framer와 함께</span>'
+    else: cell = nolic()
     rs.append(row(n, d, cell))
-groups.append(('ext', '개별 설치한 외부 스킬', 'External', '각 줄의 받는 곳에서 설치', None, sorted_rows(rs)))
+groups.append(('ext', '개별 설치한 외부 스킬', 'External', 'MIT·Apache 라이선스가 확인된 것만 zip으로 올렸어요 (라이선스 파일 포함)', None, sorted_rows(rs)))
 # 3 Figma
-rs = [row(n, d, '<span class="muted">플러그인</span>', prefix='figma:') for n, d in FIGMA]
+rs = [row(n, d, nolic() + src('https://github.com/figma/mcp-server-guide', '원본'), prefix='figma:') for n, d in FIGMA]
 groups.append(('figma', 'Figma 공식 플러그인', 'Plugin', None, '/plugin install figma@claude-plugins-official', sorted_rows(rs)))
 # 4 pixelfx + codex
-rs = [row(n, d, '<span class="muted">플러그인</span>', prefix='pixelfx:') for n, d in PIXELFX]
+rs = [row(n, d, dl('skills/ext/pixelfx.zip') + src('https://github.com/patch-gg/pixelfx', 'GitHub'), prefix='pixelfx:') for n, d in PIXELFX]
 groups.append(('pixelfx', 'pixelfx 플러그인', 'Plugin', None, '/plugin marketplace add patch-gg/pixelfx\n/plugin install pixelfx@pixelfx', sorted_rows(rs)))
-rs = [row(n, d, '<span class="muted">플러그인</span>', prefix='codex:') for n, d in CODEX]
+rs = [row(n, d, '<span class="muted">플러그인 zip에 포함</span>', prefix='codex:') for n, d in CODEX]
+PACK = {'codex': 'skills/ext/codex-plugin.zip', 'blender': 'skills/ext/blender-skills-all.zip', 'own': 'skills/upleat-skills-all.zip'}
 groups.append(('codex', 'Codex 플러그인 (OpenAI)', 'Plugin', None, '/plugin marketplace add openai/codex-plugin-cc\n/plugin install codex@openai-codex', sorted_rows(rs)))
 # 5 Claude 계정
 own_names = {n for n, _ in OWN}
 rs = []
 for n, d in ACCOUNT:
-    r = row(n, d, '<span class="muted">계정 동기화</span>', prefix='anthropic-skills:')
+    if n in own_names: cell = '<span class="muted">위 직접 만든 스킬과 같음</span>'
+    elif n in ('built-in-browser', 'chrome-browser', 'computer-use'): cell = nolic('Anthropic 전용 (All rights reserved)')
+    else: cell = dl(f'skills/ext/{n}.zip') or nolic()
+    r = row(n, d, cell, prefix='anthropic-skills:')
     if n in own_names:  # 같은 이름의 로컬 스킬과 사용 기록이 겹치므로 여기선 표시하지 않음
         r = ((1, '', 0), n, re.sub(r'<td class="us">.*?</td>', '<td class="us"><span class="u none">—</span></td>', r[2]))
     rs.append(r)
 groups.append(('account', 'Claude 계정 스킬', 'claude.ai', 'claude.ai 계정에서 켠 스킬이 Claude Code로 자동 동기화됨', None, sorted_rows(rs)))
 # 6 u-maker
-rs = [row(n, d, '<span class="muted">앱 관리</span>') for n, d in UMAKER]
+rs = [row(n, d, '<span class="muted">앱 전용 · 배포 안 함</span>') for n, d in UMAKER]
 groups.append(('umaker', 'u-maker', 'App', 'u-maker 앱이 설치·관리', None, sorted_rows(rs)))
 # 7 Blender
 bdir = os.path.expanduser('~/.claude/plugins/cache/blender-skills/blender-skills/1.3.0/.claude/skills')
 bnames = sorted(n for n in os.listdir(bdir) if os.path.exists(os.path.join(bdir, n, 'SKILL.md')))
 missing = [n for n in bnames if n not in BLENDER]
 assert not missing, missing
-rs = [row(n, BLENDER[n], '<span class="muted">플러그인</span>', prefix='blender-skills:') for n in bnames]
+rs = [row(n, BLENDER[n], dl(f'skills/ext/blender/{n}.zip'), prefix='blender-skills:') for n in bnames]
 groups.append(('blender', 'Blender 스킬 플러그인', 'Plugin', None, '/plugin marketplace add arjun988/blender-skills\n/plugin install blender-skills@blender-skills', sorted_rows(rs)))
 
 # 목록에 없는 로컬 스킬 경고 (새로 설치한 스킬은 gen_data.py에 추가)
@@ -134,6 +150,8 @@ for gid, title, kind, note, cmd, rows in groups:
         how = f'<span class="how"><code>{esc(cmd).replace(chr(10), "<br>")}</code><button class="copy" type="button" data-copy="{esc(cmd)}">Copy</button></span>'
     elif note:
         how = f'<span class="how note">{esc(note)}</span>'
+    if gid in PACK:
+        how += f'<span class="how pack">{dl(PACK[gid], "전체 zip")}</span>'
     tb.append(f'''<tbody data-g="{gid}">
 <tr class="gh"><th colspan="4" scope="rowgroup"><button class="tg" type="button" aria-expanded="true"><span class="kind">{kind}</span><span class="gt">{esc(title)}</span><span class="gn">{len(rows)}</span><span class="car" aria-hidden="true">−</span></button>{how}</th></tr>
 {chr(10).join(rows)}
