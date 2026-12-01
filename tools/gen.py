@@ -74,6 +74,14 @@ def zkb(rel):
 def dl(rel, label='zip'):
     kb = zkb(rel)
     return f'<a class="dl" href="{rel}" download>{DL_ICON}{label} {kb}KB</a>' if kb else ''
+INT_DIR = os.path.join(os.path.dirname(REPO.rstrip('/')), 'upleat-skills-internal', 'ext')
+INT_URL = 'https://github.com/nameofmin-net/upleat-skills-internal/raw/main/ext'
+LOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+def idl(name, label='내부 zip'):
+    p = os.path.join(INT_DIR, name + '.zip')
+    if not os.path.exists(p): return ''
+    kb = round(os.path.getsize(p) / 1024)
+    return f'<a class="dl lock" href="{INT_URL}/{name}.zip" title="비공개 저장소 — 초대받은 팀원이 GitHub에 로그인한 상태에서만 받아져요">{LOCK_ICON}{label} {kb}KB</a>'
 def src(url, text): return f' <a class="ex" href="{url}" target="_blank" rel="noopener">{esc(text)} ↗</a>'
 def nolic(text='라이선스 미표기'): return f'<span class="muted" title="재배포 허용 여부를 확인할 수 없어 올리지 않았어요">{esc(text)}</span>'
 DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>'
@@ -93,28 +101,29 @@ for n, d, c in EXT:
     z = dl(f'skills/ext/{n}.zip')
     if z:
         cell = z + (src(c[1], c[2]) if c[0] == 'link' else '')
+    elif idl(n):
+        cell = idl(n) + (src(c[1], c[2]) if c[0] == 'link' else '')
     elif c[0] == 'cmd': cell = nolic() + f'<br><code class="cmd">{esc(c[1])}</code>'
     elif c[0] == 'link': cell = nolic() + src(c[1], c[2])
-    elif n == 'framer-code-components': cell = nolic() + ' <span class="muted">· framer와 함께</span>'
     else: cell = nolic()
     rs.append(row(n, d, cell))
-groups.append(('ext', '개별 설치한 외부 스킬', 'External', 'MIT·Apache 라이선스가 확인된 것만 zip으로 올렸어요 (라이선스 파일 포함)', None, sorted_rows(rs)))
+groups.append(('ext', '개별 설치한 외부 스킬', 'External', '파란 버튼은 라이선스가 확인된 공개 파일, 자물쇠 버튼은 팀 내부용 비공개 파일이에요', None, sorted_rows(rs)))
 # 3 Figma
-rs = [row(n, d, nolic() + src('https://github.com/figma/mcp-server-guide', '원본'), prefix='figma:') for n, d in FIGMA]
+rs = [row(n, d, '<span class="muted">플러그인 zip에 포함</span>', prefix='figma:') for n, d in FIGMA]
 groups.append(('figma', 'Figma 공식 플러그인', 'Plugin', None, '/plugin install figma@claude-plugins-official', sorted_rows(rs)))
 # 4 pixelfx + codex
 rs = [row(n, d, dl('skills/ext/pixelfx.zip') + src('https://github.com/patch-gg/pixelfx', 'GitHub'), prefix='pixelfx:') for n, d in PIXELFX]
 groups.append(('pixelfx', 'pixelfx 플러그인', 'Plugin', None, '/plugin marketplace add patch-gg/pixelfx\n/plugin install pixelfx@pixelfx', sorted_rows(rs)))
 rs = [row(n, d, '<span class="muted">플러그인 zip에 포함</span>', prefix='codex:') for n, d in CODEX]
-PACK = {'codex': 'skills/ext/codex-plugin.zip', 'own': 'skills/upleat-skills-all.zip'}
+PACK = {'codex': 'skills/ext/codex-plugin.zip', 'own': 'skills/upleat-skills-all.zip', 'figma': ('int', 'figma-plugin')}
 groups.append(('codex', 'Codex 플러그인 (OpenAI)', 'Plugin', None, '/plugin marketplace add openai/codex-plugin-cc\n/plugin install codex@openai-codex', sorted_rows(rs)))
 # 5 Claude 계정
 own_names = {n for n, _ in OWN}
 rs = []
 for n, d in ACCOUNT:
     if n in own_names: cell = '<span class="muted">위 직접 만든 스킬과 같음</span>'
-    elif n in ('built-in-browser', 'chrome-browser', 'computer-use'): cell = nolic('Anthropic 전용 (All rights reserved)')
-    else: cell = dl(f'skills/ext/{n}.zip') or nolic()
+    elif n in ('built-in-browser', 'chrome-browser', 'computer-use'): cell = '<span class="muted">claude.ai 계정에서 켜기 (Anthropic 전용)</span>'
+    else: cell = dl(f'skills/ext/{n}.zip') or idl(n) or nolic()
     r = row(n, d, cell, prefix='anthropic-skills:')
     if n in own_names:  # 같은 이름의 로컬 스킬과 사용 기록이 겹치므로 여기선 표시하지 않음
         r = ((1, '', 0), n, re.sub(r'<td class="us">.*?</td>', '<td class="us"><span class="u none">—</span></td>', r[2]))
@@ -144,7 +153,9 @@ for gid, title, kind, note, cmd, rows in groups:
     elif note:
         how = f'<span class="how note">{esc(note)}</span>'
     if gid in PACK:
-        how += f'<span class="how pack">{dl(PACK[gid], "전체 zip")}</span>'
+        pk = PACK[gid]
+        btn = idl(pk[1], '전체 zip (내부)') if isinstance(pk, tuple) else dl(pk, '전체 zip')
+        how += f'<span class="how pack">{btn}</span>'
     tb.append(f'''<tbody data-g="{gid}">
 <tr class="gh"><th colspan="4" scope="rowgroup"><button class="tg" type="button" aria-expanded="true"><span class="kind">{kind}</span><span class="gt">{esc(title)}</span><span class="gn">{len(rows)}</span><span class="car" aria-hidden="true">−</span></button>{how}</th></tr>
 {chr(10).join(rows)}

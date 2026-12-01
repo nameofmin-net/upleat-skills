@@ -7,13 +7,15 @@
 | 그룹 | 개수 | 받기 |
 |---|---|---|
 | 직접 만든 스킬 | 8 | `skills/*.zip` |
-| 개별 설치한 외부 스킬 | 19 | impeccable(Apache 2.0)·ip-as-logo(MIT)만 `skills/ext/`. 나머지 17개는 라이선스 미표기라 원본에서 |
-| Figma 공식 플러그인 | 17 | 라이선스 미표기 — `/plugin install figma@claude-plugins-official` |
+| 개별 설치한 외부 스킬 | 19 | impeccable(Apache 2.0)·ip-as-logo(MIT)는 `skills/ext/`, 나머지 17개는 비공개 저장소 🔒 |
+| Figma 공식 플러그인 | 17 | 비공개 저장소 🔒 `figma-plugin.zip` 또는 `/plugin install figma@claude-plugins-official` |
 | pixelfx 플러그인 | 1 | `skills/ext/pixelfx.zip` (MIT) |
 | Codex 플러그인 | 5 | `skills/ext/codex-plugin.zip` (Apache 2.0) |
-| Claude 계정 스킬 | 14 | docx·pdf·pptx·xlsx·skill-creator만 `skills/ext/` (Apache 2.0). 나머지는 Anthropic 전용이거나 라이선스 미표기 |
+| Claude 계정 스킬 | 14 | docx·pdf·pptx·xlsx·skill-creator만 `skills/ext/` (Apache 2.0). 라이선스 미표기 5개는 비공개 저장소 🔒, Anthropic 전용 3개는 claude.ai에서 켜기 |
 
-외부 스킬은 MIT·Apache 2.0처럼 재배포가 허용된 것만, 원본 라이선스 파일을 zip 안에 넣어 올렸습니다. 내용은 수정하지 않았어요.
+외부 스킬은 MIT·Apache 2.0처럼 재배포가 허용된 것만 원본 라이선스 파일과 함께 이 공개 저장소에 올렸습니다.
+🔒 표시는 팀 내부용 비공개 저장소 `nameofmin-net/upleat-skills-internal`의 파일이라, 초대받은 팀원이 GitHub에 로그인한 상태에서만 받아집니다.
+팀원 초대: `gh api -X PUT repos/nameofmin-net/upleat-skills-internal/collaborators/<GitHub아이디> -f permission=pull`
 
 ## 업데이트
 

@@ -32,6 +32,10 @@ cp ascii-motion/examples/horse-gallop.html "$REPO/examples/ascii-horse-gallop.ht
 # 재배포가 허용된 외부 스킬 zip (라이선스 파일 포함)
 "$REPO/tools/build_ext.sh"
 
+# 라이선스 미표기 외부 스킬 — 비공개 저장소(../upleat-skills-internal)에 묶기. 그쪽도 따로 커밋·푸시할 것
+INTERNAL="$REPO/../upleat-skills-internal"
+[ -x "$INTERNAL/build.sh" ] && "$INTERNAL/build.sh"
+
 # 표 페이지 다시 만들기 — 사용 기록(마지막 사용·횟수)도 이때 새로 센다
 # 새 스킬을 설치했다면 tools/gen_data.py에 한 줄 추가 (빠진 스킬은 WARN으로 알려줌)
 python3 "$REPO/tools/gen.py" "$REPO"
