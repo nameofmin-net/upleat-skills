@@ -106,7 +106,7 @@ groups.append(('figma', 'Figma 공식 플러그인', 'Plugin', None, '/plugin in
 rs = [row(n, d, dl('skills/ext/pixelfx.zip') + src('https://github.com/patch-gg/pixelfx', 'GitHub'), prefix='pixelfx:') for n, d in PIXELFX]
 groups.append(('pixelfx', 'pixelfx 플러그인', 'Plugin', None, '/plugin marketplace add patch-gg/pixelfx\n/plugin install pixelfx@pixelfx', sorted_rows(rs)))
 rs = [row(n, d, '<span class="muted">플러그인 zip에 포함</span>', prefix='codex:') for n, d in CODEX]
-PACK = {'codex': 'skills/ext/codex-plugin.zip', 'blender': 'skills/ext/blender-skills-all.zip', 'own': 'skills/upleat-skills-all.zip'}
+PACK = {'codex': 'skills/ext/codex-plugin.zip', 'own': 'skills/upleat-skills-all.zip'}
 groups.append(('codex', 'Codex 플러그인 (OpenAI)', 'Plugin', None, '/plugin marketplace add openai/codex-plugin-cc\n/plugin install codex@openai-codex', sorted_rows(rs)))
 # 5 Claude 계정
 own_names = {n for n, _ in OWN}
@@ -121,15 +121,8 @@ for n, d in ACCOUNT:
     rs.append(r)
 groups.append(('account', 'Claude 계정 스킬', 'claude.ai', 'claude.ai 계정에서 켠 스킬이 Claude Code로 자동 동기화됨', None, sorted_rows(rs)))
 # 6 u-maker
-rs = [row(n, d, '<span class="muted">앱 전용 · 배포 안 함</span>') for n, d in UMAKER]
-groups.append(('umaker', 'u-maker', 'App', 'u-maker 앱이 설치·관리', None, sorted_rows(rs)))
-# 7 Blender
-bdir = os.path.expanduser('~/.claude/plugins/cache/blender-skills/blender-skills/1.3.0/.claude/skills')
-bnames = sorted(n for n in os.listdir(bdir) if os.path.exists(os.path.join(bdir, n, 'SKILL.md')))
-missing = [n for n in bnames if n not in BLENDER]
-assert not missing, missing
-rs = [row(n, BLENDER[n], dl(f'skills/ext/blender/{n}.zip'), prefix='blender-skills:') for n in bnames]
-groups.append(('blender', 'Blender 스킬 플러그인', 'Plugin', None, '/plugin marketplace add arjun988/blender-skills\n/plugin install blender-skills@blender-skills', sorted_rows(rs)))
+# u-maker(um-*)는 사용자 요청으로 목록에서 뺌 (2026-12-01)
+# Blender 스킬 플러그인은 사용자 요청으로 목록에서 뺌 (2026-12-01)
 
 # 목록에 없는 로컬 스킬 경고 (새로 설치한 스킬은 gen_data.py에 추가)
 listed = {n for n, _ in OWN} | {n for n, _, _ in EXT} | {n for n, _ in UMAKER} | {'ppt-to-portfolio'}

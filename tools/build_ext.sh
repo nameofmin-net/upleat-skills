@@ -11,7 +11,7 @@ PC="$HOME/.claude/plugins/cache"
 SYNC=$(ls -d "$SK"/synced/*/ | head -1)
 APACHE="$PC/openai-codex/codex/1.0.6/LICENSE"   # 표준 Apache 2.0 전문
 
-rm -rf "$OUT"; mkdir -p "$OUT/blender"
+rm -rf "$OUT"; mkdir -p "$OUT"
 X=(-x "*/.*" -x "*.DS_Store" -x "*/node_modules/*")
 
 pack() { # pack <원본 폴더> <zip 이름> [라이선스 파일]
@@ -36,15 +36,6 @@ cp "$P/docs/"*.md "$STAGE/pixelfx/docs/"
 # Codex 플러그인 (Apache 2.0 + NOTICE)
 cp -R "$PC/openai-codex/codex/1.0.6" "$STAGE/codex-plugin"   # .claude-plugin 폴더까지 포함
 (cd "$STAGE" && zip -qr -X "$OUT/codex-plugin.zip" codex-plugin -x "*.DS_Store" -x "*/node_modules/*" && rm -rf codex-plugin)
-
-# Blender 스킬 (MIT) — 스킬마다 하나씩 + 전체 묶음
-B="$PC/blender-skills/blender-skills/1.3.0"
-for d in "$B"/.claude/skills/*/; do
-  n=$(basename "$d"); [ -f "$d/SKILL.md" ] || continue
-  pack "$d" "$n" "$B/LICENSE"; mv "$OUT/$n.zip" "$OUT/blender/$n.zip"
-done
-mkdir -p "$STAGE/blender-skills"; cp -R "$B"/.claude/skills/* "$STAGE/blender-skills/"; cp "$B/LICENSE" "$STAGE/blender-skills/LICENSE"
-(cd "$STAGE/blender-skills" && zip -qr -X "$OUT/blender-skills-all.zip" . "${X[@]}")
 
 # Anthropic 스킬 중 Apache 2.0 표시가 있는 것
 for n in docx pdf pptx xlsx skill-creator; do

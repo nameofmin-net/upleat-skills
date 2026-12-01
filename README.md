@@ -1,6 +1,6 @@
 # UPLEAT 스킬 모음
 
-유플리트 Claude Code에 설치된 스킬 188개를 한 표로 정리한 페이지입니다.
+유플리트 Claude Code에 설치된 스킬 64개를 한 표로 정리한 페이지입니다.
 
 **페이지 보기 →** https://nameofmin-net.github.io/upleat-skills/
 
@@ -12,8 +12,6 @@
 | pixelfx 플러그인 | 1 | `skills/ext/pixelfx.zip` (MIT) |
 | Codex 플러그인 | 5 | `skills/ext/codex-plugin.zip` (Apache 2.0) |
 | Claude 계정 스킬 | 14 | docx·pdf·pptx·xlsx·skill-creator만 `skills/ext/` (Apache 2.0). 나머지는 Anthropic 전용이거나 라이선스 미표기 |
-| u-maker | 30 | 앱 전용 — 배포 안 함 |
-| Blender 스킬 플러그인 | 94 | `skills/ext/blender/*.zip`, 전체 `skills/ext/blender-skills-all.zip` (MIT) |
 
 외부 스킬은 MIT·Apache 2.0처럼 재배포가 허용된 것만, 원본 라이선스 파일을 zip 안에 넣어 올렸습니다. 내용은 수정하지 않았어요.
 
