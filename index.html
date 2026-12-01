@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UPLEAT 스킬 모음</title>
-<meta name="description" content="유플리트가 제안·기획·문서·콘텐츠·모션 작업에 쓰는 Claude Code 스킬 9개. 다운로드해서 ~/.claude/skills/ 에 풀면 바로 씁니다.">
+<meta name="description" content="유플리트가 제안·기획·문서·콘텐츠·모션 작업에 쓰는 Claude Code 스킬 8개. 다운로드해서 ~/.claude/skills/ 에 풀면 바로 씁니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23101010%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2215%22 fill=%22white%22 text-anchor=%22middle%22%3EU%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,24 +113,26 @@ img,video{display:block;max-width:100%}
 .chip[aria-pressed="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 .chip[aria-pressed="true"] i{color:inherit;opacity:.6}
 
-/* 스킬 그리드 — Work 그리드 패턴 */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 12px}
-@media (max-width:880px){.grid{grid-template-columns:1fr;gap:56px}}
-.card{display:flex;flex-direction:column;min-width:0;scroll-margin-top:80px}
+/* 스킬 목록 — 가로 배치: 이미지 왼쪽, 설명 오른쪽 */
+.grid{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:40px 0;border-bottom:1px solid var(--line);min-width:0;scroll-margin-top:72px}
 .card[hidden]{display:none}
-.media{position:relative;display:block;aspect-ratio:4/3;background:var(--raise);overflow:hidden}
+.info{display:flex;flex-direction:column;min-width:0}
+@media (max-width:880px){.card{grid-template-columns:1fr;gap:20px;padding:28px 0 32px}}
+.media{position:relative;display:block;aspect-ratio:4/3;background:var(--raise);overflow:hidden;align-self:start}
 .media img.shot{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 a.media:hover img.shot{transform:scale(1.025)}
 .media video{width:100%;height:100%;object-fit:contain}
-.media.night{background:#0B0F18}
+.media.night{background:linear-gradient(180deg,#323A47,#646C7B)}
 .media.paper{background:#E1DED5}
 .tags{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
 .tags span{font-family:var(--display);font-size:11px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--pill-bg);color:var(--pill-ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .tags span.m{font-family:var(--mono)}
-.card-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px}
-.card-title h3{margin:0;font-family:var(--mono);font-weight:500;font-size:17px;color:var(--ink-strong);letter-spacing:-.01em}
+.card-title{display:flex;align-items:baseline;gap:14px}
+.card-title h3{flex:1;margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(19px,1.9vw,24px);color:var(--ink-strong);letter-spacing:-.015em;min-width:0}
 .card-title span{font-family:var(--mono);font-size:11px;color:var(--sub);white-space:nowrap}
-.claim{margin:6px 0 10px;font-size:16px;font-weight:600;color:var(--ink-strong);line-height:1.5}
+.card-title .num{font-size:12px;color:var(--sub2)}
+.claim{margin:10px 0 10px;font-size:17px;font-weight:600;color:var(--ink-strong);line-height:1.5}
 .desc{margin:0 0 18px;font-size:14px;color:var(--body2);line-height:1.75;max-width:44em}
 .spec{margin:0;border-top:1px solid var(--line)}
 .spec div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
@@ -143,7 +145,7 @@ a.media:hover img.shot{transform:scale(1.025)}
 .copy{appearance:none;border:1px solid var(--line-strong);background:transparent;color:var(--sub2);font-family:var(--mono);font-size:11px;height:24px;padding:0 10px;border-radius:999px;cursor:pointer;flex:none}
 .copy:hover{color:var(--ink-strong);border-color:var(--ink-strong)}
 .copy.done{color:var(--accent-ink);border-color:var(--accent-ink)}
-.card .btns{margin-top:auto}
+.card .btns{margin-top:auto;padding-top:4px}
 
 /* portfolio-to-cms 흐름도 */
 .flow{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:48px 32px 32px}
@@ -211,11 +213,11 @@ footer code{font-family:var(--mono)}
   <section class="page-head">
     <h1>Skills</h1>
     <div class="lead">
-      <p>유플리트가 제안·기획·문서·콘텐츠·모션 작업에 실제로 쓰는 Claude Code 스킬 9개입니다.<br>zip을 받아 <code>~/.claude/skills/</code>에 풀면 <code>/스킬명</code>으로 바로 부를 수 있어요.</p>
+      <p>유플리트가 제안·기획·문서·콘텐츠·모션 작업에 실제로 쓰는 Claude Code 스킬 8개입니다.<br>zip을 받아 <code>~/.claude/skills/</code>에 풀면 <code>/스킬명</code>으로 바로 부를 수 있어요.</p>
       <div class="btns">
         <a class="btn solid" href="skills/upleat-skills-all.zip" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
-          9개 한 번에 받기 <span class="k">ZIP 215KB</span>
+          8개 한 번에 받기 <span class="k">ZIP 204KB</span>
         </a>
         <a class="btn" href="#install">설치 방법</a>
       </div>
@@ -223,7 +225,7 @@ footer code{font-family:var(--mono)}
   </section>
 
   <div class="meta-row">
-    <div><b>09</b><span>Skills</span></div>
+    <div><b>08</b><span>Skills</span></div>
     <div><b>04</b><span>Categories</span></div>
     <div><b>03</b><span>Steps to install</span></div>
     <div><b>2026.12</b><span>Last update</span></div>
@@ -243,10 +245,10 @@ footer code{font-family:var(--mono)}
     </div>
 
     <div class="filters" role="group" aria-label="작업 영역 필터">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">All<i>9</i></button>
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All<i>8</i></button>
       <button class="chip" type="button" data-f="plan" aria-pressed="false">Planning<i>2</i></button>
       <button class="chip" type="button" data-f="doc" aria-pressed="false">Docs<i>2</i></button>
-      <button class="chip" type="button" data-f="content" aria-pressed="false">Content<i>3</i></button>
+      <button class="chip" type="button" data-f="content" aria-pressed="false">Content<i>2</i></button>
       <button class="chip" type="button" data-f="motion" aria-pressed="false">Motion<i>2</i></button>
     </div>
 
@@ -258,7 +260,8 @@ footer code{font-family:var(--mono)}
           <div class="tags"><span>Planning</span><span class="m">reference.html</span></div>
           <img class="shot" src="assets/shots/uxui-playbook.jpg" alt="UX/UI 제안서 레퍼런스 화면: 표지와 Executive Summary" loading="lazy" width="1200" height="900">
         </a>
-        <div class="card-title"><h3>/uxui-playbook</h3><span>ZIP 17KB</span></div>
+        <div class="info">
+        <div class="card-title"><span class="num">01</span><h3>/uxui-playbook</h3><span>ZIP 17KB</span></div>
         <p class="claim">RFP를 넣으면 전략 브리핑부터 제안서 초안까지 이어서 씁니다</p>
         <p class="desc">RFP나 프로젝트 브리핑을 읽고 사업의 진짜 목적, 선택받아야 할 이유, 범위 옵션, 선제 리스크를 먼저 정리한 뒤 제안서 초안을 씁니다. 금소법·전자금융거래법·망분리·마이데이터·KWCAG 등 금융·공공 규제 체크포인트 10종이 들어 있어 도메인 검토가 함께 됩니다.</p>
         <dl class="spec">
@@ -271,6 +274,7 @@ footer code{font-family:var(--mono)}
           <a class="btn blue" href="skills/uxui-playbook.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
           <a class="btn" href="examples/uxui-playbook.html" target="_blank" rel="noopener">예시 열기 ↗</a>
         </div>
+        </div>
       </article>
 
       <!-- 2. persona-lab -->
@@ -279,7 +283,8 @@ footer code{font-family:var(--mono)}
           <div class="tags"><span>Planning</span><span class="m">reference.html</span></div>
           <img class="shot" src="assets/shots/persona-lab.jpg" alt="퍼소나 회의 리포트 화면: 결론 헤드라인과 입력 브리핑" loading="lazy" width="1200" height="900">
         </a>
-        <div class="card-title"><h3>/persona-lab</h3><span>ZIP 25KB</span></div>
+        <div class="info">
+        <div class="card-title"><span class="num">02</span><h3>/persona-lab</h3><span>ZIP 25KB</span></div>
         <p class="claim">퍼소나끼리 회의를 붙여 누구의 니즈를 먼저 풀지 판정합니다</p>
         <p class="desc">상황·RFP·개선점을 주면 퍼소나를 여럿 만들고, 각자의 니즈·페인·말과 행동의 차이(Say-Do Gap)·유저 플로우를 그린 뒤 회의를 엽니다. 쟁점 매트릭스와 논리 감사를 거쳐 Key Result와 개선안까지 냅니다. 퍼소나의 근거 자료는 실제 URL로 출처를 남깁니다.</p>
         <dl class="spec">
@@ -293,6 +298,7 @@ footer code{font-family:var(--mono)}
           <a class="btn blue" href="skills/persona-lab.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
           <a class="btn" href="examples/persona-lab.html" target="_blank" rel="noopener">예시 열기 ↗</a>
         </div>
+        </div>
       </article>
 
       <!-- 3. meeting-report -->
@@ -301,7 +307,8 @@ footer code{font-family:var(--mono)}
           <div class="tags"><span>Docs</span><span class="m">가상 회의 샘플</span></div>
           <img class="shot" src="assets/shots/meeting-report.jpg" alt="회의록 화면: 제목, 한 줄 요약, 목차" loading="lazy" width="1200" height="900">
         </a>
-        <div class="card-title"><h3>/meeting-report</h3><span>ZIP 17KB</span></div>
+        <div class="info">
+        <div class="card-title"><span class="num">03</span><h3>/meeting-report</h3><span>ZIP 17KB</span></div>
         <p class="claim">녹취록을 회의에 없던 사람도 읽히는 회의록으로 바꿉니다</p>
         <p class="desc">클로바노트 전사, 화자별 기록, 메모 등 형식과 관계없이 받아 문장 단위까지 모두 읽고 배경·논의·결정·산출물·보류·액션으로 빠짐없이 나눕니다. 화자 표기가 없으면 문맥으로 추정해 표시하고, 스크립트에 없는 내용은 쓰지 않습니다. 원문 대조와 자체 채점 90점을 넘긴 결과만 냅니다.</p>
         <dl class="spec">
@@ -314,6 +321,7 @@ footer code{font-family:var(--mono)}
           <a class="btn blue" href="skills/meeting-report.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
           <a class="btn" href="examples/meeting-report.html" target="_blank" rel="noopener">예시 열기 ↗</a>
         </div>
+        </div>
       </article>
 
       <!-- 4. video-meeting-report -->
@@ -322,7 +330,8 @@ footer code{font-family:var(--mono)}
           <div class="tags"><span>Docs</span><span class="m">가상 타운홀 샘플</span></div>
           <img class="shot" src="assets/shots/video-meeting-report.jpg" alt="영상 분석 리포트 화면: 한 줄 요약, 영상 길이·장면·결정·액션 수치" loading="lazy" width="1200" height="900">
         </a>
-        <div class="card-title"><h3>/video-meeting-report</h3><span>ZIP 15KB</span></div>
+        <div class="info">
+        <div class="card-title"><span class="num">04</span><h3>/video-meeting-report</h3><span>ZIP 15KB</span></div>
         <p class="claim">영상 자막으로 장면별 회의록을 만들고 시점마다 링크를 답니다</p>
         <p class="desc">회의·발표·타운홀·세미나 영상의 자막을 받아 타임라인, 장면별 기록, 결정사항, 액션 아이템, 용어 사전으로 정리합니다. 장면마다 영상의 해당 시점으로 가는 링크가 붙어 있어 필요한 부분만 다시 볼 수 있습니다.</p>
         <dl class="spec">
@@ -335,26 +344,6 @@ footer code{font-family:var(--mono)}
           <a class="btn blue" href="skills/video-meeting-report.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
           <a class="btn" href="examples/video-meeting-report.html" target="_blank" rel="noopener">예시 열기 ↗</a>
         </div>
-      </article>
-
-      <!-- 5. ppt-to-portfolio -->
-      <article class="card" id="ppt-to-portfolio" data-cat="content">
-        <a class="media" href="https://nameofmin-net.github.io/upleat-work/work/2026_KISS_SAFEU.html" target="_blank" rel="noopener" aria-label="work 페이지 형식 예시 열기">
-          <div class="tags"><span>Content</span><span class="m">work 페이지 형식</span></div>
-          <img class="shot" src="assets/shots/ppt-to-portfolio.jpg" alt="upleat.com work 페이지 화면: 2026 국제안전보건전시회 부스 디자인" loading="lazy" width="1200" height="900">
-        </a>
-        <div class="card-title"><h3>/ppt-to-portfolio</h3><span>ZIP 12KB</span></div>
-        <p class="claim">완료보고서를 upleat.com 포트폴리오 페이지로 옮깁니다</p>
-        <p class="desc">완료보고서나 결과물 PPT/PDF를 읽어 Overview · Project Approach · Design Challenge · Design Concept · Outcome 구조로 내용을 뽑고, upleat.com work 페이지 형식의 HTML·CSS 파일 2개를 만듭니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>완료보고서 · 결과물 PPT/PDF</dd></div>
-          <div><dt>Output</dt><dd>work 페이지 HTML + CSS</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md · reference.html · reference.css</dd></div>
-        </dl>
-        <div class="prompt"><code>/ppt-to-portfolio 이 완료보고서로 work 페이지 만들어줘</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/ppt-to-portfolio.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-          <a class="btn" href="https://nameofmin-net.github.io/upleat-work/work/2026_KISS_SAFEU.html" target="_blank" rel="noopener">work 페이지 보기 ↗</a>
         </div>
       </article>
 
@@ -368,7 +357,8 @@ footer code{font-family:var(--mono)}
             <div class="step end"><b>03 FRAMER</b><p>Case Studies 컬렉션 <span class="draft">draft</span><small>게시는 직접 검토한 뒤에</small></p></div>
           </div>
         </div>
-        <div class="card-title"><h3>/portfolio-to-cms</h3><span>ZIP 5KB</span></div>
+        <div class="info">
+        <div class="card-title"><span class="num">05</span><h3>/portfolio-to-cms</h3><span>ZIP 5KB</span></div>
         <p class="claim">포트폴리오 케이스를 Framer CMS에 게시 전 초안으로 올립니다</p>
         <p class="desc">upleat.com 포트폴리오 URL이나 완료보고서 내용을 받아 Framer UPLEAT-20th 프로젝트의 Case Studies 컬렉션 필드에 맞춰 넣고, draft 아이템으로 만듭니다. 작업마다 CMS 스키마를 다시 확인하고, 끝나면 draft 상태를 하나씩 검증합니다.</p>
         <dl class="spec">
@@ -377,9 +367,10 @@ footer code{font-family:var(--mono)}
           <div><dt>Needs</dt><dd>Framer 프로젝트 편집 권한 · @framer/agent</dd></div>
           <div><dt>Files</dt><dd class="m">SKILL.md</dd></div>
         </dl>
-        <div class="prompt"><code>/portfolio-to-cms upleat.com/work/2026_KISS_SAFEU.html CMS에 올려줘</code><button class="copy" type="button">Copy</button></div>
+        <div class="prompt"><code>/portfolio-to-cms upleat.com/work/… 이 케이스 CMS에 올려줘</code><button class="copy" type="button">Copy</button></div>
         <div class="btns">
           <a class="btn blue" href="skills/portfolio-to-cms.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
+        </div>
         </div>
       </article>
 
@@ -389,7 +380,8 @@ footer code{font-family:var(--mono)}
           <div class="tags"><span>Content</span><span class="m">reference.html</span></div>
           <img class="shot" src="assets/shots/insta-form.jpg" alt="유플리트 인스타그램 콘텐츠 폼 화면: 폰 목업 안의 프로필" loading="lazy" width="1200" height="900">
         </a>
-        <div class="card-title"><h3>/insta-form</h3><span>ZIP 10KB</span></div>
+        <div class="info">
+        <div class="card-title"><span class="num">06</span><h3>/insta-form</h3><span>ZIP 10KB</span></div>
         <p class="claim">URL 하나로 인스타그램 캡션과 게시물 미리보기를 만듭니다</p>
         <p class="desc">유플리트 웹사이트·Journal·브런치·외부 기사 URL을 읽고 프로젝트 케이스형, 인사이트 요약형, 공지·채용형 중 맞는 폼을 고릅니다. 그 폼에 맞춰 캡션을 쓰고, 인스타그램 화면처럼 보이는 미리보기 HTML을 만듭니다.</p>
         <dl class="spec">
@@ -403,6 +395,7 @@ footer code{font-family:var(--mono)}
           <a class="btn blue" href="skills/insta-form.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
           <a class="btn" href="examples/insta-form.html" target="_blank" rel="noopener">예시 열기 ↗</a>
         </div>
+        </div>
       </article>
 
       <!-- 8. sketch-to-motion -->
@@ -411,7 +404,8 @@ footer code{font-family:var(--mono)}
           <div class="tags"><span>Motion</span><span class="m">20주년 영상 v2 · 9:16</span></div>
           <video src="assets/motion/sketch-to-motion.mp4" poster="assets/motion/sketch-to-motion.jpg" muted loop playsinline autoplay preload="metadata" aria-label="스케치가 앱 화면과 현장 장면으로 바뀌는 9:16 모션"></video>
         </div>
-        <div class="card-title"><h3>/sketch-to-motion</h3><span>ZIP 69KB</span></div>
+        <div class="info">
+        <div class="card-title"><span class="num">07</span><h3>/sketch-to-motion</h3><span>ZIP 69KB</span></div>
         <p class="claim">스케치·브리프를 렌더된 MP4 영상으로 만듭니다</p>
         <p class="desc">스케치·브리프·레퍼런스 영상(유튜브 링크 포함)을 받아 Remotion으로 9:16 릴스나 16:9 영상(10~30초)을 만듭니다. UI·폰 목업은 GPT 이미지로 생성하고, 비트와 효과음은 ffmpeg로 합성해 장면에 맞춰 놓습니다. 프레임과 파형으로 직접 검수한 뒤 넘깁니다.</p>
         <dl class="spec">
@@ -424,15 +418,17 @@ footer code{font-family:var(--mono)}
         <div class="btns">
           <a class="btn blue" href="skills/sketch-to-motion.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
         </div>
+        </div>
       </article>
 
       <!-- 9. ascii-motion -->
       <article class="card" id="ascii-motion" data-cat="motion">
-        <div class="media night">
-          <div class="tags"><span>Motion</span><span class="m">ASCII 산타 런</span></div>
-          <video src="assets/motion/ascii-motion.mp4" poster="assets/motion/ascii-motion.jpg" muted loop playsinline autoplay preload="metadata" aria-label="글자로만 그린 산타가 달빛 아래를 달리는 모션"></video>
-        </div>
-        <div class="card-title"><h3>/ascii-motion</h3><span>ZIP 45KB</span></div>
+        <a class="media night" href="examples/ascii-christmas-tree.html" target="_blank" rel="noopener" aria-label="ascii-motion 크리스마스 트리 예시 열기">
+          <div class="tags"><span>Motion</span><span class="m">크리스마스 트리 · 9:16</span></div>
+          <video src="assets/motion/ascii-motion.mp4" poster="assets/motion/ascii-motion.jpg" muted loop playsinline autoplay preload="metadata" aria-label="글자로만 그린 크리스마스 트리가 자라나 불이 켜지는 모션"></video>
+        </a>
+        <div class="info">
+        <div class="card-title"><span class="num">08</span><h3>/ascii-motion</h3><span>ZIP 45KB</span></div>
         <p class="claim">글자만으로 그린 세로 모션을 HTML 한 파일로 만듭니다</p>
         <p class="desc">주제 하나를 받아 ASCII 글자로만 그린 10~15초 9:16 모션을 만듭니다. 캔버스와 순수 JS로 그리고 효과음은 Web Audio로 실시간 합성합니다. 엔진은 고정하고 장면만 새로 쓰며, 브라우저 캡처로 "1초 안에 무엇인지 읽히는가"를 확인해 고칩니다.</p>
         <dl class="spec">
@@ -444,8 +440,9 @@ footer code{font-family:var(--mono)}
         <div class="prompt"><code>/ascii-motion 눈 내리는 밤에 썰매가 달리는 장면</code><button class="copy" type="button">Copy</button></div>
         <div class="btns">
           <a class="btn blue" href="skills/ascii-motion.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-          <a class="btn" href="examples/ascii-christmas-tree.html" target="_blank" rel="noopener">트리 ↗</a>
+          <a class="btn" href="examples/ascii-christmas-tree.html" target="_blank" rel="noopener">트리 예시 열기 ↗</a>
           <a class="btn" href="examples/ascii-horse-gallop.html" target="_blank" rel="noopener">달리는 말 ↗</a>
+        </div>
         </div>
       </article>
 
@@ -459,7 +456,7 @@ footer code{font-family:var(--mono)}
     </div>
     <div class="inst-row">
       <h3><span>Download</span>zip 받기</h3>
-      <div class="c"><p>카드의 [Download]를 누르거나, 맨 위 [9개 한 번에 받기]로 전부 받아요.</p></div>
+      <div class="c"><p>카드의 [Download]를 누르거나, 맨 위 [8개 한 번에 받기]로 전부 받아요.</p></div>
       <span class="n">01</span>
     </div>
     <div class="inst-row">

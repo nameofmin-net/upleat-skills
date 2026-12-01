@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 REPO="$PWD"
 SRC="${SKILLS_DIR:-$HOME/.claude/skills}"
 
-SKILLS=(uxui-playbook persona-lab meeting-report video-meeting-report ppt-to-portfolio portfolio-to-cms insta-form sketch-to-motion ascii-motion)
+SKILLS=(uxui-playbook persona-lab meeting-report video-meeting-report portfolio-to-cms insta-form sketch-to-motion ascii-motion)
 
 mkdir -p "$REPO/skills" "$REPO/examples"
 cd "$SRC"

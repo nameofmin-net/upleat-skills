@@ -1,6 +1,6 @@
 # UPLEAT 스킬 모음
 
-유플리트가 제안·기획·문서·콘텐츠·모션 작업에 쓰는 Claude Code 스킬 9개입니다.
+유플리트가 제안·기획·문서·콘텐츠·모션 작업에 쓰는 Claude Code 스킬 8개입니다.
 
 **페이지 보기 →** https://nameofmin-net.github.io/upleat-skills/
 
@@ -10,7 +10,6 @@
 | 제안·기획 | `/persona-lab` | 퍼소나 회의로 니즈 충돌 판정 → Key Result |
 | 회의·문서 | `/meeting-report` | 녹취록 → 회의록 HTML |
 | 회의·문서 | `/video-meeting-report` | 영상 자막 → 장면별 영상 회의록 |
-| 포트폴리오·콘텐츠 | `/ppt-to-portfolio` | 완료보고서 PPT/PDF → upleat.com work 페이지 |
 | 포트폴리오·콘텐츠 | `/portfolio-to-cms` | 포트폴리오 → Framer CMS draft 등록 |
 | 포트폴리오·콘텐츠 | `/insta-form` | URL → 인스타그램 캡션 + 미리보기 |
 | 모션 | `/sketch-to-motion` | 스케치·브리프 → Remotion MP4 |
