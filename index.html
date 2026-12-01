@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UPLEAT 스킬 모음</title>
-<meta name="description" content="유플리트가 제안·기획·문서·콘텐츠·모션 작업에 쓰는 Claude Code 스킬 8개. 다운로드해서 ~/.claude/skills/ 에 풀면 바로 씁니다.">
+<meta name="description" content="유플리트가 최근 한 달 Claude Code에서 실제로 많이 쓴 스킬 모음. 직접 만든 스킬은 zip으로, 외부 스킬은 설치 방법으로 정리했습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23101010%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2215%22 fill=%22white%22 text-anchor=%22middle%22%3EU%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +186,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap
 footer .logo{font-size:14px}
 footer code{font-family:var(--mono)}
 
+/* 사용 기록 · 만든 곳 */
+.card-title .who{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+.use{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-family:var(--mono);font-size:12px;color:var(--sub2)}
+.use b{font-family:var(--display);font-weight:500;font-size:14px;color:var(--ink-strong);margin:0 1px}
+.use i{width:6px;height:6px;border-radius:50%;background:var(--accent-ink);flex:none}
+.media.pixel{background:#0B0A13}
+.media.dark2{background:#0A0A0C}
+.sec-head + .ext{border-top:1px solid var(--line)}
+.ext .src a{color:var(--sub2);border-bottom:1px solid transparent}
+.ext .src a:hover{color:var(--ink-strong);border-color:var(--ink-strong)}
+
 :focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -197,8 +208,8 @@ footer code{font-family:var(--mono)}
     <a class="logo" href="#">U PLEAT</a>
     <nav class="nav" aria-label="섹션">
       <a class="hide-m" href="#skills">Skills</a>
+      <a class="hide-m" href="#archive">Archive</a>
       <a class="hide-m" href="#install">Install</a>
-      <a class="hide-m" href="#external">Others</a>
       <a href="https://github.com/nameofmin-net/upleat-skills" target="_blank" rel="noopener">GitHub</a>
       <button class="theme" id="themeBtn" type="button" aria-label="라이트·다크 전환">
         <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -213,11 +224,11 @@ footer code{font-family:var(--mono)}
   <section class="page-head">
     <h1>Skills</h1>
     <div class="lead">
-      <p>유플리트가 제안·기획·문서·콘텐츠·모션 작업에 실제로 쓰는 Claude Code 스킬 8개입니다.<br>zip을 받아 <code>~/.claude/skills/</code>에 풀면 <code>/스킬명</code>으로 바로 부를 수 있어요.</p>
+      <p>최근 한 달 동안 Claude Code에서 실제로 쓴 스킬을 많이 쓴 순서로 모았어요.<br>유플리트가 만든 스킬은 zip으로 받고, 외부 스킬은 카드에 적힌 방법대로 설치하면 됩니다.</p>
       <div class="btns">
         <a class="btn solid" href="skills/upleat-skills-all.zip" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
-          8개 한 번에 받기 <span class="k">ZIP 204KB</span>
+          직접 만든 스킬 8개 받기 <span class="k">ZIP 204KB</span>
         </a>
         <a class="btn" href="#install">설치 방법</a>
       </div>
@@ -225,132 +236,225 @@ footer code{font-family:var(--mono)}
   </section>
 
   <div class="meta-row">
-    <div><b>08</b><span>Skills</span></div>
-    <div><b>04</b><span>Categories</span></div>
-    <div><b>03</b><span>Steps to install</span></div>
-    <div><b>2026.12</b><span>Last update</span></div>
+    <div><b>09</b><span>In rotation</span></div>
+    <div><b>05</b><span>Made by UPLEAT</span></div>
+    <div><b>04</b><span>External</span></div>
+    <div><b>10.30–12.01</b><span>Tracked</span></div>
   </div>
 
   <section class="start" aria-label="처음 쓰는 분께">
-    <div class="list-row"><span class="lab">Start here 01</span><span class="tt"><a href="#meeting-report">/meeting-report</a><em>녹취록 하나를 회의록으로 정리해 보기</em></span><span class="rt">Docs</span></div>
-    <div class="list-row"><span class="lab">Start here 02</span><span class="tt"><a href="#insta-form">/insta-form</a><em>Journal 글 하나로 인스타 게시물 만들어 보기</em></span><span class="rt">Content</span></div>
-    <div class="list-row"><span class="lab">Start here 03</span><span class="tt"><a href="#persona-lab">/persona-lab</a><em>지난 프로젝트로 퍼소나 회의 열어 보기</em></span><span class="rt">Planning</span></div>
+    <div class="list-row"><span class="lab">Start here 01</span><span class="tt"><a href="#meeting-report">/meeting-report</a><em>녹취록 하나를 회의록으로 정리해 보기</em></span><span class="rt">UPLEAT</span></div>
+    <div class="list-row"><span class="lab">Start here 02</span><span class="tt"><a href="#figma">figma</a><em>피그마 파일에 화면 하나를 말로 만들어 보기</em></span><span class="rt">External</span></div>
+    <div class="list-row"><span class="lab">Start here 03</span><span class="tt"><a href="#ascii-motion">/ascii-motion</a><em>주제 한 줄로 글자 모션 만들어 보기</em></span><span class="rt">UPLEAT</span></div>
     <p class="note">쓰다가 막히거나 헷갈린 곳은 적어 두세요. 스킬을 고칠 때 그 기록을 씁니다.</p>
   </section>
 
   <section id="skills">
     <div class="sec-head">
-      <h2>Library</h2>
-      <p>카드마다 예시 결과물, 부르는 문장, 다운로드가 있어요. 이미지를 누르면 예시 페이지가 열립니다.</p>
+      <h2>In rotation</h2>
+      <p>많이 쓴 순서예요. 사용 횟수는 Claude Code 세션 기록과 슬래시 명령 기록으로 셌어요 (2026.10.30–12.01).</p>
     </div>
 
-    <div class="filters" role="group" aria-label="작업 영역 필터">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">All<i>8</i></button>
-      <button class="chip" type="button" data-f="plan" aria-pressed="false">Planning<i>2</i></button>
-      <button class="chip" type="button" data-f="doc" aria-pressed="false">Docs<i>2</i></button>
-      <button class="chip" type="button" data-f="content" aria-pressed="false">Content<i>2</i></button>
-      <button class="chip" type="button" data-f="motion" aria-pressed="false">Motion<i>2</i></button>
+    <div class="filters" role="group" aria-label="만든 곳 필터">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All<i>9</i></button>
+      <button class="chip" type="button" data-f="own" aria-pressed="false">Made by UPLEAT<i>5</i></button>
+      <button class="chip" type="button" data-f="ext" aria-pressed="false">External<i>4</i></button>
     </div>
 
     <div class="grid">
 
-      <!-- 1. uxui-playbook -->
-      <article class="card" id="uxui-playbook" data-cat="plan">
-        <a class="media" href="examples/uxui-playbook.html" target="_blank" rel="noopener" aria-label="uxui-playbook 예시 열기">
-          <div class="tags"><span>Planning</span><span class="m">reference.html</span></div>
-          <img class="shot" src="assets/shots/uxui-playbook.jpg" alt="UX/UI 제안서 레퍼런스 화면: 표지와 Executive Summary" loading="lazy" width="1200" height="900">
-        </a>
-        <div class="info">
-        <div class="card-title"><span class="num">01</span><h3>/uxui-playbook</h3><span>ZIP 17KB</span></div>
-        <p class="claim">RFP를 넣으면 전략 브리핑부터 제안서 초안까지 이어서 씁니다</p>
-        <p class="desc">RFP나 프로젝트 브리핑을 읽고 사업의 진짜 목적, 선택받아야 할 이유, 범위 옵션, 선제 리스크를 먼저 정리한 뒤 제안서 초안을 씁니다. 금소법·전자금융거래법·망분리·마이데이터·KWCAG 등 금융·공공 규제 체크포인트 10종이 들어 있어 도메인 검토가 함께 됩니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>RFP PDF 또는 프로젝트 브리핑</dd></div>
-          <div><dt>Output</dt><dd>전략 브리핑 + 제안서 초안 HTML</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md · reference.html</dd></div>
-        </dl>
-        <div class="prompt"><code>/uxui-playbook 첨부한 RFP로 제안 준비해줘</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/uxui-playbook.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-          <a class="btn" href="examples/uxui-playbook.html" target="_blank" rel="noopener">예시 열기 ↗</a>
+      <!-- 01 figma -->
+      <article class="card" id="figma" data-cat="ext">
+        <div class="media flow-box">
+          <div class="tags"><span>External</span><span class="m">Figma 공식 플러그인</span></div>
+          <div class="flow" role="img" aria-label="말로 요청하면 피그마 파일 안에서 프레임과 컴포넌트가 만들어지는 흐름">
+            <div class="step"><b>01 REQUEST</b><p>말로 요청<small>"로그인 화면을 우리 컴포넌트로 만들어줘"</small></p></div>
+            <div class="step"><b>02 FIGMA-USE</b><p>파일 안에서 직접 작업<small>프레임 · 오토레이아웃 · 변수 · 컴포넌트</small></p></div>
+            <div class="step end"><b>03 FILE</b><p>디자인 시스템을 쓴 화면 <span class="draft">in file</span><small>뷰포트와 선택은 건드리지 않게</small></p></div>
+          </div>
         </div>
+        <div class="info">
+          <div class="card-title"><span class="num">01</span><h3>figma</h3><span class="who">External</span></div>
+          <p class="use"><i></i>세션 <b>11</b>개 · 마지막 11.30</p>
+          <p class="claim">말로 요청하면 피그마 파일 안에서 화면·컴포넌트·변수를 직접 만듭니다</p>
+          <p class="desc">Figma 공식 플러그인이에요. figma-use로 파일 안의 노드를 만들고 고치며, figma-generate-design은 디자인 시스템의 컴포넌트와 변수를 찾아 화면을 조립합니다. 디자인을 코드로 옮기는 design-to-code, 코드에서 디자인 시스템을 만드는 generate-library도 함께 들어 있어요.</p>
+          <dl class="spec">
+            <div><dt>Includes</dt><dd class="m">figma-use · figma-generate-design · figma-design-to-code · figma-generate-library</dd></div>
+            <div><dt>Install</dt><dd class="m">/plugin install figma@claude-plugins-official</dd></div>
+          </dl>
+          <div class="prompt"><code>이 피그마 파일에 로그인 화면을 우리 디자인 시스템 컴포넌트로 만들어줘</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn" href="https://github.com/anthropics/claude-plugins-official" target="_blank" rel="noopener">플러그인 마켓 ↗</a>
+          </div>
         </div>
       </article>
 
-      <!-- 2. persona-lab -->
-      <article class="card" id="persona-lab" data-cat="plan">
-        <a class="media" href="examples/persona-lab.html" target="_blank" rel="noopener" aria-label="persona-lab 예시 열기">
-          <div class="tags"><span>Planning</span><span class="m">reference.html</span></div>
-          <img class="shot" src="assets/shots/persona-lab.jpg" alt="퍼소나 회의 리포트 화면: 결론 헤드라인과 입력 브리핑" loading="lazy" width="1200" height="900">
+      <!-- 02 framer -->
+      <article class="card" id="framer" data-cat="ext">
+        <a class="media" href="https://www.upleat.com" target="_blank" rel="noopener" aria-label="upleat.com 열기">
+          <div class="tags"><span>External</span><span class="m">upleat.com · Framer</span></div>
+          <img class="shot" src="assets/shots/framer.jpg" alt="upleat.com 첫 화면: THE AX EXPERT INNOVATOR" loading="lazy" width="1200" height="900">
         </a>
         <div class="info">
-        <div class="card-title"><span class="num">02</span><h3>/persona-lab</h3><span>ZIP 25KB</span></div>
-        <p class="claim">퍼소나끼리 회의를 붙여 누구의 니즈를 먼저 풀지 판정합니다</p>
-        <p class="desc">상황·RFP·개선점을 주면 퍼소나를 여럿 만들고, 각자의 니즈·페인·말과 행동의 차이(Say-Do Gap)·유저 플로우를 그린 뒤 회의를 엽니다. 쟁점 매트릭스와 논리 감사를 거쳐 Key Result와 개선안까지 냅니다. 퍼소나의 근거 자료는 실제 URL로 출처를 남깁니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>상황 · RFP · 개선점 · 카테고리</dd></div>
-          <div><dt>Output</dt><dd>퍼소나 회의 리포트 HTML + 채팅 요약</dd></div>
-          <div><dt>Needs</dt><dd>웹 읽기 (출처 확인용)</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md · reference.html</dd></div>
-        </dl>
-        <div class="prompt"><code>/persona-lab 모바일뱅킹 이체 화면 이탈률이 높아. 개선 방향 잡아줘</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/persona-lab.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-          <a class="btn" href="examples/persona-lab.html" target="_blank" rel="noopener">예시 열기 ↗</a>
-        </div>
+          <div class="card-title"><span class="num">02</span><h3>framer</h3><span class="who">External</span></div>
+          <p class="use"><i></i>세션 <b>11</b>개 · 마지막 12.01</p>
+          <p class="claim">Framer 사이트를 Claude Code에서 편집하고 CMS까지 관리합니다</p>
+          <p class="desc">Framer 공식 스킬이에요. 레이아웃과 텍스트·이미지 수정, CMS 컬렉션 관리, 코드 컴포넌트 작성, 게시까지 다룹니다. upleat.com 리뉴얼과 CMS 정리, U NAD 스크롤 스토리 코드 컴포넌트를 이걸로 작업했어요.</p>
+          <dl class="spec">
+            <div><dt>Includes</dt><dd class="m">framer · framer-code-components</dd></div>
+            <div><dt>Install</dt><dd class="m">npx @framer/agent@latest setup</dd></div>
+          </dl>
+          <div class="prompt"><code>Framer upleat 프로젝트에서 Journal 목록 간격 좁혀줘</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn" href="https://www.upleat.com" target="_blank" rel="noopener">upleat.com ↗</a>
+          </div>
         </div>
       </article>
 
-      <!-- 3. meeting-report -->
-      <article class="card" id="meeting-report" data-cat="doc">
+      <!-- 03 pixelfx -->
+      <article class="card" id="pixelfx" data-cat="ext">
+        <div class="media pixel">
+          <div class="tags"><span>External</span><span class="m">절벽 드래곤 파워 스트라이크</span></div>
+          <video src="assets/motion/pixelfx.mp4" poster="assets/motion/pixelfx.jpg" muted loop playsinline autoplay preload="metadata" aria-label="픽셀 기사가 드래곤 머리 위에서 검을 내려치는 이펙트"></video>
+        </div>
+        <div class="info">
+          <div class="card-title"><span class="num">03</span><h3>pixelfx</h3><span class="who">External</span></div>
+          <p class="use"><i></i>세션 <b>3</b>개 · 마지막 11.24</p>
+          <p class="claim">픽셀 아트 이펙트와 스프라이트 애니메이션을 코드로 만듭니다</p>
+          <p class="desc">불·폭발·물·얼음·번개·근접 공격 등 244개 효과를 캐릭터가 직접 연기하는 픽셀 이펙트 라이브러리예요. 색을 바꾸거나 스프라이트 시트로 내보내고, 그리기 → 렌더 → 확인 → 다듬기를 반복해 새 효과도 만듭니다.</p>
+          <dl class="spec">
+            <div><dt>Install</dt><dd class="m">/plugin marketplace add patch-gg/pixelfx<br>/plugin install pixelfx@pixelfx</dd></div>
+          </dl>
+          <div class="prompt"><code>/pixelfx 검을 내려치는 기사에 번개 이펙트 붙여줘</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn" href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 meeting-report -->
+      <article class="card" id="meeting-report" data-cat="own">
         <a class="media" href="examples/meeting-report.html" target="_blank" rel="noopener" aria-label="meeting-report 예시 열기">
-          <div class="tags"><span>Docs</span><span class="m">가상 회의 샘플</span></div>
+          <div class="tags"><span>UPLEAT</span><span class="m">가상 회의 샘플</span></div>
           <img class="shot" src="assets/shots/meeting-report.jpg" alt="회의록 화면: 제목, 한 줄 요약, 목차" loading="lazy" width="1200" height="900">
         </a>
         <div class="info">
-        <div class="card-title"><span class="num">03</span><h3>/meeting-report</h3><span>ZIP 17KB</span></div>
-        <p class="claim">녹취록을 회의에 없던 사람도 읽히는 회의록으로 바꿉니다</p>
-        <p class="desc">클로바노트 전사, 화자별 기록, 메모 등 형식과 관계없이 받아 문장 단위까지 모두 읽고 배경·논의·결정·산출물·보류·액션으로 빠짐없이 나눕니다. 화자 표기가 없으면 문맥으로 추정해 표시하고, 스크립트에 없는 내용은 쓰지 않습니다. 원문 대조와 자체 채점 90점을 넘긴 결과만 냅니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>회의 전사 텍스트 (형식 무관)</dd></div>
-          <div><dt>Output</dt><dd>회의록 HTML 1개</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md · reference.html</dd></div>
-        </dl>
-        <div class="prompt"><code>/meeting-report 이 녹취록 회의록으로 정리해줘</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/meeting-report.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-          <a class="btn" href="examples/meeting-report.html" target="_blank" rel="noopener">예시 열기 ↗</a>
-        </div>
+          <div class="card-title"><span class="num">04</span><h3>/meeting-report</h3><span class="who">UPLEAT</span></div>
+          <p class="use"><i></i>세션 <b>2</b>개 · 마지막 11.27</p>
+          <p class="claim">녹취록을 회의에 없던 사람도 읽히는 회의록으로 바꿉니다</p>
+          <p class="desc">클로바노트 전사, 화자별 기록, 메모 등 형식과 관계없이 받아 문장 단위까지 모두 읽고 배경·논의·결정·산출물·보류·액션으로 빠짐없이 나눕니다. 화자 표기가 없으면 문맥으로 추정해 표시하고, 스크립트에 없는 내용은 쓰지 않습니다. 원문 대조와 자체 채점 90점을 넘긴 결과만 냅니다.</p>
+          <dl class="spec">
+            <div><dt>Input</dt><dd>회의 전사 텍스트 (형식 무관)</dd></div>
+            <div><dt>Output</dt><dd>회의록 HTML 1개</dd></div>
+            <div><dt>Files</dt><dd class="m">SKILL.md · reference.html</dd></div>
+          </dl>
+          <div class="prompt"><code>/meeting-report 이 녹취록 회의록으로 정리해줘</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn blue" href="skills/meeting-report.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download <span class="k">17KB</span></a>
+            <a class="btn" href="examples/meeting-report.html" target="_blank" rel="noopener">예시 열기 ↗</a>
+          </div>
         </div>
       </article>
 
-      <!-- 4. video-meeting-report -->
-      <article class="card" id="video-meeting-report" data-cat="doc">
+      <!-- 05 sketch-to-motion -->
+      <article class="card" id="sketch-to-motion" data-cat="own">
+        <div class="media paper">
+          <div class="tags"><span>UPLEAT</span><span class="m">20주년 영상 v2 · 9:16</span></div>
+          <video src="assets/motion/sketch-to-motion.mp4" poster="assets/motion/sketch-to-motion.jpg" muted loop playsinline autoplay preload="metadata" aria-label="스케치가 앱 화면과 현장 장면으로 바뀌는 9:16 모션"></video>
+        </div>
+        <div class="info">
+          <div class="card-title"><span class="num">05</span><h3>/sketch-to-motion</h3><span class="who">UPLEAT</span></div>
+          <p class="use"><i></i>세션 <b>2</b>개 · 마지막 11.20</p>
+          <p class="claim">스케치·브리프를 렌더된 MP4 영상으로 만듭니다</p>
+          <p class="desc">스케치·브리프·레퍼런스 영상(유튜브 링크 포함)을 받아 Remotion으로 9:16 릴스나 16:9 영상(10~30초)을 만듭니다. UI·폰 목업은 GPT 이미지로 생성하고, 비트와 효과음은 ffmpeg로 합성해 장면에 맞춰 놓습니다. 프레임과 파형으로 직접 검수한 뒤 넘깁니다.</p>
+          <dl class="spec">
+            <div><dt>Input</dt><dd>스케치 · 브리프 · 레퍼런스 영상</dd></div>
+            <div><dt>Output</dt><dd>MP4 (9:16 또는 16:9, 10~30초)</dd></div>
+            <div><dt>Needs</dt><dd>Node.js · Remotion · ffmpeg · Codex 플러그인(이미지 생성)</dd></div>
+            <div><dt>Files</dt><dd class="m">SKILL.md · reference/ · templates/</dd></div>
+          </dl>
+          <div class="prompt"><code>/sketch-to-motion 이 스케치로 15초 릴스 만들어줘</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn blue" href="skills/sketch-to-motion.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download <span class="k">69KB</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 hairline-create -->
+      <article class="card" id="hairline-create" data-cat="ext">
+        <div class="media dark2">
+          <div class="tags"><span>External</span><span class="m">FDE 로봇 피규어</span></div>
+          <img class="shot" src="assets/shots/hairline-create.jpg" alt="라인으로 그린 아이소메트릭 로봇 엔지니어 흉상" loading="lazy" width="1200" height="900">
+        </div>
+        <div class="info">
+          <div class="card-title"><span class="num">06</span><h3>/hairline-create</h3><span class="who">External</span></div>
+          <p class="use"><i></i>세션 <b>2</b>개 · 슬래시 15회 · 마지막 11.03</p>
+          <p class="claim">포인터에 반응하는 아이소메트릭 라인 피규어를 그립니다</p>
+          <p class="desc">둥근 입체를 한 줄 선으로 그린 Hairline 스타일 피규어를 HTML 한 파일로 만듭니다. 엔진은 고정이고 피규어만 새로 쓰며, 포인터를 따라 고개를 돌리거나 부품이 움직입니다. U NAD 4계층·허브 구조, FDE 로봇 일러스트를 이걸로 그렸어요.</p>
+          <dl class="spec">
+            <div><dt>Source</dt><dd class="m">@lucasmarkes/hairline</dd></div>
+          </dl>
+          <div class="prompt"><code>/hairline-create 안전모를 쓴 현장 작업자 흉상</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn" href="https://lucasmarkes.com/lab/hairline" target="_blank" rel="noopener">lucasmarkes.com ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 ascii-motion -->
+      <article class="card" id="ascii-motion" data-cat="own">
+        <a class="media night" href="examples/ascii-christmas-tree.html" target="_blank" rel="noopener" aria-label="ascii-motion 크리스마스 트리 예시 열기">
+          <div class="tags"><span>UPLEAT</span><span class="m">크리스마스 트리 · 9:16</span></div>
+          <video src="assets/motion/ascii-motion.mp4" poster="assets/motion/ascii-motion.jpg" muted loop playsinline autoplay preload="metadata" aria-label="글자로만 그린 크리스마스 트리가 자라나 불이 켜지는 모션"></video>
+        </a>
+        <div class="info">
+          <div class="card-title"><span class="num">07</span><h3>/ascii-motion</h3><span class="who">UPLEAT</span></div>
+          <p class="use"><i></i>세션 <b>1</b>개 · 마지막 12.01</p>
+          <p class="claim">글자만으로 그린 세로 모션을 HTML 한 파일로 만듭니다</p>
+          <p class="desc">주제 하나를 받아 ASCII 글자로만 그린 10~15초 9:16 모션을 만듭니다. 캔버스와 순수 JS로 그리고 효과음은 Web Audio로 실시간 합성합니다. 엔진은 고정하고 장면만 새로 쓰며, 브라우저 캡처로 "1초 안에 무엇인지 읽히는가"를 확인해 고칩니다.</p>
+          <dl class="spec">
+            <div><dt>Input</dt><dd>주제 한 줄</dd></div>
+            <div><dt>Output</dt><dd>재생 가능한 HTML 1개 (효과음 포함)</dd></div>
+            <div><dt>Needs</dt><dd>Playwright (검수용, 선택)</dd></div>
+            <div><dt>Files</dt><dd class="m">SKILL.md · engine.html · recipes.md · sound.md · examples/</dd></div>
+          </dl>
+          <div class="prompt"><code>/ascii-motion 눈 내리는 밤에 썰매가 달리는 장면</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn blue" href="skills/ascii-motion.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download <span class="k">45KB</span></a>
+            <a class="btn" href="examples/ascii-christmas-tree.html" target="_blank" rel="noopener">트리 예시 열기 ↗</a>
+            <a class="btn" href="examples/ascii-horse-gallop.html" target="_blank" rel="noopener">달리는 말 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 video-meeting-report -->
+      <article class="card" id="video-meeting-report" data-cat="own">
         <a class="media" href="examples/video-meeting-report.html" target="_blank" rel="noopener" aria-label="video-meeting-report 예시 열기">
-          <div class="tags"><span>Docs</span><span class="m">가상 타운홀 샘플</span></div>
+          <div class="tags"><span>UPLEAT</span><span class="m">가상 타운홀 샘플</span></div>
           <img class="shot" src="assets/shots/video-meeting-report.jpg" alt="영상 분석 리포트 화면: 한 줄 요약, 영상 길이·장면·결정·액션 수치" loading="lazy" width="1200" height="900">
         </a>
         <div class="info">
-        <div class="card-title"><span class="num">04</span><h3>/video-meeting-report</h3><span>ZIP 15KB</span></div>
-        <p class="claim">영상 자막으로 장면별 회의록을 만들고 시점마다 링크를 답니다</p>
-        <p class="desc">회의·발표·타운홀·세미나 영상의 자막을 받아 타임라인, 장면별 기록, 결정사항, 액션 아이템, 용어 사전으로 정리합니다. 장면마다 영상의 해당 시점으로 가는 링크가 붙어 있어 필요한 부분만 다시 볼 수 있습니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>영상 링크 + 자막(스크립트) 텍스트</dd></div>
-          <div><dt>Output</dt><dd>영상 분석 리포트 HTML</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md · reference.html</dd></div>
-        </dl>
-        <div class="prompt"><code>/video-meeting-report 이 타운홀 영상 회의록으로 만들어줘 (링크 + 자막 첨부)</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/video-meeting-report.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-          <a class="btn" href="examples/video-meeting-report.html" target="_blank" rel="noopener">예시 열기 ↗</a>
-        </div>
+          <div class="card-title"><span class="num">08</span><h3>/video-meeting-report</h3><span class="who">UPLEAT</span></div>
+          <p class="use"><i></i>세션 <b>1</b>개 · 마지막 11.17</p>
+          <p class="claim">영상 자막으로 장면별 회의록을 만들고 시점마다 링크를 답니다</p>
+          <p class="desc">회의·발표·타운홀·세미나 영상의 자막을 받아 타임라인, 장면별 기록, 결정사항, 액션 아이템, 용어 사전으로 정리합니다. 장면마다 영상의 해당 시점으로 가는 링크가 붙어 있어 필요한 부분만 다시 볼 수 있습니다.</p>
+          <dl class="spec">
+            <div><dt>Input</dt><dd>영상 링크 + 자막(스크립트) 텍스트</dd></div>
+            <div><dt>Output</dt><dd>영상 분석 리포트 HTML</dd></div>
+            <div><dt>Files</dt><dd class="m">SKILL.md · reference.html</dd></div>
+          </dl>
+          <div class="prompt"><code>/video-meeting-report 이 타운홀 영상 회의록으로 만들어줘 (링크 + 자막 첨부)</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn blue" href="skills/video-meeting-report.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download <span class="k">15KB</span></a>
+            <a class="btn" href="examples/video-meeting-report.html" target="_blank" rel="noopener">예시 열기 ↗</a>
+          </div>
         </div>
       </article>
 
-      <!-- 6. portfolio-to-cms -->
-      <article class="card" id="portfolio-to-cms" data-cat="content">
+      <!-- 09 portfolio-to-cms -->
+      <article class="card" id="portfolio-to-cms" data-cat="own">
         <div class="media flow-box">
-          <div class="tags"><span>Content</span><span class="m">흐름</span></div>
+          <div class="tags"><span>UPLEAT</span><span class="m">흐름</span></div>
           <div class="flow" role="img" aria-label="포트폴리오 URL을 읽어 필드를 매핑하고 Framer CMS에 draft로 등록하는 흐름">
             <div class="step"><b>01 INPUT</b><p>upleat.com 포트폴리오 URL<small>또는 완료보고서 내용</small></p></div>
             <div class="step"><b>02 MAP</b><p>CMS 필드에 맞춰 넣기<small>제목 · 클라이언트 · 연도 · 카테고리 · 본문 · 썸네일</small></p></div>
@@ -358,105 +462,44 @@ footer code{font-family:var(--mono)}
           </div>
         </div>
         <div class="info">
-        <div class="card-title"><span class="num">05</span><h3>/portfolio-to-cms</h3><span>ZIP 5KB</span></div>
-        <p class="claim">포트폴리오 케이스를 Framer CMS에 게시 전 초안으로 올립니다</p>
-        <p class="desc">upleat.com 포트폴리오 URL이나 완료보고서 내용을 받아 Framer UPLEAT-20th 프로젝트의 Case Studies 컬렉션 필드에 맞춰 넣고, draft 아이템으로 만듭니다. 작업마다 CMS 스키마를 다시 확인하고, 끝나면 draft 상태를 하나씩 검증합니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>upleat.com/work URL 또는 케이스 내용</dd></div>
-          <div><dt>Output</dt><dd>Framer CMS draft 아이템</dd></div>
-          <div><dt>Needs</dt><dd>Framer 프로젝트 편집 권한 · @framer/agent</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md</dd></div>
-        </dl>
-        <div class="prompt"><code>/portfolio-to-cms upleat.com/work/… 이 케이스 CMS에 올려줘</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/portfolio-to-cms.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-        </div>
-        </div>
-      </article>
-
-      <!-- 7. insta-form -->
-      <article class="card" id="insta-form" data-cat="content">
-        <a class="media" href="examples/insta-form.html" target="_blank" rel="noopener" aria-label="insta-form 예시 열기">
-          <div class="tags"><span>Content</span><span class="m">reference.html</span></div>
-          <img class="shot" src="assets/shots/insta-form.jpg" alt="유플리트 인스타그램 콘텐츠 폼 화면: 폰 목업 안의 프로필" loading="lazy" width="1200" height="900">
-        </a>
-        <div class="info">
-        <div class="card-title"><span class="num">06</span><h3>/insta-form</h3><span>ZIP 10KB</span></div>
-        <p class="claim">URL 하나로 인스타그램 캡션과 게시물 미리보기를 만듭니다</p>
-        <p class="desc">유플리트 웹사이트·Journal·브런치·외부 기사 URL을 읽고 프로젝트 케이스형, 인사이트 요약형, 공지·채용형 중 맞는 폼을 고릅니다. 그 폼에 맞춰 캡션을 쓰고, 인스타그램 화면처럼 보이는 미리보기 HTML을 만듭니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>콘텐츠 URL</dd></div>
-          <div><dt>Output</dt><dd>캡션 + 미리보기 HTML</dd></div>
-          <div><dt>Needs</dt><dd>웹 읽기</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md · reference.html</dd></div>
-        </dl>
-        <div class="prompt"><code>/insta-form https://… 이 글 인스타로 만들어줘</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/insta-form.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-          <a class="btn" href="examples/insta-form.html" target="_blank" rel="noopener">예시 열기 ↗</a>
-        </div>
-        </div>
-      </article>
-
-      <!-- 8. sketch-to-motion -->
-      <article class="card" id="sketch-to-motion" data-cat="motion">
-        <div class="media paper">
-          <div class="tags"><span>Motion</span><span class="m">20주년 영상 v2 · 9:16</span></div>
-          <video src="assets/motion/sketch-to-motion.mp4" poster="assets/motion/sketch-to-motion.jpg" muted loop playsinline autoplay preload="metadata" aria-label="스케치가 앱 화면과 현장 장면으로 바뀌는 9:16 모션"></video>
-        </div>
-        <div class="info">
-        <div class="card-title"><span class="num">07</span><h3>/sketch-to-motion</h3><span>ZIP 69KB</span></div>
-        <p class="claim">스케치·브리프를 렌더된 MP4 영상으로 만듭니다</p>
-        <p class="desc">스케치·브리프·레퍼런스 영상(유튜브 링크 포함)을 받아 Remotion으로 9:16 릴스나 16:9 영상(10~30초)을 만듭니다. UI·폰 목업은 GPT 이미지로 생성하고, 비트와 효과음은 ffmpeg로 합성해 장면에 맞춰 놓습니다. 프레임과 파형으로 직접 검수한 뒤 넘깁니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>스케치 · 브리프 · 레퍼런스 영상</dd></div>
-          <div><dt>Output</dt><dd>MP4 (9:16 또는 16:9, 10~30초)</dd></div>
-          <div><dt>Needs</dt><dd>Node.js · Remotion · ffmpeg · Codex 플러그인(이미지 생성)</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md · reference/ · templates/</dd></div>
-        </dl>
-        <div class="prompt"><code>/sketch-to-motion 이 스케치로 15초 릴스 만들어줘</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/sketch-to-motion.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-        </div>
-        </div>
-      </article>
-
-      <!-- 9. ascii-motion -->
-      <article class="card" id="ascii-motion" data-cat="motion">
-        <a class="media night" href="examples/ascii-christmas-tree.html" target="_blank" rel="noopener" aria-label="ascii-motion 크리스마스 트리 예시 열기">
-          <div class="tags"><span>Motion</span><span class="m">크리스마스 트리 · 9:16</span></div>
-          <video src="assets/motion/ascii-motion.mp4" poster="assets/motion/ascii-motion.jpg" muted loop playsinline autoplay preload="metadata" aria-label="글자로만 그린 크리스마스 트리가 자라나 불이 켜지는 모션"></video>
-        </a>
-        <div class="info">
-        <div class="card-title"><span class="num">08</span><h3>/ascii-motion</h3><span>ZIP 45KB</span></div>
-        <p class="claim">글자만으로 그린 세로 모션을 HTML 한 파일로 만듭니다</p>
-        <p class="desc">주제 하나를 받아 ASCII 글자로만 그린 10~15초 9:16 모션을 만듭니다. 캔버스와 순수 JS로 그리고 효과음은 Web Audio로 실시간 합성합니다. 엔진은 고정하고 장면만 새로 쓰며, 브라우저 캡처로 "1초 안에 무엇인지 읽히는가"를 확인해 고칩니다.</p>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>주제 한 줄</dd></div>
-          <div><dt>Output</dt><dd>재생 가능한 HTML 1개 (효과음 포함)</dd></div>
-          <div><dt>Needs</dt><dd>Playwright (검수용, 선택)</dd></div>
-          <div><dt>Files</dt><dd class="m">SKILL.md · engine.html · recipes.md · sound.md · examples/</dd></div>
-        </dl>
-        <div class="prompt"><code>/ascii-motion 눈 내리는 밤에 썰매가 달리는 장면</code><button class="copy" type="button">Copy</button></div>
-        <div class="btns">
-          <a class="btn blue" href="skills/ascii-motion.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</a>
-          <a class="btn" href="examples/ascii-christmas-tree.html" target="_blank" rel="noopener">트리 예시 열기 ↗</a>
-          <a class="btn" href="examples/ascii-horse-gallop.html" target="_blank" rel="noopener">달리는 말 ↗</a>
-        </div>
+          <div class="card-title"><span class="num">09</span><h3>/portfolio-to-cms</h3><span class="who">UPLEAT</span></div>
+          <p class="use"><i></i>세션 <b>1</b>개 · 마지막 11.02</p>
+          <p class="claim">포트폴리오 케이스를 Framer CMS에 게시 전 초안으로 올립니다</p>
+          <p class="desc">upleat.com 포트폴리오 URL이나 완료보고서 내용을 받아 Framer UPLEAT-20th 프로젝트의 Case Studies 컬렉션 필드에 맞춰 넣고, draft 아이템으로 만듭니다. 작업마다 CMS 스키마를 다시 확인하고, 끝나면 draft 상태를 하나씩 검증합니다.</p>
+          <dl class="spec">
+            <div><dt>Input</dt><dd>upleat.com/work URL 또는 케이스 내용</dd></div>
+            <div><dt>Output</dt><dd>Framer CMS draft 아이템</dd></div>
+            <div><dt>Needs</dt><dd>Framer 프로젝트 편집 권한 · framer 스킬(02번)</dd></div>
+            <div><dt>Files</dt><dd class="m">SKILL.md</dd></div>
+          </dl>
+          <div class="prompt"><code>/portfolio-to-cms upleat.com/work/… 이 케이스 CMS에 올려줘</code><button class="copy" type="button">Copy</button></div>
+          <div class="btns">
+            <a class="btn blue" href="skills/portfolio-to-cms.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download <span class="k">5KB</span></a>
+          </div>
         </div>
       </article>
 
     </div>
   </section>
 
+  <section id="archive">
+    <div class="sec-head">
+      <h2>Archive</h2>
+      <p>최근 한 달에는 안 썼지만 직접 만든 스킬이라 받아 둘 수 있어요. 위의 [8개 받기]에도 들어 있습니다.</p>
+    </div>
+    <div class="ext"><span class="lab">마지막 08.31</span><div><h3>/persona-lab</h3><p>퍼소나끼리 회의를 붙여 니즈 충돌을 판정하고 Key Result까지 냅니다.</p></div><span class="src"><a href="skills/persona-lab.zip" download>Download 25KB ↓</a> · <a href="examples/persona-lab.html" target="_blank" rel="noopener">예시 ↗</a></span></div>
+    <div class="ext"><span class="lab">마지막 08.11</span><div><h3>/uxui-playbook</h3><p>RFP를 넣으면 전략 브리핑부터 제안서 초안까지 이어서 씁니다.</p></div><span class="src"><a href="skills/uxui-playbook.zip" download>Download 17KB ↓</a> · <a href="examples/uxui-playbook.html" target="_blank" rel="noopener">예시 ↗</a></span></div>
+    <div class="ext"><span class="lab">최근 기록 없음</span><div><h3>/insta-form</h3><p>URL 하나로 인스타그램 캡션과 게시물 미리보기를 만듭니다.</p></div><span class="src"><a href="skills/insta-form.zip" download>Download 10KB ↓</a> · <a href="examples/insta-form.html" target="_blank" rel="noopener">예시 ↗</a></span></div>
+  </section>
+
   <section id="install">
     <div class="sec-head">
       <h2>Install</h2>
-      <p>Claude Code가 설치돼 있다면 3단계면 끝나요.</p>
+      <p>유플리트 스킬은 zip을 풀면 되고, 외부 스킬은 카드의 Install 줄에 적힌 명령을 Claude Code에서 실행하면 돼요.</p>
     </div>
     <div class="inst-row">
       <h3><span>Download</span>zip 받기</h3>
-      <div class="c"><p>카드의 [Download]를 누르거나, 맨 위 [8개 한 번에 받기]로 전부 받아요.</p></div>
+      <div class="c"><p>카드의 [Download]를 누르거나, 맨 위 [직접 만든 스킬 8개 받기]로 전부 받아요.</p></div>
       <span class="n">01</span>
     </div>
     <div class="inst-row">
@@ -482,13 +525,11 @@ unzip ~/Downloads/upleat-skills-all.zip -d ~/.claude/skills/</pre>
   <section id="external">
     <div class="sec-head">
       <h2>Others</h2>
-      <p>함께 쓰는 외부 스킬이에요. 다른 곳에서 만든 거라 여기서는 배포하지 않고, 받는 곳만 적어 둡니다.</p>
+      <p>가끔 쓰는 외부 스킬이에요. 다른 곳에서 만든 거라 받는 곳만 적어 둡니다.</p>
     </div>
-    <div class="ext"><span class="lab">Design</span><div><h3>impeccable</h3><p>UI 진단과 다듬기. audit · critique · polish · bolder 같은 명령으로 화면을 손봅니다.</p></div><a class="src" href="https://impeccable.style" target="_blank" rel="noopener">impeccable.style ↗</a></div>
-    <div class="ext"><span class="lab">Illustration</span><div><h3>hairline-create</h3><p>포인터에 반응하는 아이소메트릭 라인 피규어를 HTML 한 파일로 그립니다.</p></div><a class="src" href="https://lucasmarkes.com/lab/hairline" target="_blank" rel="noopener">lucasmarkes.com ↗</a></div>
-    <div class="ext"><span class="lab">Branding</span><div><h3>ip-as-logo</h3><p>단순하고 귀여운 캐릭터형 로고 이미지를 방향 3개, 후보 6개로 제안합니다.</p></div><a class="src" href="https://ipaslogo.com" target="_blank" rel="noopener">ipaslogo.com ↗</a></div>
-    <div class="ext"><span class="lab">Website</span><div><h3>framer · framer-code-components</h3><p>Framer 공식. 페이지 편집, CMS, 코드 컴포넌트를 Claude Code에서 다룹니다.</p></div><span class="src">npx @framer/agent setup</span></div>
-    <div class="ext"><span class="lab">Design</span><div><h3>figma (공식 플러그인)</h3><p>figma-use, figma-generate-design 등. 디자인 읽기·쓰기와 디자인 시스템 작업.</p></div><span class="src">Claude Code 플러그인</span></div>
+    <div class="ext"><span class="lab">마지막 11.26</span><div><h3>impeccable</h3><p>UI 진단과 다듬기. audit · critique · polish · bolder 같은 명령으로 화면을 손봅니다.</p></div><a class="src" href="https://impeccable.style" target="_blank" rel="noopener">impeccable.style ↗</a></div>
+    <div class="ext"><span class="lab">이미지 생성</span><div><h3>codex (OpenAI 플러그인)</h3><p>Claude Code 안에서 GPT를 부릅니다. sketch-to-motion의 목업 이미지를 이걸로 만들어요.</p></div><span class="src">/plugin marketplace add openai/codex-plugin-cc</span></div>
+    <div class="ext"><span class="lab">마지막 08.20</span><div><h3>ip-as-logo</h3><p>단순하고 귀여운 캐릭터형 로고 이미지를 방향 3개, 후보 6개로 제안합니다.</p></div><a class="src" href="https://ipaslogo.com" target="_blank" rel="noopener">ipaslogo.com ↗</a></div>
     <div class="ext"><span class="lab">Frontend</span><div><h3>디자인 취향 스킬 묶음</h3><p>design-taste-frontend, high-end-visual-design, minimalist-ui, redesign-existing-projects 등 화면 스타일 가이드 11종.</p></div><span class="src">외부 배포</span></div>
   </section>
 

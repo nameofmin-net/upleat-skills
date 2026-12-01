@@ -1,19 +1,24 @@
 # UPLEAT 스킬 모음
 
-유플리트가 제안·기획·문서·콘텐츠·모션 작업에 쓰는 Claude Code 스킬 8개입니다.
+유플리트가 최근 한 달(2026.10.30–12.01) Claude Code에서 실제로 많이 쓴 스킬 모음입니다.
 
 **페이지 보기 →** https://nameofmin-net.github.io/upleat-skills/
 
-| 영역 | 스킬 | 하는 일 |
-|---|---|---|
-| 제안·기획 | `/uxui-playbook` | RFP → 전략 브리핑 + 제안서 초안 |
-| 제안·기획 | `/persona-lab` | 퍼소나 회의로 니즈 충돌 판정 → Key Result |
-| 회의·문서 | `/meeting-report` | 녹취록 → 회의록 HTML |
-| 회의·문서 | `/video-meeting-report` | 영상 자막 → 장면별 영상 회의록 |
-| 포트폴리오·콘텐츠 | `/portfolio-to-cms` | 포트폴리오 → Framer CMS draft 등록 |
-| 포트폴리오·콘텐츠 | `/insta-form` | URL → 인스타그램 캡션 + 미리보기 |
-| 모션 | `/sketch-to-motion` | 스케치·브리프 → Remotion MP4 |
-| 모션 | `/ascii-motion` | 주제 → 글자로 그린 9:16 모션 HTML |
+| # | 스킬 | 만든 곳 | 사용 (세션 · 마지막) |
+|---|---|---|---|
+| 01 | figma (공식 플러그인) | External | 11 · 11.30 |
+| 02 | framer | External | 11 · 12.01 |
+| 03 | pixelfx | External | 3 · 11.24 |
+| 04 | `/meeting-report` | UPLEAT | 2 · 11.27 |
+| 05 | `/sketch-to-motion` | UPLEAT | 2 · 11.20 |
+| 06 | `/hairline-create` | External | 2 · 11.03 |
+| 07 | `/ascii-motion` | UPLEAT | 1 · 12.01 |
+| 08 | `/video-meeting-report` | UPLEAT | 1 · 11.17 |
+| 09 | `/portfolio-to-cms` | UPLEAT | 1 · 11.02 |
+
+Archive(최근 미사용, zip 제공): `/persona-lab`, `/uxui-playbook`, `/insta-form`
+
+외부 스킬은 재배포하지 않고 설치 방법만 적어 둡니다. `skills/`에는 유플리트가 만든 스킬 8개만 들어 있어요.
 
 ## 설치
 
