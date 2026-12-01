@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX/UI 제안서 — 레퍼런스 디자인</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ===== 제안서 디자인 시스템 — 이 style 블록을 그대로 복사해 사용 =====
+   핵심 팔레트: #0A1628(제목) #2D3748(본문) #718096(보조) #1A56DB(강조) #EBF2FE(강조 틴트)
+               #F7F8FA #F2F4F6(박스) #E2E8F0(보더)
+   허용 확장 팔레트:
+               warn: #FFFBF5 #FEEBC8 #DD6B20 / point: #F0FFF4 #C6F6D5 #276749
+               phase: #EBF2FE(기획) #F0FFF4(디자인) #FFF5F5(검토/리스크)
+               배지: #1A56DB #276749 #C05621 #553C9A (+각 틴트)
+   금지: 새로운 색상 신규 도입. 요소 좌측에만 색 칠한 border-left 장식 띠.
+         .tline의 세로선은 구조선 — 색 변경 금지. */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:#fff; color:#2D3748; font-size:16px; line-height:1.8;
+  -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word; }
+.wrap { max-width:1100px; margin:0 auto; padding:64px 24px 110px; }
+a { color:#1A56DB; }
+
+/* ---- Header ---- */
+.eyebrow { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.04em;
+  color:#1A56DB; background:#EBF2FE; padding:6px 13px; border-radius:999px; margin-bottom:20px; }
+h1 { font-size:32px; font-weight:800; color:#0A1628; line-height:1.34; margin-bottom:14px; letter-spacing:-.02em; }
+.meta { font-size:15px; color:#718096; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+.meta .sep { color:#CBD5E0; }
+.meta .badge { display:inline-block; font-size:12px; font-weight:700; color:#fff;
+  padding:3px 10px; border-radius:6px; }
+.badge-draft { background:#718096; }
+.badge-final { background:#0A1628; }
+.badge-confid { background:#C05621; }
+
+/* ---- Headings ---- */
+h2 { font-size:24px; font-weight:800; color:#0A1628; margin:64px 0 18px; padding-bottom:13px;
+  border-bottom:2px solid #E2E8F0; letter-spacing:-.01em; scroll-margin-top:20px; }
+h2 .num { color:#1A56DB; font-weight:800; margin-right:10px; }
+h3 { font-size:18px; font-weight:700; color:#0A1628; margin:36px 0 12px; }
+h4 { font-size:16px; font-weight:700; color:#2D3748; margin:22px 0 8px; }
+p { margin-bottom:17px; }
+strong { color:#0A1628; font-weight:700; }
+.lead { font-size:16.5px; color:#2D3748; }
+
+/* ---- Strategy Briefing (전략 브리핑) ---- */
+.brief-box { background:#0A1628; border-radius:16px; padding:32px 36px; margin:28px 0 12px; color:#fff; }
+.brief-box .brief-label { font-size:12px; font-weight:700; letter-spacing:.1em; color:#718096; margin-bottom:20px; }
+.brief-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.brief-item { background:rgba(255,255,255,.06); border-radius:12px; padding:20px 22px; }
+.brief-item .bi-label { font-size:12px; font-weight:700; color:#1A56DB; letter-spacing:.05em; margin-bottom:8px; }
+.brief-item .bi-val { font-size:15px; color:#E2E8F0; line-height:1.65; }
+.brief-item.span2 { grid-column:1/-1; }
+.brief-item .risk-tag { display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px;
+  border-radius:999px; background:#DD6B20; color:#fff; margin-right:6px; margin-bottom:4px; }
+
+/* ---- Option Cards (범위 3-옵션) ---- */
+.opt-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:22px 0; }
+.opt { border:1.5px solid #E2E8F0; border-radius:14px; padding:22px 20px; background:#fff; }
+.opt.recommended { border-color:#1A56DB; background:#EBF2FE; }
+.opt .opt-label { font-size:11px; font-weight:800; letter-spacing:.08em; color:#718096; margin-bottom:10px; }
+.opt.recommended .opt-label { color:#1A56DB; }
+.opt .opt-name { font-size:17px; font-weight:800; color:#0A1628; margin-bottom:8px; }
+.opt .opt-desc { font-size:14px; color:#718096; line-height:1.6; margin-bottom:14px; }
+.opt .opt-meta { display:flex; flex-direction:column; gap:5px; }
+.opt .opt-row { font-size:13px; color:#2D3748; }
+.opt .opt-row span { font-weight:700; color:#0A1628; }
+.opt .rec-badge { font-size:11px; font-weight:800; color:#fff; background:#1A56DB;
+  padding:2px 9px; border-radius:999px; display:inline-block; margin-top:10px; }
+
+/* ---- Phase Timeline ---- */
+.phase-wrap { margin:24px 0; }
+.phase-item { display:flex; gap:0; margin-bottom:4px; }
+.phase-num { flex:0 0 32px; height:32px; border-radius:10px; background:#0A1628; color:#fff;
+  font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-right:14px; margin-top:2px; }
+.phase-body { flex:1; }
+.phase-name { font-size:15.5px; font-weight:700; color:#0A1628; }
+.phase-detail { font-size:14px; color:#718096; line-height:1.6; margin-top:2px; }
+.phase-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; margin-bottom:14px; }
+.phase-tag { font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; }
+.pt-plan { background:#EBF2FE; color:#1A56DB; }
+.pt-design { background:#F0FFF4; color:#276749; }
+.pt-review { background:#FFF5F5; color:#C05621; }
+.pt-build { background:#F7F8FA; color:#2D3748; }
+
+/* ---- Deliverables Table ---- */
+.tbl-wrap { overflow-x:auto; }
+.dtable { width:100%; border-collapse:collapse; margin:20px 0 6px; font-size:15px; }
+.dtable th { text-align:left; font-size:13px; font-weight:800; color:#fff;
+  background:#0A1628; padding:12px 15px; }
+.dtable th:first-child { border-radius:10px 0 0 0; }
+.dtable th:last-child { border-radius:0 10px 0 0; }
+.dtable td { padding:13px 15px; vertical-align:top; border-bottom:1px solid #EEF2F7; color:#2D3748; }
+.dtable tr:nth-child(even) td { background:#F7F8FA; }
+.dtable td strong { color:#0A1628; }
+.tbl-cap { font-size:13px; color:#718096; margin:8px 2px 0; }
+.tag-must { font-size:11px; font-weight:800; padding:1px 8px; border-radius:999px; background:#FFF5F5; color:#C05621; }
+.tag-should { font-size:11px; font-weight:800; padding:1px 8px; border-radius:999px; background:#FEEBC8; color:#DD6B20; }
+.tag-could { font-size:11px; font-weight:800; padding:1px 8px; border-radius:999px; background:#F7F8FA; color:#718096; }
+
+/* ---- Checklist ---- */
+.checklist { list-style:none; margin:16px 0 24px; padding:0; }
+.checklist li { display:flex; align-items:flex-start; gap:12px; padding:10px 14px; border-radius:10px;
+  font-size:15px; color:#2D3748; line-height:1.6; margin-bottom:4px; background:#F7F8FA; }
+.checklist li.done { background:#F0FFF4; color:#276749; }
+.checklist li.warn { background:#FFFBF5; color:#DD6B20; }
+.checklist li .ck-icon { flex:0 0 18px; width:18px; height:18px; border-radius:5px;
+  background:#E2E8F0; border:2px solid #CBD5E0; margin-top:2px; }
+.checklist li.done .ck-icon { background:#276749; border-color:#276749; display:flex; align-items:center; justify-content:center; }
+.checklist li.done .ck-icon::after { content:'✓'; color:#fff; font-size:11px; font-weight:800; }
+.checklist li .ck-text { flex:1; }
+.checklist li .ck-text strong { display:block; font-weight:700; color:#0A1628; }
+.checklist li.done .ck-text strong { color:#276749; }
+.checklist-group { margin-bottom:24px; }
+.checklist-group h4 { font-size:14px; font-weight:800; color:#718096; letter-spacing:.06em;
+  margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid #E2E8F0; }
+
+/* ---- Regulatory Badge (규제 준수) ---- */
+.reg-wrap { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 22px; }
+.reg-badge { display:flex; align-items:center; gap:7px; border:1px solid #E2E8F0; border-radius:10px;
+  padding:8px 14px; font-size:13.5px; background:#fff; }
+.reg-badge .rb-dot { width:8px; height:8px; border-radius:50%; flex:0 0 8px; }
+.rb-apply { background:#1A56DB; }
+.rb-caution { background:#DD6B20; }
+.rb-check { background:#276749; }
+.reg-badge .rb-name { font-weight:700; color:#0A1628; }
+.reg-badge .rb-status { font-size:12px; color:#718096; }
+
+/* ---- Callout ---- */
+.callout { border:1px solid #E2E8F0; background:#F7F8FA; border-radius:12px; padding:18px 22px; margin:20px 0; }
+.callout.warn { background:#FFFBF5; border-color:#FEEBC8; }
+.callout.point { background:#F0FFF4; border-color:#C6F6D5; }
+.callout.risk { background:#FFF5F5; border-color:#FEB2B2; }
+.callout .ct { font-size:13px; font-weight:800; letter-spacing:.02em; margin-bottom:7px; color:#1A56DB; }
+.callout.warn .ct { color:#DD6B20; }
+.callout.point .ct { color:#276749; }
+.callout.risk .ct { color:#C05621; }
+.callout p:last-child { margin:0; }
+
+/* ---- Agenda ---- */
+.tline { margin:18px 0 8px; border-left:2px solid #E2E8F0; padding-left:0; }
+.tline-item { position:relative; padding:0 0 18px 28px; }
+.tline-item::before { content:''; position:absolute; left:-7px; top:4px; width:12px; height:12px;
+  border-radius:50%; background:#fff; border:3px solid #1A56DB; }
+.tline-item:last-child { padding-bottom:0; }
+.tline-t { font-size:13px; font-weight:800; color:#1A56DB; }
+.tline-h { font-weight:700; color:#0A1628; font-size:15.5px; margin:1px 0 2px; }
+.tline-d { font-size:14px; color:#718096; }
+
+/* ---- Lists ---- */
+.lst { margin:10px 0 20px; padding-left:2px; list-style:none; }
+.lst li { position:relative; padding-left:24px; margin-bottom:10px; color:#2D3748; font-size:15.5px; line-height:1.7; }
+.lst li::before { content:''; position:absolute; left:5px; top:11px; width:6px; height:6px;
+  border-radius:50%; background:#1A56DB; }
+
+/* ---- Hero / summary box ---- */
+.hero { background:#F7F8FA; border:1px solid #E2E8F0; border-radius:14px; padding:26px 30px; margin:26px 0 10px; }
+.hero .lab { font-size:12px; font-weight:700; color:#718096; letter-spacing:.05em; margin-bottom:10px; }
+.hero p { font-size:17px; line-height:1.68; font-weight:600; color:#0A1628; margin:0; }
+.hero p + p { margin-top:12px; font-size:15px; font-weight:500; color:#2D3748; }
+
+/* ---- TOC ---- */
+.toc { background:#F7F8FA; border:1px solid #E2E8F0; border-radius:16px; padding:26px 30px; margin:32px 0 12px; }
+.toc-title { font-size:15px; font-weight:800; color:#0A1628; margin-bottom:16px; }
+.toc-list { display:grid; grid-template-columns:1fr 1fr; gap:8px 32px; list-style:none; counter-reset:toc; }
+.toc-list a { color:#2D3748; text-decoration:none; font-size:15px; display:block; padding:4px 0; }
+.toc-list a::before { counter-increment:toc; content:counter(toc,decimal-leading-zero)"  ";
+  color:#CBD5E0; font-weight:700; }
+.toc-list a:hover { color:#1A56DB; }
+
+/* ---- Footer ---- */
+.divider { border:none; border-top:1px solid #E2E8F0; margin:48px 0 32px; }
+.foot { padding-top:28px; font-size:13.5px; color:#718096; }
+.foot strong { color:#2D3748; }
+
+@media print {
+  .wrap{padding:16px;max-width:none;}
+  h2{page-break-after:avoid;}
+  .opt,.callout,.brief-box,.checklist li{page-break-inside:avoid;}
+  a{color:#0A1628!important;}
+  .brief-box{background:#0A1628!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+@media (max-width:820px){
+  body{font-size:15.5px;}
+  .wrap{padding:32px 18px 64px;}
+  h1{font-size:26px;}
+  h2{font-size:21px;margin:48px 0 16px;}
+  h3{font-size:17px;}
+  .brief-grid,.opt-grid{grid-template-columns:1fr;}
+  .brief-item.span2{grid-column:1;}
+  .toc-list{grid-template-columns:1fr;}
+  .hero{padding:22px 20px;}
+  .brief-box{padding:24px 22px;}
+  .dtable{font-size:13.5px;}
+  .dtable th,.dtable td{padding:10px 11px;}
+}
+@media (max-width:480px){
+  .wrap{padding:24px 14px 52px;}
+  h1{font-size:22px;}
+  h2{font-size:18.5px;margin:40px 0 14px;}
+  .eyebrow{font-size:12px;padding:5px 11px;}
+  .brief-box{padding:18px 16px;border-radius:12px;}
+  .dtable th,.dtable td{padding:8px 9px;font-size:12.5px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 문서 헤더 -->
+  <span class="eyebrow">UX/UI 전략 제안서 · 레퍼런스 샘플</span>
+  <h1>○○금융그룹<br>디지털 뱅킹 앱 UX/UI 리뉴얼 제안</h1>
+  <div class="meta">
+    <span class="badge badge-confid">대외비</span>
+    <span>2026년 6월 15일</span><span class="sep">·</span>
+    <span>제안 버전 v1.0</span><span class="sep">·</span>
+    <span>제안사: ○○ UX Studio</span>
+  </div>
+
+  <!-- 히어로 요약 -->
+  <div class="hero">
+    <div class="lab">EXECUTIVE SUMMARY</div>
+    <p>기존 앱의 복잡한 정보 구조와 비일관적 UI가 이탈률 34%의 핵심 원인. 금소법 준수 설명의무 플로우 강화와 동시에 신규 고객 전환율을 높이는 UX 재설계를 제안합니다.</p>
+    <p>Double Diamond 기반 12주 프로젝트. 핵심 플로우 10개 화면 재설계 → 디자인 시스템 구축 → 개발 핸드오프 완성까지 원스톱 제공.</p>
+  </div>
+
+  <!-- 목차 -->
+  <div class="toc">
+    <div class="toc-title">목차</div>
+    <ul class="toc-list">
+      <li><a href="#brief">전략 브리핑</a></li>
+      <li><a href="#background">제안 배경 및 문제 이해</a></li>
+      <li><a href="#approach">제안 범위 및 접근 방법</a></li>
+      <li><a href="#deliverables">주요 산출물</a></li>
+      <li><a href="#schedule">추진 일정</a></li>
+      <li><a href="#budget">예산</a></li>
+      <li><a href="#kickoff">착수 준비 패키지</a></li>
+      <li><a href="#build">구축 가드</a></li>
+    </ul>
+  </div>
+
+  <!-- ===== 01. 전략 브리핑 ===== -->
+  <h2 id="brief"><span class="num">01</span>전략 브리핑 Strategic Briefing</h2>
+
+  <div class="brief-box">
+    <div class="brief-label">STRATEGY AT A GLANCE</div>
+    <div class="brief-grid">
+
+      <div class="brief-item">
+        <div class="bi-label">이 사업의 진짜 목적</div>
+        <div class="bi-val">표면: 앱 UI 개선<br>핵심: 30대 디지털 주거래 고객 이탈 방지 + 금소법 설명의무 위반 리스크 해소</div>
+      </div>
+
+      <div class="brief-item">
+        <div class="bi-label">우리가 선택받아야 할 이유</div>
+        <div class="bi-val">① 금융 도메인 UX 전문성 (금소법·전자금융거래법 내재화)<br>② 리서치~개발핸드오프 원스톱<br>③ 동일 규모 리뉴얼 3건 레퍼런스</div>
+      </div>
+
+      <div class="brief-item">
+        <div class="bi-label">적용 규제 체크포인트</div>
+        <div class="bi-val">금소법 설명의무 · 청약철회권 / 전자금융거래법 보안요건 / 개인정보보호법 동의 UI / KWCAG 2.2 접근성</div>
+      </div>
+
+      <div class="brief-item">
+        <div class="bi-label">추천 범위</div>
+        <div class="bi-val">옵션 B (Standard) 권장<br>핵심 플로우 전체 + 기본 디자인 시스템</div>
+      </div>
+
+      <div class="brief-item span2">
+        <div class="bi-label">선제 리스크 Top 3</div>
+        <div class="bi-val">
+          <span class="risk-tag">R1</span>레거시 시스템 API 제약 파악 늦음 → 착수 2주차 기술 인터뷰 필수<br>
+          <span class="risk-tag">R2</span>이해관계자 피드백 병목 (준법감시팀 별도 검토 일정) → 피드백 SLA 합의<br>
+          <span class="risk-tag">R3</span>금소법 설명화면 분량 분쟁 → 초기 법무팀 리뷰 일정 확보
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 02. 제안 배경 ===== -->
+  <h2 id="background"><span class="num">02</span>제안 배경 및 문제 이해</h2>
+
+  <h3>2-1. 발주기관 현황 요약</h3>
+  <p class="lead">○○금융그룹은 2019년 출시 이후 미개선된 모바일 앱을 운영 중. 최근 3년간 경쟁사 대비 앱 평점 1.2점 낮고, 주요 기능 이탈률 34% 기록.</p>
+
+  <h3>2-2. 핵심 문제 정의</h3>
+  <div class="callout risk">
+    <div class="ct">PROBLEM STATEMENT</div>
+    <p><strong>What</strong>: 투자 상품 가입 플로우의 설명의무 화면이 분리되지 않아 금소법 위반 소지 + 전환율 저하 동시 발생.</p>
+    <p><strong>Why Now</strong>: 2025년 금소법 강화 이후 금감원 현장검사에서 설명의무 이행 증빙 요구 증가. 시스템 개선 없이는 리스크 대응 불가.</p>
+  </div>
+
+  <h3>2-3. 해결할 것 vs 하지 않을 것</h3>
+  <div class="tbl-wrap">
+    <table class="dtable">
+      <tr><th class="w46">이번에 해결</th><th class="w46">이번 범위 외 (명시적 제외)</th></tr>
+      <tr><td>핵심 플로우 10개 화면 UX/UI 재설계</td><td>코어뱅킹 시스템 교체</td></tr>
+      <tr><td>금소법 설명의무 플로우 + 증빙 체계</td><td>해외 서비스 현지화</td></tr>
+      <tr><td>기본 디자인 시스템 구축 + 개발 핸드오프</td><td>고객 리서치 정량 설문 (50명+)</td></tr>
+      <tr><td>KWCAG 2.2 접근성 기본 준수</td><td>백엔드 API 개발</td></tr>
+    </table>
+  </div>
+
+  <!-- ===== 03. 접근 방법 ===== -->
+  <h2 id="approach"><span class="num">03</span>제안 범위 및 접근 방법</h2>
+
+  <h3>3-1. 방법론: Double Diamond</h3>
+  <p>문제 재정의가 핵심인 리뉴얼 프로젝트에 적합. 기존 앱의 문제를 전제하지 않고, 사용자 조사에서 출발해 문제를 재정의한 뒤 솔루션을 발산·수렴한다.</p>
+
+  <div class="phase-wrap">
+    <div class="phase-item">
+      <div class="phase-num">1</div>
+      <div class="phase-body">
+        <div class="phase-name">Discover — 발견 (1~3주)</div>
+        <div class="phase-detail">사용자 인터뷰(5인), 앱 사용성 테스트, 경쟁사 벤치마크, 이해관계자 인터뷰</div>
+        <div class="phase-tags">
+          <span class="phase-tag pt-plan">UX 리서치</span>
+          <span class="phase-tag pt-plan">벤치마크</span>
+          <span class="phase-tag pt-plan">인터뷰</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">2</div>
+      <div class="phase-body">
+        <div class="phase-name">Define — 정의 (4~5주)</div>
+        <div class="phase-detail">Affinity Diagram, 핵심 문제 정의, 사용자 여정 지도, 개선 우선순위 결정</div>
+        <div class="phase-tags">
+          <span class="phase-tag pt-plan">IA 설계</span>
+          <span class="phase-tag pt-plan">JTBD 정의</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">3</div>
+      <div class="phase-body">
+        <div class="phase-name">Develop — 개발 (6~9주)</div>
+        <div class="phase-detail">와이어프레임 Lo-fi → Hi-fi, 프로토타입, 사용성 테스트 2라운드</div>
+        <div class="phase-tags">
+          <span class="phase-tag pt-design">와이어프레임</span>
+          <span class="phase-tag pt-design">프로토타입</span>
+          <span class="phase-tag pt-review">사용성 검증</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">4</div>
+      <div class="phase-body">
+        <div class="phase-name">Deliver — 전달 (10~12주)</div>
+        <div class="phase-detail">디자인 시스템 완성, 개발 핸드오프, 가이드라인 문서, 검수 대응</div>
+        <div class="phase-tags">
+          <span class="phase-tag pt-build">디자인 시스템</span>
+          <span class="phase-tag pt-build">핸드오프</span>
+          <span class="phase-tag pt-review">검수</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>3-2. 규제 준수 전략</h3>
+
+  <div class="reg-wrap">
+    <div class="reg-badge"><div class="rb-dot rb-apply"></div><div><div class="rb-name">금소법</div><div class="rb-status">설명의무 플로우 내재화</div></div></div>
+    <div class="reg-badge"><div class="rb-dot rb-apply"></div><div><div class="rb-name">전자금융거래법</div><div class="rb-status">인증·보안 UI 요건 반영</div></div></div>
+    <div class="reg-badge"><div class="rb-dot rb-apply"></div><div><div class="rb-name">개인정보보호법</div><div class="rb-status">동의 UI 필수/선택 분리</div></div></div>
+    <div class="reg-badge"><div class="rb-dot rb-caution"></div><div><div class="rb-name">망분리 규제</div><div class="rb-status">SaaS 도구 사용 범위 확인 필요</div></div></div>
+    <div class="reg-badge"><div class="rb-dot rb-check"></div><div><div class="rb-name">KWCAG 2.2</div><div class="rb-status">금융거래 페이지 오류예방 기준</div></div></div>
+  </div>
+
+  <h3>3-3. 제안 범위 옵션 비교</h3>
+
+  <div class="opt-grid">
+    <div class="opt">
+      <div class="opt-label">OPTION A — MVP/LITE</div>
+      <div class="opt-name">핵심 화면만</div>
+      <div class="opt-desc">투자 상품 가입 플로우 5개 화면 집중 개선. 금소법 설명의무 충족 최우선.</div>
+      <div class="opt-meta">
+        <div class="opt-row">기간: <span>6주</span></div>
+        <div class="opt-row">주요 리스크: <span>범위 확장 요청 가능성</span></div>
+      </div>
+    </div>
+    <div class="opt recommended">
+      <div class="opt-label">OPTION B — STANDARD ★</div>
+      <div class="opt-name">핵심 플로우 전체</div>
+      <div class="opt-desc">전체 핵심 플로우 10개 화면 + 기본 디자인 시스템. 규제 준수 + 사용성 동시 개선.</div>
+      <div class="opt-meta">
+        <div class="opt-row">기간: <span>12주</span></div>
+        <div class="opt-row">주요 리스크: <span>이해관계자 피드백 병목</span></div>
+      </div>
+      <span class="rec-badge">권장</span>
+    </div>
+    <div class="opt">
+      <div class="opt-label">OPTION C — FULL</div>
+      <div class="opt-name">리서치 + 풀 디자인</div>
+      <div class="opt-desc">정량 리서치 포함, 전체 화면 디자인 시스템 + 컴포넌트 라이브러리 완성.</div>
+      <div class="opt-meta">
+        <div class="opt-row">기간: <span>20주</span></div>
+        <div class="opt-row">주요 리스크: <span>의사결정 복잡도, 일정 지연</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 04. 산출물 ===== -->
+  <h2 id="deliverables"><span class="num">04</span>주요 산출물 Deliverables</h2>
+
+  <div class="tbl-wrap">
+    <table class="dtable">
+      <tr>
+        <th class="w27">단계</th>
+        <th class="w34">산출물</th>
+        <th>형식</th>
+        <th>납품 기준</th>
+      </tr>
+      <tr>
+        <td><strong>1. Discover</strong></td>
+        <td>UX 리서치 인사이트 리포트</td>
+        <td>Notion / PDF</td>
+        <td><span class="tag-must">Must</span> 3주차</td>
+      </tr>
+      <tr>
+        <td><strong>2. Define</strong></td>
+        <td>사용자 여정 지도 + 핵심 문제 정의서</td>
+        <td>Figma / PDF</td>
+        <td><span class="tag-must">Must</span> 5주차</td>
+      </tr>
+      <tr>
+        <td><strong>3. Develop</strong></td>
+        <td>와이어프레임 Lo-fi → Hi-fi (10개 플로우)</td>
+        <td>Figma</td>
+        <td><span class="tag-must">Must</span> 9주차</td>
+      </tr>
+      <tr>
+        <td><strong>3. Develop</strong></td>
+        <td>프로토타입 + 사용성 테스트 결과</td>
+        <td>Figma / PDF</td>
+        <td><span class="tag-should">Should</span> 9주차</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deliver</strong></td>
+        <td>디자인 시스템 (컬러/타이포/컴포넌트)</td>
+        <td>Figma</td>
+        <td><span class="tag-must">Must</span> 11주차</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deliver</strong></td>
+        <td>개발자 핸드오프 스펙 + 가이드라인</td>
+        <td>Figma / Notion</td>
+        <td><span class="tag-must">Must</span> 12주차</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deliver</strong></td>
+        <td>금소법 설명의무 이행 증빙 플로우 문서</td>
+        <td>PDF</td>
+        <td><span class="tag-must">Must</span> 12주차</td>
+      </tr>
+    </table>
+    <div class="tbl-cap">※ <span class="tag-must">Must</span> = 납품 필수 / <span class="tag-should">Should</span> = 협의 후 포함</div>
+  </div>
+
+  <!-- ===== 05. 일정 ===== -->
+  <h2 id="schedule"><span class="num">05</span>추진 일정 Schedule</h2>
+
+  <div class="tline">
+    <div class="tline-item">
+      <div class="tline-t">W1~3 · Discover</div>
+      <div class="tline-h">발견 단계: 리서치 + 벤치마크</div>
+      <div class="tline-d">사용자 인터뷰 5인 / 경쟁사 분석 / 기존 앱 휴리스틱 평가 → 인사이트 리포트 납품</div>
+    </div>
+    <div class="tline-item">
+      <div class="tline-t">W4~5 · Define</div>
+      <div class="tline-h">정의 단계: 문제 재정의 + 워크숍</div>
+      <div class="tline-d">Affinity Diagram 워크숍 / JTBD 정의 / IA 설계 → 사용자 여정 지도 납품 · ★중간 검토</div>
+    </div>
+    <div class="tline-item">
+      <div class="tline-t">W6~9 · Develop</div>
+      <div class="tline-h">개발 단계: 와이어프레임 → 프로토타입</div>
+      <div class="tline-d">Lo-fi (W6~7) → Hi-fi (W8) → 사용성 테스트 (W9) → 개선 반영</div>
+    </div>
+    <div class="tline-item">
+      <div class="tline-t">W10~12 · Deliver</div>
+      <div class="tline-h">전달 단계: 디자인 시스템 + 핸드오프</div>
+      <div class="tline-d">디자인 시스템 완성 (W10~11) → 핸드오프 + 가이드라인 (W12) → 최종 검수 대응</div>
+    </div>
+  </div>
+
+  <!-- ===== 06. 예산 ===== -->
+  <h2 id="budget"><span class="num">06</span>예산 Budget</h2>
+
+  <div class="tbl-wrap">
+    <table class="dtable">
+      <tr>
+        <th class="w27">구분</th>
+        <th>옵션 A (MVP)</th>
+        <th>옵션 B (Standard) ★</th>
+        <th>옵션 C (Full)</th>
+      </tr>
+      <tr>
+        <td><strong>UX 리서치</strong></td>
+        <td>[확인 필요]</td>
+        <td>[확인 필요]</td>
+        <td>[확인 필요]</td>
+      </tr>
+      <tr>
+        <td><strong>UX/UI 디자인</strong></td>
+        <td>[확인 필요]</td>
+        <td>[확인 필요]</td>
+        <td>[확인 필요]</td>
+      </tr>
+      <tr>
+        <td><strong>디자인 시스템</strong></td>
+        <td>미포함</td>
+        <td>[확인 필요]</td>
+        <td>[확인 필요]</td>
+      </tr>
+      <tr>
+        <td><strong>합계 (VAT 별도)</strong></td>
+        <td>[확인 필요]</td>
+        <td>[확인 필요]</td>
+        <td>[확인 필요]</td>
+      </tr>
+    </table>
+    <div class="tbl-cap">※ 상세 견적은 착수 전 요구사항 확정 후 최종 협의</div>
+  </div>
+
+  <!-- ===== 07. 착수 준비 패키지 ===== -->
+  <h2 id="kickoff"><span class="num">07</span>착수 준비 패키지 Kickoff Package</h2>
+
+  <h3>착수 전 체크리스트</h3>
+
+  <div class="checklist-group">
+    <h4>정보 수집</h4>
+    <ul class="checklist">
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>AS-IS 앱 화면 자료</strong>현재 화면 전체 캡처 + Figma 파일 (있는 경우)</div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>사용자 데이터·분석 자료</strong>앱 이탈률, 주요 이벤트 로그, 고객 VOC</div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>브랜드 가이드라인</strong>컬러·타이포 시스템, 기존 디자인 에셋</div></li>
+      <li class="warn"><div class="ck-icon"></div><div class="ck-text"><strong>금소법 준수 현황 자료</strong>현재 설명의무 이행 방식, 법무팀 검토 현황 — <strong>착수 전 필수 확보</strong></div></li>
+    </ul>
+  </div>
+
+  <div class="checklist-group">
+    <h4>이해관계자 확인</h4>
+    <ul class="checklist">
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>최종 의사결정권자</strong>디자인 최종 승인 담당자 확인</div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>준법감시팀 연락 채널</strong>금소법 관련 검토 별도 일정 확보 필요</div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>피드백 프로세스 합의</strong>피드백 제출 기한 + 라운드 수 + 채널 사전 합의</div></li>
+    </ul>
+  </div>
+
+  <h3>킥오프 미팅 아젠다 (90분)</h3>
+  <div class="tline">
+    <div class="tline-item">
+      <div class="tline-t">00:00~10분</div>
+      <div class="tline-h">오프닝 / 프로젝트 목표 공유</div>
+      <div class="tline-d">제안사 팀 소개, 이번 프로젝트 목표 및 성공 기준 확인</div>
+    </div>
+    <div class="tline-item">
+      <div class="tline-t">10~30분</div>
+      <div class="tline-h">AS-IS 현황 공유 (발주처 발표)</div>
+      <div class="tline-d">현재 앱 문제 상황, 데이터, 이전 시도 이력 공유</div>
+    </div>
+    <div class="tline-item">
+      <div class="tline-t">30~50분</div>
+      <div class="tline-h">핵심 문제 정의 + 우선순위 수렴</div>
+      <div class="tline-d">각자가 생각하는 문제 Top 3 공유 → 공통 우선순위 도출</div>
+    </div>
+    <div class="tline-item">
+      <div class="tline-t">50~70분</div>
+      <div class="tline-h">범위·일정·역할 최종 확인</div>
+      <div class="tline-d">옵션 선택 확정, 마일스톤 합의, 역할 분담 명확화</div>
+    </div>
+    <div class="tline-item">
+      <div class="tline-t">70~90분</div>
+      <div class="tline-h">커뮤니케이션 합의 + 액션 아이템</div>
+      <div class="tline-d">피드백 채널·주기 합의, 다음 산출물 + 담당자 + 기한 확정</div>
+    </div>
+  </div>
+
+  <!-- ===== 08. 구축 가드 ===== -->
+  <h2 id="build"><span class="num">08</span>구축 가드 Build Guard</h2>
+
+  <h3>UX/UI 산출물 체크리스트</h3>
+
+  <div class="checklist-group">
+    <h4>기획</h4>
+    <ul class="checklist">
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>사용자 플로우 다이어그램</strong>Happy Path + Error Path 모두 포함</div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>IA (Information Architecture) 맵</strong></div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>와이어프레임 Lo-fi → Hi-fi</strong></div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>인터랙션 정의서</strong>전환 효과, 애니메이션, 상태 변화</div></li>
+    </ul>
+  </div>
+
+  <div class="checklist-group">
+    <h4>디자인</h4>
+    <ul class="checklist">
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>디자인 시스템</strong>컬러 토큰, 타이포 스케일, 컴포넌트 라이브러리</div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>반응형 브레이크포인트</strong>Mobile / Tablet / Desktop 3종</div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>상태별 디자인</strong>Empty / Loading / Error / Success 4종</div></li>
+    </ul>
+  </div>
+
+  <div class="checklist-group">
+    <h4>규제 준수 항목 (금융 도메인 자동 적용)</h4>
+    <ul class="checklist">
+      <li class="warn"><div class="ck-icon"></div><div class="ck-text"><strong>[금소법] 설명의무 화면</strong>설명 내용 표시 → 이해 확인 → 동의 분리. 녹취/증빙 저장 플로우</div></li>
+      <li class="warn"><div class="ck-icon"></div><div class="ck-text"><strong>[금소법] 청약철회 버튼</strong>가입 후 지정 기간 내 상시 노출. 철회 플로우 설계</div></li>
+      <li class="warn"><div class="ck-icon"></div><div class="ck-text"><strong>[개인정보보호법] 동의 UI</strong>필수/선택 구분, 선택 거부 시 서비스 이용 가능</div></li>
+      <li class="warn"><div class="ck-icon"></div><div class="ck-text"><strong>[KWCAG 2.2] 금융거래 오류예방</strong>입력 검토·확인 절차, 취소·수정 가능, 제출 후 확인 메시지</div></li>
+      <li><div class="ck-icon"></div><div class="ck-text"><strong>[전자금융거래법] 인증 UI</strong>2-Factor 인증 흐름, 세션 타임아웃 안내</div></li>
+    </ul>
+  </div>
+
+  <div class="callout warn">
+    <div class="ct">CHANGE REQUEST 처리 원칙</div>
+    <p>범위 외 추가 요청 시: ① 임팩트 측정 (일정/예산/설계 영향) → ② 현재 범위 내 대안 검토 → ③ Change Request 문서화 (날짜/요청/결정 기록).</p>
+  </div>
+
+  <hr class="divider">
+  <div class="foot">
+    <strong>○○ UX Studio</strong> · 제안 담당: [담당자명] · 문의: [이메일] · 작성일: 2026년 6월 15일<br>
+    이 문서는 제안 목적으로만 사용되며 무단 배포를 금합니다.
+  </div>
+
+</div>
+</body>
+</html>

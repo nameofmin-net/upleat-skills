@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유플리트 인스타그램 콘텐츠 폼</title>
+<style>
+  :root{
+    --ig-black:#262626;
+    --ig-gray:#8e8e8e;
+    --ig-border:#dbdbdb;
+    --ig-blue:#0095f6;
+    --ig-link:#00376b;
+    --ig-bg:#fafafa;
+    --mark-bg:#fff2a8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:56px 20px 100px;
+    background:#f0f1f3;
+    font-family:'Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    color:var(--ig-black);
+  }
+
+  /* ---------- page header ---------- */
+  .page-head{max-width:640px;margin:0 auto 40px;text-align:center;}
+  .page-head .eyebrow{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;
+    color:#fff;background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af,#515bd4);
+    padding:5px 14px;border-radius:20px;margin-bottom:16px;
+  }
+  .page-head h1{font-size:30px;line-height:1.4;margin:0 0 12px;font-weight:800;}
+  .page-head h1 span{
+    background:linear-gradient(90deg,#f58529,#dd2a7b 45%,#515bd4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .page-head p{font-size:15px;color:#555;line-height:1.6;margin:0;}
+  .page-head p b{background:var(--mark-bg);padding:1px 4px;border-radius:3px;}
+
+  /* ---------- phone frame ---------- */
+  .phone-wrap{display:flex;justify-content:center;margin-bottom:56px;}
+  .phone{
+    width:390px;max-width:100%;
+    background:#000;border-radius:46px;padding:14px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.2);
+  }
+  .screen{
+    position:relative;
+    background:#fff;border-radius:32px;overflow:hidden;
+    height:820px;overflow-y:auto;
+  }
+  .screen::-webkit-scrollbar{width:0;}
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px 4px;font-size:14px;font-weight:600;color:var(--ig-black);
+  }
+
+  /* ---------- ig top bar ---------- */
+  .ig-topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:8px 16px 10px;
+  }
+  .ig-topbar .handle{display:flex;align-items:center;gap:4px;font-weight:700;font-size:17px;}
+  .ig-topbar .handle svg{width:12px;height:12px;}
+  .ig-topbar .icons{display:flex;gap:18px;}
+  .ig-topbar svg{width:22px;height:22px;}
+
+  /* ---------- profile ---------- */
+  .profile{padding:0 16px 6px;}
+  .profile-top{display:flex;align-items:center;gap:22px;}
+  .avatar-ring{
+    width:86px;height:86px;border-radius:50%;
+    background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+    padding:3px;flex-shrink:0;
+  }
+  .avatar{
+    width:100%;height:100%;border-radius:50%;background:#fff;
+    display:flex;align-items:center;justify-content:center;padding:3px;
+  }
+  .avatar-inner{
+    width:100%;height:100%;border-radius:50%;
+    background:linear-gradient(135deg,#111 0%,#333 100%);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:20px;letter-spacing:-.5px;
+  }
+  .stats{display:flex;flex:1;justify-content:space-around;text-align:center;}
+  .stats div{display:flex;flex-direction:column;}
+  .stats b{font-size:17px;font-weight:700;}
+  .stats span{font-size:13px;color:var(--ig-black);}
+
+  .bio{padding:12px 0 4px;font-size:14px;line-height:1.5;}
+  .bio .name{font-weight:700;}
+  .bio .category{color:var(--ig-gray);font-size:13px;}
+  .bio a{color:var(--ig-link);font-weight:600;text-decoration:none;}
+  .bio mark{background:var(--mark-bg);padding:0 3px;border-radius:3px;font-weight:600;}
+
+  .profile-btns{display:flex;gap:6px;padding:12px 0;}
+  .profile-btns button{
+    flex:1;background:#efefef;border:none;border-radius:8px;
+    padding:7px 0;font-size:13px;font-weight:700;color:var(--ig-black);
+  }
+
+  /* ---------- highlights ---------- */
+  .highlights{display:flex;gap:18px;padding:6px 0 14px;}
+  .hl{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:64px;}
+  .hl-circle{
+    width:60px;height:60px;border-radius:50%;border:1px solid var(--ig-border);
+    display:flex;align-items:center;justify-content:center;background:#fff;
+  }
+  .hl-circle svg{width:26px;height:26px;stroke:var(--ig-black);}
+  .hl span{font-size:11px;color:var(--ig-black);text-align:center;}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;border-top:1px solid var(--ig-border);}
+  .tab{flex:1;display:flex;justify-content:center;padding:12px 0;}
+  .tab.active{border-top:1px solid var(--ig-black);margin-top:-1px;}
+  .tab svg{width:24px;height:24px;stroke:var(--ig-gray);}
+  .tab.active svg{stroke:var(--ig-black);}
+
+  /* ---------- tap hint ---------- */
+  .tap-hint{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:8px 12px;font-size:11.5px;color:var(--ig-gray);background:#fbfbfb;
+    border-bottom:1px solid var(--ig-border);
+  }
+  .tap-hint svg{width:13px;height:13px;}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+  .tile{
+    aspect-ratio:1/1;position:relative;display:flex;align-items:center;
+    justify-content:center;text-align:center;padding:10px;cursor:pointer;
+    transition:transform .12s ease,filter .12s ease;
+  }
+  .tile:active{transform:scale(.95);filter:brightness(.9);}
+  .tile .num{font-size:26px;font-weight:800;color:#fff;}
+  .tile .lbl{font-size:11px;color:#fff;font-weight:600;margin-top:4px;line-height:1.3;}
+  .tile .carousel-ic{position:absolute;top:8px;right:8px;}
+  .tile .carousel-ic svg{width:16px;height:16px;fill:#fff;}
+  .t1{background:linear-gradient(160deg,#1b2a4b,#33517d);}
+  .t2{background:linear-gradient(160deg,#0f5c4f,#1f9c82);}
+  .t3{background:linear-gradient(160deg,#a13d1f,#dd6a2e);}
+
+  /* ---------- post detail page ---------- */
+  .post-page{
+    display:none;flex-direction:column;background:#fff;
+    position:absolute;inset:0;overflow-y:auto;
+    animation:slideIn .24s ease;
+  }
+  .post-page.closing{animation:slideOut .2s ease forwards;}
+  @keyframes slideIn{from{transform:translateX(28px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+  @keyframes slideOut{from{transform:translateX(0);opacity:1;}to{transform:translateX(28px);opacity:0;}}
+
+  .post-topbar{
+    display:flex;align-items:center;gap:8px;padding:12px 10px;
+    border-bottom:1px solid var(--ig-border);position:sticky;top:0;background:#fff;z-index:5;
+  }
+  .back-btn{background:none;border:none;padding:6px;display:flex;cursor:pointer;flex-shrink:0;}
+  .back-btn svg{width:22px;height:22px;stroke:var(--ig-black);fill:none;stroke-width:2.2;}
+  .post-topbar-title{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    font-size:13.5px;font-weight:700;letter-spacing:.01em;
+  }
+  .post-topbar-title .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .post-topbar-spacer{width:34px;flex-shrink:0;}
+
+  .post-head{display:flex;align-items:center;gap:10px;padding:12px 16px 8px;}
+  .post-avatar{
+    width:32px;height:32px;border-radius:50%;
+    background:linear-gradient(135deg,#111,#333);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:11px;font-weight:800;
+  }
+  .post-head .uname{font-size:13px;font-weight:700;flex:1;}
+  .post-head svg{width:18px;height:18px;}
+
+  .media{
+    position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;
+  }
+  .media .slot-index{
+    position:absolute;top:12px;right:14px;background:rgba(0,0,0,.35);
+    font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;
+  }
+  .media .slot-title{font-size:13px;font-weight:700;letter-spacing:.02em;opacity:.85;margin-bottom:8px;}
+  .media .slot-desc{font-size:16px;font-weight:700;line-height:1.5;max-width:270px;}
+  .dots{display:flex;justify-content:center;gap:5px;position:absolute;bottom:14px;left:0;right:0;}
+  .dots span{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);}
+  .dots span.on{background:#fff;}
+
+  .action-row{display:flex;align-items:center;padding:10px 14px 4px;gap:14px;}
+  .action-row svg{width:24px;height:24px;stroke:var(--ig-black);fill:none;stroke-width:1.7;}
+  .action-row .save{margin-left:auto;}
+  .likes{padding:2px 16px 0;font-size:13px;font-weight:700;}
+
+  .caption{padding:8px 16px 6px;font-size:13.5px;line-height:1.6;}
+  .caption .cu{font-weight:700;margin-right:5px;}
+  .caption mark{background:var(--mark-bg);padding:0 3px;border-radius:3px;font-weight:600;}
+  .caption .htag{color:var(--ig-link);}
+  .caption .line{display:block;}
+  .caption .line + .line{margin-top:2px;}
+
+  .meta{padding:4px 16px 22px;font-size:12px;color:var(--ig-gray);}
+
+  /* ---------- legend table ---------- */
+  .legend-wrap{max-width:640px;margin:0 auto;}
+  .legend-wrap h3{font-size:18px;font-weight:800;margin:0 0 14px;}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  th,td{padding:12px 14px;font-size:13px;text-align:left;border-bottom:1px solid #eee;line-height:1.5;}
+  th{background:#fafafa;color:#666;font-weight:700;font-size:12px;}
+  tr:last-child td{border-bottom:none;}
+  td.tag{white-space:nowrap;}
+  .dot-lg{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;}
+  .d1{background:#33517d;}.d2{background:#1f9c82;}.d3{background:#dd6a2e;}
+
+  .footnote{max-width:640px;margin:36px auto 0;font-size:12.5px;color:#8a8a8a;line-height:1.7;border-top:1px solid #e2e2e2;padding-top:16px;}
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <span class="eyebrow">FORM GUIDE</span>
+  <h1>유플리트 인스타그램은<br><span>이 3가지 폼</span>이면 채워집니다</h1>
+  <p>유플리트가 이미 가진 콘텐츠 자산(Portfolio·Journal·브런치)과 채용 공지를 인스타그램 게시물 폼으로 재구성했습니다. 그리드의 썸네일을 탭하면 실제 앱처럼 상세 화면으로 전환되고, 상단 back 버튼으로 다시 그리드로 돌아옵니다. <b>{ }</b> 표시는 매 게시물마다 채워 넣는 변수입니다.</p>
+</div>
+
+<div class="phone-wrap">
+<div class="phone">
+<div class="screen" id="screen">
+
+  <div id="page-grid">
+
+    <div class="statusbar">
+      <span>9:41</span>
+      <span>●●●●&nbsp;&nbsp;📶&nbsp;&nbsp;🔋</span>
+    </div>
+
+    <div class="ig-topbar">
+      <div class="handle">u.pleat
+        <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="icons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M4 4h16v13H7l-3 3V4z"/></svg>
+      </div>
+    </div>
+
+    <div class="profile">
+      <div class="profile-top">
+        <div class="avatar-ring"><div class="avatar"><div class="avatar-inner">UL</div></div></div>
+        <div class="stats">
+          <div><b>0</b><span>게시물</span></div>
+          <div><b>-</b><span>팔로워</span></div>
+          <div><b>-</b><span>팔로우</span></div>
+        </div>
+      </div>
+      <div class="bio">
+        <div class="name">UPLEAT 유플리트</div>
+        <div class="category">UX/UI 디자인 스튜디오</div>
+        기획·디자인·구축을 하나의 흐름으로 설계합니다.<br>
+        프로젝트 회고와 리서치는 Portfolio·Journal에.<br>
+        협업 문의 → <a href="#">{웹사이트 링크}</a>
+      </div>
+      <div class="profile-btns">
+        <button>프로필 편집</button>
+        <button>프로필 공유</button>
+      </div>
+      <div class="highlights">
+        <div class="hl"><div class="hl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 7h5l2 2h11v10H3z"/></svg></div><span>Portfolio</span></div>
+        <div class="hl"><div class="hl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 4h13l3 3v13H4z"/><path d="M8 9h9M8 13h9M8 17h5"/></svg></div><span>Journal</span></div>
+        <div class="hl"><div class="hl-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 012-2h2a2 2 0 012 2v2"/></svg></div><span>채용</span></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="6" height="6"/><rect x="9.5" y="3" width="6" height="6"/><rect x="16" y="3" width="5" height="6"/><rect x="3" y="9.5" width="6" height="6"/><rect x="9.5" y="9.5" width="6" height="6"/><rect x="16" y="9.5" width="5" height="6"/><rect x="3" y="16" width="6" height="5"/><rect x="9.5" y="16" width="6" height="5"/><rect x="16" y="16" width="5" height="5"/></svg></div>
+      <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 8l6 4-6 4z"/></svg></div>
+      <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 3 3-3 4 4"/></svg></div>
+    </div>
+
+    <div class="tap-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8e8e8e" stroke-width="1.8"><path d="M9 11V6.5a1.5 1.5 0 013 0V11m0-2V4.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V13c0 4-2 7-6 7s-6-2-8-5l-1.3-2.2a1.4 1.4 0 012.2-1.7L7 13"/></svg>
+      썸네일을 탭하면 게시물이 열립니다
+    </div>
+
+    <div class="grid">
+      <div class="tile t1" onclick="openPost(1)"><div class="carousel-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="14" rx="2" opacity=".5"/><rect x="7" y="7" width="14" height="14" rx="2"/></svg></div><div><div class="num">①</div><div class="lbl">프로젝트<br>케이스형</div></div></div>
+      <div class="tile t2" onclick="openPost(2)"><div class="carousel-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="14" rx="2" opacity=".5"/><rect x="7" y="7" width="14" height="14" rx="2"/></svg></div><div><div class="num">②</div><div class="lbl">인사이트<br>요약형</div></div></div>
+      <div class="tile t3" onclick="openPost(3)"><div><div class="num">③</div><div class="lbl">공지·채용형<br>(리쿠르팅)</div></div></div>
+    </div>
+
+  </div>
+
+  <!-- ① 프로젝트 케이스형 -->
+  <div class="post-page" id="post-1">
+    <div class="post-topbar">
+      <button class="back-btn" onclick="closePost(1)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="post-topbar-title"><span class="dot" style="background:#33517d;"></span>FORM 01 · 프로젝트 케이스형</div>
+      <span class="post-topbar-spacer"></span>
+    </div>
+    <div class="post-head">
+      <div class="post-avatar">UL</div>
+      <div class="uname">u.pleat</div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>
+    </div>
+    <div class="media t1">
+      <span class="slot-index">1 / 4</span>
+      <div class="slot-title">커버</div>
+      <div class="slot-desc">{클라이언트명} × UPLEAT<br>{프로젝트 한 줄 컨셉}</div>
+      <div class="dots"><span class="on"></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="action-row">
+      <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 000-7.6z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3-.5L3 21l1.7-4.8a8.3 8.3 0 01-1.7-5A8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      <svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+    </div>
+    <div class="likes">좋아요 87개</div>
+    <div class="caption">
+      <span class="line"><span class="cu">u.pleat</span><mark>{프로젝트명}</mark> — <mark>{클라이언트명}</mark></span>
+      <span class="line"><mark>{프로젝트를 한 문장으로 정의}</mark></span>
+      <span class="line">&nbsp;</span>
+      <span class="line">기획부터 디자인, 구축까지 하나의 흐름으로 이어갔습니다.</span>
+      <span class="line"><mark>{설계 과정에서 가장 고민했던 지점 1~2문장}</mark></span>
+      <span class="line">&nbsp;</span>
+      <span class="line">전체 케이스 스터디는 프로필 링크(Portfolio)에서 볼 수 있어요.</span>
+      <span class="line">&nbsp;</span>
+      <span class="line htag">#유플리트 #UPLEAT #UIUX디자인 #<mark>{클라이언트명}</mark> #<mark>{프로젝트카테고리}</mark></span>
+    </div>
+    <div class="meta">댓글 0개 모두 보기 · 게시 예정</div>
+  </div>
+
+  <!-- ② 인사이트 요약형 -->
+  <div class="post-page" id="post-2">
+    <div class="post-topbar">
+      <button class="back-btn" onclick="closePost(2)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="post-topbar-title"><span class="dot" style="background:#1f9c82;"></span>FORM 02 · 인사이트 요약형</div>
+      <span class="post-topbar-spacer"></span>
+    </div>
+    <div class="post-head">
+      <div class="post-avatar">UL</div>
+      <div class="uname">u.pleat</div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>
+    </div>
+    <div class="media t2">
+      <span class="slot-index">1 / 2</span>
+      <div class="slot-title">타이틀 카드</div>
+      <div class="slot-desc">{리서치 주제 — 결론형 헤드라인}<br><span style="font-size:12px;font-weight:400;opacity:.8;">예: "인스타그램은 이미 업계 표준입니다"</span></div>
+      <div class="dots"><span class="on"></span><span></span></div>
+    </div>
+    <div class="action-row">
+      <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 000-7.6z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3-.5L3 21l1.7-4.8a8.3 8.3 0 01-1.7-5A8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      <svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+    </div>
+    <div class="likes">좋아요 54개</div>
+    <div class="caption">
+      <span class="line"><span class="cu">u.pleat</span><mark>{결론형 헤드라인}</mark></span>
+      <span class="line">&nbsp;</span>
+      <span class="line"><mark>{리서치를 시작한 계기 1문장}</mark></span>
+      <span class="line"><mark>{핵심 발견 2~3문장}</mark></span>
+      <span class="line">&nbsp;</span>
+      <span class="line">전문은 Journal과 브런치에 정리해 뒀어요. (링크는 프로필에)</span>
+      <span class="line">&nbsp;</span>
+      <span class="line htag">#유플리트 #UXUI리서치 #<mark>{주제키워드1}</mark> #<mark>{주제키워드2}</mark></span>
+    </div>
+    <div class="meta">댓글 0개 모두 보기 · 게시 예정</div>
+  </div>
+
+  <!-- ③ 공지·채용형(리쿠르팅) -->
+  <div class="post-page" id="post-3">
+    <div class="post-topbar">
+      <button class="back-btn" onclick="closePost(3)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="post-topbar-title"><span class="dot" style="background:#dd6a2e;"></span>FORM 03 · 공지·채용형</div>
+      <span class="post-topbar-spacer"></span>
+    </div>
+    <div class="post-head">
+      <div class="post-avatar">UL</div>
+      <div class="uname">u.pleat</div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>
+    </div>
+    <div class="media t3">
+      <div class="slot-title">단일 이미지 / 채용 공고 카드</div>
+      <div class="slot-desc">[채용 공고]<br><span style="font-size:12px;font-weight:400;opacity:.85;">{모집 포지션 한 줄}</span></div>
+    </div>
+    <div class="action-row">
+      <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 000-7.6z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3-.5L3 21l1.7-4.8a8.3 8.3 0 01-1.7-5A8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      <svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+    </div>
+    <div class="likes">좋아요 29개</div>
+    <div class="caption">
+      <span class="line"><span class="cu">u.pleat</span>[채용 공고]</span>
+      <span class="line"><mark>{모집 포지션 — 예: UX/UI 디자이너, 경력 n년 이상}</mark></span>
+      <span class="line">&nbsp;</span>
+      <span class="line"><mark>{합류 후 함께 할 일 1문장}</mark></span>
+      <span class="line">&nbsp;</span>
+      <span class="line">지원 마감: <mark>{날짜}</mark></span>
+      <span class="line">지원 방법: <mark>{지원 링크 또는 이메일}</mark></span>
+      <span class="line">&nbsp;</span>
+      <span class="line htag">#유플리트 #UIUX채용 #<mark>{직군}</mark> #디자이너채용</span>
+    </div>
+    <div class="meta">댓글 0개 모두 보기 · 게시 예정</div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<div class="legend-wrap">
+  <h3>운영 가이드 요약</h3>
+  <table>
+    <tr><th>폼</th><th>목적</th><th>소스</th><th>권장 빈도</th></tr>
+    <tr>
+      <td class="tag"><span class="dot-lg d1"></span>① 케이스형</td>
+      <td>포트폴리오 유입, 리드 전환</td>
+      <td>Portfolio 프로젝트 회고 요약</td>
+      <td>프로젝트 완료 시마다</td>
+    </tr>
+    <tr>
+      <td class="tag"><span class="dot-lg d2"></span>② 인사이트형</td>
+      <td>전문성 신호, 브런치 트래픽 연결</td>
+      <td>Journal·브런치 글 요약 티저</td>
+      <td>월 2~3회</td>
+    </tr>
+    <tr>
+      <td class="tag"><span class="dot-lg d3"></span>③ 공지·채용형</td>
+      <td>채용 리드 확보</td>
+      <td>신규 (채용 공고)</td>
+      <td>채용 수요 발생 시</td>
+    </tr>
+  </table>
+</div>
+
+<div class="footnote">
+  ①·②는 유플리트가 이미 보유한 Portfolio·Journal·브런치 콘텐츠를 인스타그램 형식에 맞게 재구성한 것이고, ③은 채용 공고를 위한 신규 형식입니다. 계정 핸들은 @u.pleat로 반영했고, 웹사이트 링크는 실제 값으로 교체하세요. 그리드 썸네일 클릭 → 상세 화면 전환 → back 버튼으로 복귀하는 흐름은 실제 iOS/Android 인스타그램 앱의 프로필 탐색 방식을 그대로 재현했습니다.
+</div>
+
+<script>
+  function openPost(n){
+    var page = document.getElementById('post-' + n);
+    document.getElementById('page-grid').style.display = 'none';
+    page.style.display = 'flex';
+    document.getElementById('screen').scrollTop = 0;
+  }
+  function closePost(n){
+    var page = document.getElementById('post-' + n);
+    page.classList.add('closing');
+    page.addEventListener('animationend', function handler(){
+      page.style.display = 'none';
+      page.classList.remove('closing');
+      page.removeEventListener('animationend', handler);
+      document.getElementById('page-grid').style.display = 'block';
+    });
+  }
+</script>
+
+</body>
+</html>

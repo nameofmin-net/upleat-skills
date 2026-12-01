@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그로우웍스 2026 상반기 타운홀 | 영상 분석 리포트</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ===== 영상 회의록 디자인 시스템 (레퍼런스) — 이 style 블록을 그대로 복사해 사용 =====
+   팀 운영 영상 분석 리포트(아카이브 게시본) 원본 CSS에서 추출.
+   핵심 팔레트: #191F28(제목) #4E5968(본문) #8B95A1(보조) #3182F6(강조/타임스탬프) #EBF2FE(강조 틴트)
+               #F2F4F6(박스) #E5E8EB(보더) #6B7684(설명) #333D4B(진한 본문)
+   허용 확장 팔레트(아래 정의된 용도로만 사용):
+               상태 점: #00C471(완료/긍정) #FFC800(주의) #FF5050(위험) #D1D6DB(중립)
+               회고 카드: keep #E8F5E9/#A5D6A7 · problem #FFF3E0/#FFCC80 · try #E3F2FD/#90CAF9
+               핵심 메시지 그라데이션: #191F28→#333D4B
+   색상 규칙: 이 style 블록에 이미 정의된 색은 전부 허용 — 금지 대상은 블록에 없는 색의 신규 도입.
+   금지: 요소 좌측에만 색을 칠한 장식 띠(border-left 색상 강조) 신규 사용 금지.
+   디자인 교체 시 유지할 3가지: ① 각 컴포넌트의 <!-- 용도 --> 주석 ② .ts 배지의 a/span 양립
+   ③ 상단 허용 팔레트 주석 — 이 셋이 빠지면 스킬의 생성 품질이 떨어진다. */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:#fff; color:#4E5968; font-size:17px; line-height:1.8; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word; }
+.article-wrap { max-width:1280px; margin:0 auto; padding:80px 24px; }
+a { color:#3182F6; }
+
+/* ---- Headings / title ---- */
+h1 { font-size:36px; font-weight:700; color:#191F28; margin-bottom:8px; }
+h2 { font-size:26px; font-weight:700; color:#191F28; margin:56px 0 16px; padding-bottom:12px; border-bottom:2px solid #E5E8EB; scroll-margin-top:20px; }
+h3 { font-size:20px; font-weight:600; color:#191F28; margin:32px 0 12px; }
+h4 { font-size:17px; font-weight:600; color:#191F28; margin:24px 0 8px; }
+p { margin-bottom:16px; }
+strong { color:#191F28; font-weight:700; }
+.title-meta { font-size:15px; color:#8B95A1; margin-bottom:32px; }
+.title-meta a { font-weight:600; }
+
+/* ---- Highlight Box (한줄 요약) ---- */
+.highlight-box { background:#F2F4F6; border-radius:12px; padding:20px 24px; margin:16px 0; }
+.highlight-box p:last-child { margin-bottom:0; }
+
+/* ---- 기본 정보 스탯 카드 ---- */
+.stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:16px 0; }
+.stat-card { background:#F2F4F6; border-radius:12px; padding:20px; text-align:center; }
+.stat-value { font-size:28px; font-weight:700; color:#191F28; }
+.stat-label { font-size:14px; color:#8B95A1; margin-top:4px; }
+
+/* ---- TOC ---- */
+.toc { background:#F2F4F6; border-radius:12px; padding:28px 32px; margin:32px 0 48px; }
+.toc-title { font-size:18px; font-weight:700; color:#191F28; margin-bottom:16px; }
+.toc-list { display:grid; grid-template-columns:1fr 1fr; gap:8px 32px; list-style:none; }
+.toc-list a { color:#4E5968; text-decoration:none; font-size:15px; transition:color .15s; }
+.toc-list a:hover { color:#3182F6; }
+
+/* ---- 타임스탬프 배지 (a=영상 해당 시점 링크, span=URL 없을 때 — 외형 동일) ---- */
+.ts { display:inline-block; color:#3182F6; font-weight:700; text-decoration:none; white-space:nowrap; font-size:13px;
+  background:#EBF2FE; padding:2px 10px; border-radius:6px; }
+a.ts:hover { text-decoration:underline; }
+
+/* ---- Timeline ---- */
+.timeline-list { margin:16px 0; }
+.timeline-item { display:flex; gap:16px; padding:14px 0; border-bottom:1px solid #F2F4F6; }
+.timeline-time { min-width:90px; font-size:15px; font-weight:600; color:#3182F6; }
+.timeline-time a { color:#3182F6; text-decoration:none; }
+.timeline-time a:hover { text-decoration:underline; }
+.timeline-title { font-weight:600; color:#191F28; font-size:16px; }
+.timeline-desc { font-size:15px; color:#6B7684; margin-top:4px; }
+
+/* ---- 장면(Scene) 항목 — 프레임 캡처 없이 타임스탬프 링크 + 기록으로 구성 ---- */
+.scene-list { margin:16px 0; }
+.scene-item { padding:20px 0; border-bottom:1px solid #F2F4F6; }
+.scene-item:last-child { border-bottom:none; }
+.scene-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.scene-head h3 { margin:0; font-size:17px; }
+.scene-no { font-size:13px; font-weight:700; color:#8B95A1; }
+.scene-item p { font-size:15.5px; color:#4E5968; margin-bottom:8px; }
+.scene-item p:last-child { margin-bottom:0; }
+
+/* ---- Status Dots ---- */
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+.dot-green { background:#00C471; }
+.dot-yellow { background:#FFC800; }
+.dot-red { background:#FF5050; }
+.dot-gray { background:#D1D6DB; }
+
+/* ---- Tables ---- */
+.process-detail-table { width:100%; border-collapse:collapse; margin:16px 0; }
+.process-detail-table th { text-align:left; font-size:14px; font-weight:600; color:#8B95A1; padding:10px 12px; border-bottom:2px solid #E5E8EB; }
+.process-detail-table td { padding:12px; font-size:15px; vertical-align:top; border-bottom:1px solid #F2F4F6; }
+.process-detail-table th.col-24 { width:24%; }
+.process-detail-table th.col-30 { width:30%; }
+
+/* ---- Feature cards (주제 상세 블록) ---- */
+.feature-list { display:flex; flex-direction:column; gap:12px; margin:16px 0; }
+.feature-card { background:#F2F4F6; border-radius:12px; padding:24px 28px; }
+.feature-name { font-weight:700; color:#191F28; font-size:17px; margin-bottom:8px; }
+.feature-card p { font-size:15px; }
+.feature-card p:last-child { margin-bottom:0; }
+
+/* ---- 액션 아이템 ---- */
+.action-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+.action-item { background:#F2F4F6; border-radius:10px; padding:18px 20px; }
+.action-item strong { color:#191F28; }
+.action-item .deadline { font-size:14px; color:#8B95A1; margin-top:8px; }
+
+/* ---- KPT 회고 카드 (회고 성격 영상일 때만) ---- */
+.kpt-section { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin:16px 0; }
+.kpt-card { border-radius:12px; padding:24px; }
+.kpt-keep { background:#E8F5E9; border:1px solid #A5D6A7; }
+.kpt-problem { background:#FFF3E0; border:1px solid #FFCC80; }
+.kpt-try { background:#E3F2FD; border:1px solid #90CAF9; }
+.kpt-card h4 { margin-top:0; }
+.kpt-card ul { padding-left:20px; margin:8px 0 0; }
+.kpt-card li { font-size:15px; margin-bottom:6px; }
+
+/* ---- 체크리스트 ---- */
+.checklist-section { margin:16px 0; }
+.checklist-item { display:flex; align-items:center; gap:10px; padding:8px 0; font-size:15px; }
+.checklist-item input[type="checkbox"] { width:18px; height:18px; accent-color:#191F28; }
+
+/* ---- 발언 인용 카드 ---- */
+.quote-list { display:flex; flex-direction:column; gap:4px; margin:8px 0; }
+.quote-card { background:#F2F4F6; border-radius:8px; padding:10px 16px; font-size:15px; line-height:1.7; color:#333D4B; }
+.quote-card::before { content:'\201C'; font-size:20px; color:#8B95A1; font-weight:700; margin-right:4px; }
+.quote-src { font-size:13px; color:#8B95A1; font-weight:600; margin:2px 0 8px 16px; }
+
+/* ---- 핵심 메시지 ---- */
+.key-message { background:linear-gradient(135deg,#191F28,#333D4B); color:#fff; border-radius:16px; padding:32px 36px; margin:24px 0; text-align:center; }
+.key-message h3 { color:#fff; margin:0 0 8px; font-size:24px; }
+.key-message p { color:#D1D6DB; margin-bottom:0; font-size:16px; }
+
+/* ---- Footer ---- */
+.foot { margin-top:80px; padding-top:28px; border-top:1px solid #E5E8EB; font-size:13.5px; color:#8B95A1; }
+.foot strong { color:#4E5968; }
+
+@media print { * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .article-wrap{padding:20px;} .toc{page-break-after:always;} h2{page-break-before:always;} }
+
+@media (max-width:768px) {
+  .article-wrap { padding:32px 16px; }
+  h1 { font-size:28px; }
+  h2 { font-size:22px; }
+  .toc-list { grid-template-columns:1fr; }
+  .action-grid { grid-template-columns:1fr; }
+  .kpt-section { grid-template-columns:1fr; }
+  .stat-grid { grid-template-columns:1fr 1fr; }
+  .timeline-item { flex-direction:column; gap:4px; }
+  .key-message { padding:24px 20px; }
+  .key-message h3 { font-size:20px; }
+  .process-detail-table { font-size:13.5px; }
+  .process-detail-table th, .process-detail-table td { padding:9px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="article-wrap">
+
+  <!-- 용도: 문서 머리 — 제목 + 영상 메타(일시·길이·성격·영상 링크) -->
+  <h1>그로우웍스 2026 상반기 타운홀</h1>
+  <p class="title-meta">2026.06.05 (금) · 27분 12초 · 전사 공유회 · 발표 김단우 대표 · <a href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener">영상 보기 ↗</a> · <em>샘플 문서 — 인물·내용·링크는 모두 가상</em></p>
+
+  <!-- 용도: 한줄 요약(.highlight-box) — 영상 전체를 1~3문장으로 압축 -->
+  <div class="highlight-box">
+    <p><strong>한줄 요약:</strong> 그로우웍스 대표가 상반기 성과(신규 고객 12곳 확보, 핵심 제품 v2 출시)와 과제(이탈률 증가, 응대 지연)를 회고하고, 하반기에는 온보딩 자동화와 고객 성공팀 신설로 이탈률을 절반으로 낮추겠다는 전사 방향을 공유한 타운홀입니다.</p>
+  </div>
+
+  <!-- 용도: 기본 정보 스탯(.stat-grid) — 영상 길이·장면 수·결정·액션 수 -->
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-value">27:12</div><div class="stat-label">영상 길이</div></div>
+    <div class="stat-card"><div class="stat-value">14</div><div class="stat-label">장면(주제 전환)</div></div>
+    <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">결정사항</div></div>
+    <div class="stat-card"><div class="stat-value">4</div><div class="stat-label">액션 아이템</div></div>
+  </div>
+
+  <!-- 용도: 목차(.toc) — 섹션 id 앵커 -->
+  <nav class="toc">
+    <div class="toc-title">목차</div>
+    <ul class="toc-list">
+      <li><a href="#timeline">타임라인</a></li>
+      <li><a href="#scenes">장면별 상세 기록</a></li>
+      <li><a href="#opening">오프닝: 상반기 하이라이트</a></li>
+      <li><a href="#kpt">상반기 KPT 회고</a></li>
+      <li><a href="#challenge">하반기 도전 과제</a></li>
+      <li><a href="#message">핵심 메시지</a></li>
+      <li><a href="#decisions">결정사항</a></li>
+      <li><a href="#actions">액션 아이템</a></li>
+      <li><a href="#checklist">체크리스트</a></li>
+      <li><a href="#glossary">용어 사전</a></li>
+      <li><a href="#risks">리스크</a></li>
+    </ul>
+  </nav>
+
+  <!-- 용도: 타임라인(.timeline-list) — 주요 시점별 요약, 시간은 영상 타임스탬프 링크 -->
+  <h2 id="timeline">타임라인</h2>
+  <div class="timeline-list">
+    <div class="timeline-item">
+      <div class="timeline-time"><a href="https://www.youtube.com/watch?v=VIDEO_ID&t=0s" target="_blank" rel="noopener">00:00</a></div>
+      <div><div class="timeline-title">오프닝 — 상반기 하이라이트</div><div class="timeline-desc">신규 고객 12곳 확보 소식과 함께 타운홀 시작</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time"><a href="https://www.youtube.com/watch?v=VIDEO_ID&t=255s" target="_blank" rel="noopener">04:15</a></div>
+      <div><div class="timeline-title">상반기 KPT 회고</div><div class="timeline-desc">Keep(성과) · Problem(과제) · Try(시도)로 상반기 정리</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time"><a href="https://www.youtube.com/watch?v=VIDEO_ID&t=830s" target="_blank" rel="noopener">13:50</a></div>
+      <div><div class="timeline-title">하반기 도전 과제 발표</div><div class="timeline-desc">온보딩 자동화 · 고객 성공팀 신설 두 축 제시</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time"><a href="https://www.youtube.com/watch?v=VIDEO_ID&t=1305s" target="_blank" rel="noopener">21:45</a></div>
+      <div><div class="timeline-title">질의응답 및 마무리</div><div class="timeline-desc">채용 일정·팀 이동 기준 질문에 답변 후 핵심 메시지로 마무리</div></div>
+    </div>
+  </div>
+
+  <!-- 용도: 장면별 상세 기록(.scene-list) — 주제 전환점마다 1장면. 프레임 캡처 대신
+       타임스탬프 배지(.ts)로 영상 해당 시점을 참조. 발언 인용은 .quote-card.
+       실제 생성 시에는 나눈 모든 장면을 빠짐없이 수록한다(stat의 장면 수와 scene-item 개수 일치) —
+       아래 3개는 샘플 분량 절약용 발췌일 뿐임 -->
+  <h2 id="scenes">장면별 상세 기록</h2>
+  <p>주제가 전환되는 지점마다 장면으로 나눠 기록합니다. 시간 배지를 누르면 영상의 해당 시점으로 이동합니다. <em>(샘플에서는 14개 장면 중 대표 3개만 수록)</em></p>
+  <div class="scene-list">
+    <div class="scene-item">
+      <div class="scene-head"><span class="scene-no">장면 01</span><a class="ts" href="https://www.youtube.com/watch?v=VIDEO_ID&t=0s" target="_blank" rel="noopener">00:00</a><h3>오프닝 — "숫자로 시작하겠습니다"</h3></div>
+      <p>대표가 상반기 핵심 수치 3개(신규 고객 12곳, 제품 v2 출시, 월 사용자 1.8배)를 화면에 띄우며 시작. 작년 같은 기간 대비 신규 고객이 2배라는 점을 강조했다.</p>
+      <div class="quote-list"><div class="quote-card">작년 이맘때 우리는 6곳이었습니다. 지금은 12곳이고, 더 중요한 건 이 12곳이 전부 소개로 왔다는 사실이에요.</div></div>
+      <div class="quote-src">— 김단우 대표</div>
+    </div>
+    <div class="scene-item">
+      <!-- 영상 URL이 없는 경우의 표기 예: span.ts — 외형 동일, 클릭만 없음 -->
+      <div class="scene-head"><span class="scene-no">장면 06</span><span class="ts">08:30</span><h3>Problem — 이탈률 데이터 공개</h3></div>
+      <p>온보딩 후 3개월 내 이탈률이 18%에서 26%로 올라간 그래프를 공개. 원인으로 초기 설정의 복잡함과 응대 지연(평균 9시간)을 지목했다. 숨기지 않고 전사에 공유한다는 점을 명시.</p>
+    </div>
+    <div class="scene-item">
+      <div class="scene-head"><span class="scene-no">장면 11</span><a class="ts" href="https://www.youtube.com/watch?v=VIDEO_ID&t=1010s" target="_blank" rel="noopener">16:50</a><h3>고객 성공팀 신설 발표</h3></div>
+      <p>하반기 조직 개편의 핵심으로 고객 성공팀 신설을 발표. 7월 중 내부 이동 공모를 먼저 진행하고, 부족 인원은 외부 채용으로 채운다는 순서를 제시했다.</p>
+      <div class="quote-list"><div class="quote-card">팀 이동을 먼저 열어주는 건가요, 외부 채용이 먼저인가요?</div></div>
+      <div class="quote-src">— 질문자 A (추정)</div>
+    </div>
+  </div>
+
+  <!-- 용도: 주제별 상세 섹션 — 영상 내용에 따라 구성. 블록은 .feature-card -->
+  <h2 id="opening">오프닝: 상반기 하이라이트</h2>
+  <div class="feature-list">
+    <div class="feature-card"><div class="feature-name">신규 고객 12곳 — 전원 소개 유입</div><p>광고 없이 기존 고객 소개만으로 확보. 대표는 "제품이 영업하고 있다는 증거"라고 해석했다.</p></div>
+    <div class="feature-card"><div class="feature-name">핵심 제품 v2 출시</div><p>4월 출시 후 월 사용자 1.8배 증가. 다만 신규 기능의 초기 설정 단계가 길어진 것이 뒤의 이탈률 문제와 연결된다.</p></div>
+  </div>
+
+  <!-- 용도: KPT 회고(.kpt-section) — 회고 성격 영상일 때만 포함 -->
+  <h2 id="kpt">상반기 KPT 회고</h2>
+  <div class="kpt-section">
+    <div class="kpt-card kpt-keep"><h4>Keep — 잘한 것</h4><ul><li>소개 기반 고객 확보 구조</li><li>제품 v2 정시 출시</li><li>주간 전사 공유 문화 정착</li></ul></div>
+    <div class="kpt-card kpt-problem"><h4>Problem — 과제</h4><ul><li>3개월 내 이탈률 18% → 26%</li><li>문의 응대 평균 9시간</li><li>온보딩 초기 설정 복잡</li></ul></div>
+    <div class="kpt-card kpt-try"><h4>Try — 하반기 시도</h4><ul><li>온보딩 자동화 (설정 3단계로 축소)</li><li>고객 성공팀 신설</li><li>응대 목표 2시간 이내</li></ul></div>
+  </div>
+
+  <h2 id="challenge">하반기 도전 과제</h2>
+  <div class="feature-list">
+    <div class="feature-card"><div class="feature-name">① 온보딩 자동화</div><p>초기 설정을 현행 9단계에서 3단계로 줄이고, 설정 완료까지 걸리는 시간을 30분 이내로 단축한다. 9월 말 적용 목표.</p></div>
+    <div class="feature-card"><div class="feature-name">② 고객 성공팀 신설</div><p>응대와 온보딩 지원을 전담하는 팀을 신설해 이탈률을 연말까지 13% 이하로 낮춘다. 7월 내부 공모 → 8월 외부 채용 순.</p></div>
+  </div>
+
+  <!-- 용도: 핵심 메시지(.key-message) — 영상 전체를 관통하는 한 문장 -->
+  <h2 id="message">핵심 메시지</h2>
+  <div class="key-message">
+    <h3>"새 고객을 늘리는 것보다, 온 고객이 떠나지 않게 하는 반 년"</h3>
+    <p>하반기 전사 우선순위는 성장보다 유지 — 모든 팀의 목표가 이탈률 한 가지 숫자로 연결됩니다.</p>
+  </div>
+
+  <!-- 용도: 결정사항(.process-detail-table) — 영상에서 확정 발표된 것만 -->
+  <h2 id="decisions">결정사항</h2>
+  <table class="process-detail-table">
+    <thead><tr><th class="col-30">결정</th><th>내용·근거</th></tr></thead>
+    <tbody>
+      <tr><td><strong>고객 성공팀 신설</strong></td><td>7월 내부 공모 → 8월 외부 채용. 이탈률 대응 전담 조직 필요성에 따른 결정</td></tr>
+      <tr><td><strong>온보딩 자동화 9월 적용</strong></td><td>설정 9단계 → 3단계 축소. 제품팀 하반기 1순위 과제로 확정</td></tr>
+      <tr><td><strong>전사 목표 일원화</strong></td><td>하반기 전사 공통 지표를 "3개월 내 이탈률"로 통일 (연말 13% 이하)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 용도: 액션 아이템(.action-grid) — 담당·기한 명시, 없으면 "-" -->
+  <h2 id="actions">액션 아이템</h2>
+  <div class="action-grid">
+    <div class="action-item"><strong>고객 성공팀 내부 공모 공지</strong><div class="deadline">담당: 피플팀 · 기한: 7월 첫째 주</div></div>
+    <div class="action-item"><strong>온보딩 3단계 축소 설계안</strong><div class="deadline">담당: 제품팀 · 기한: 7/31</div></div>
+    <div class="action-item"><strong>응대 2시간 목표 운영 프로세스 정리</strong><div class="deadline">담당: 고객지원팀 · 기한: 8월 중</div></div>
+    <div class="action-item"><strong>이탈률 대시보드 전사 공개</strong><div class="deadline">담당: 데이터팀 · 기한: -</div></div>
+  </div>
+
+  <!-- 용도: 체크리스트(.checklist-section) — 시청자가 따라 확인할 항목 -->
+  <h2 id="checklist">체크리스트</h2>
+  <div class="checklist-section">
+    <label class="checklist-item"><input type="checkbox"> 우리 팀의 하반기 목표가 이탈률 지표와 어떻게 연결되는지 확인했다</label>
+    <label class="checklist-item"><input type="checkbox"> 고객 성공팀 내부 공모 일정(7월 첫째 주)을 확인했다</label>
+    <label class="checklist-item"><input type="checkbox"> 내 업무 중 온보딩 자동화와 겹치는 부분을 파악했다</label>
+  </div>
+
+  <!-- 용도: 용어 사전(.process-detail-table) — 영상에 나온 용어를 시청자 눈높이로 -->
+  <h2 id="glossary">용어 사전</h2>
+  <table class="process-detail-table">
+    <thead><tr><th class="col-24">용어</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td><strong>이탈률</strong></td><td>가입 후 3개월 안에 서비스를 떠난 고객의 비율 — 이번 타운홀의 핵심 지표</td></tr>
+      <tr><td><strong>온보딩</strong></td><td>신규 고객이 제품을 처음 설정하고 익히는 과정</td></tr>
+      <tr><td><strong>KPT 회고</strong></td><td>Keep(유지할 것)·Problem(문제)·Try(시도할 것)로 나눠 돌아보는 회고 방식</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 용도: 리스크 — .process-detail-table + .dot 심각도 점 (빨강=위험, 노랑=주의, 초록=양호, 회색=중립/모니터링 전) -->
+  <h2 id="risks">리스크</h2>
+  <table class="process-detail-table">
+    <thead><tr><th class="col-30">리스크</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><span class="dot dot-red"></span><strong>채용 지연</strong></td><td>고객 성공팀 외부 채용이 늦어지면 하반기 이탈률 목표 자체가 흔들림 — 대표가 직접 언급한 최대 변수</td></tr>
+      <tr><td><span class="dot dot-yellow"></span><strong>제품 일정 충돌</strong></td><td>온보딩 자동화가 기존 로드맵 기능과 리소스를 경쟁 — 우선순위 조정 필요</td></tr>
+      <tr><td><span class="dot dot-green"></span><strong>소개 유입 둔화</strong></td><td>현재는 견조하나 유지 전제 — 분기별 모니터링만 합의</td></tr>
+      <tr><td><span class="dot dot-gray"></span><strong>환율 영향</strong></td><td>해외 결제 비중이 낮아 즉시 영향 없음 — 분기 점검 항목으로만 등록 (모니터링 전)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 용도: 문서 꼬리 — 샘플 고지 + 작성 기준 -->
+  <div class="foot">
+    <strong>영상 회의록 샘플 안내</strong> — 이 문서는 영상 회의록 스킬의 디자인 레퍼런스용 샘플입니다. 등장하는 회사·인물·수치·영상 링크(VIDEO_ID)는 모두 가상이며, 실제 생성 시 이 레이아웃·구성·스타일을 그대로 따르고 타임스탬프 링크에는 실제 영상 URL을 사용합니다.<br>
+    작성 기준: 자막 원문 대조 누락 0% · 섹션·문단·문장 3단 전수 이해 · 발언 인용은 의미 변형 없이 원문 유지 · 추측 내용 기록 금지(화자 추정만 "(추정)" 표시로 허용) · 자체 점수 평가 90점 이상
+  </div>
+
+</div>
+</body>
+</html>

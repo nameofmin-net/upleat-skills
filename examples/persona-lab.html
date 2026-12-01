@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>퍼소나 랩 — 레퍼런스 디자인</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap">
+<style>
+/* ===== 퍼소나 랩 디자인 시스템 — Revolut 스타일 반영 (DESIGN-revolut.md 기준, 2026-08 개정) =====
+   이 style 블록을 그대로 복사해 사용한다. 새 CSS 클래스·새 색상 신규 도입 금지.
+
+   브랜드 프라이머리: #0029D2 (요청 반영 — Revolut 원본 코발트바이올렛 #494fdf 대체)
+   투모드 캔버스: 캔버스다크 #000000(스토리텔링, 히어로/결론 밴드) ↔ 캔버스라이트 #ffffff(카탈로그, 본문)
+                 — 섹션 단위 풀블리드 전환. 근사 검정(#0a0a0a 등) 금지, 순수 블랙만 사용.
+   타이포: 디스플레이 = General Sans 500/600 (Aeonik Pro 대체) · 본문 = Inter 400/600
+          한글은 두 폰트 모두 한글 글리프가 없어 Pretendard로 자동 폴백 — 라틴/숫자만 디스플레이 폰트로 렌더링됨(의도된 동작).
+   래디우스: pill(뱃지·태그·칩) = full(9999px) · 카드 = lg(20px) · 작은 타일/아바타 = md(12px) · 히어로/결론 밴드 = none(0)
+   뎁스: 드롭섀도우 전면 금지. 뎁스는 오직 캔버스↔surface-elevated 명도 전환과 hairline 보더로만 표현.
+   아키타입 색(퍼소나 5축) — 채도 높은 프로덕트 컬러로 구분:
+     핵심(primary)   #0029D2 블루   · 보조(secondary) #E61E49 핑크
+     극단(extreme)   #EC7E00 오렌지 · 접근성(a11y)     #428619 그린
+     이해관계자(stake) #5C5E60 그레이
+   금지: 드롭섀도우 / 파스텔 틴트 박스 남용(원색은 verdict·featured 등 강조 순간에만 solid로) /
+         한글에 -0.02em 초과하는 letter-spacing / canvas-dark 위에 surface-elevated 외 추가 dark 레이어. */
+:root{
+  --primary:#0029D2; --primary-bright:#3B5CFF; --primary-deep:#001C94; --on-primary:#ffffff;
+  --ink:#191C1F; --text-body:#1F2226; --charcoal:#3A3D40; --mute:#505A63; --ash:#5C5E60; --stone:#8D969E; --faint:#C9C9CD;
+  --on-dark:#ffffff; --on-dark-mute:rgba(255,255,255,.72);
+  --canvas-light:#ffffff; --canvas-dark:#000000;
+  --surface-soft:#F4F4F4; --surface-card:#ffffff; --surface-elevated:#16181A;
+  --hairline-light:#E2E2E7; --hairline-dark:rgba(255,255,255,.12);
+  --link:#376CD5;
+  --accent-warning:#EC7E00; --accent-warning-tint:#FDECDA;
+  --accent-danger:#E23B4A; --accent-danger-tint:#FCEAEA;
+  --arch-primary:#0029D2; --arch-primary-tint:#E7EBFB;
+  --arch-secondary:#E61E49; --arch-secondary-tint:#FCE8EC;
+  --arch-extreme:#EC7E00; --arch-extreme-tint:#FDECDA;
+  --arch-a11y:#428619; --arch-a11y-tint:#E8F3E0;
+  --arch-stake:#5C5E60; --arch-stake-tint:#EEEEEF;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-full:9999px;
+  --font-display:'General Sans','Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+  --font-body:'Inter','Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-body); background:var(--canvas-light); color:var(--text-body);
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word; }
+.wrap { max-width:1160px; margin:0 auto; padding:64px 24px 110px; }
+a { color:var(--link); }
+
+/* ---- Hero (풀블리드 다크 밴드) ---- */
+.hero-dark { width:100%; background:var(--canvas-dark); padding:88px 24px 56px;
+  padding-inline:max(24px, calc((100% - 1160px)/2)); }
+.eyebrow { display:inline-block; font-family:var(--font-body); font-size:12.5px; font-weight:700; letter-spacing:.06em;
+  color:var(--on-primary); background:var(--primary); padding:6px 14px; border-radius:var(--radius-full); margin-bottom:26px; text-transform:uppercase; }
+h1 { font-family:var(--font-display); font-size:clamp(28px,3.6vw,45px); font-weight:500; color:var(--on-dark);
+  line-height:1.2; margin-bottom:22px; letter-spacing:-.02em; }
+.meta { font-family:var(--font-body); font-size:14.5px; color:var(--on-dark-mute); margin-bottom:36px;
+  display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+.meta .sep { color:rgba(255,255,255,.28); }
+.meta .badge { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.03em; color:var(--on-dark);
+  padding:4px 11px; border-radius:var(--radius-full); }
+.badge-draft { background:var(--surface-elevated); border:1px solid var(--hairline-dark); color:var(--on-dark-mute); }
+.badge-final { background:var(--primary); color:var(--on-primary); }
+
+/* ---- Headings ---- */
+h2 { font-family:var(--font-display); font-size:27px; font-weight:500; color:var(--ink); margin:80px 0 22px;
+  padding-bottom:16px; border-bottom:1px solid var(--hairline-light); letter-spacing:-.01em; scroll-margin-top:24px; }
+h2 .num { color:var(--primary); font-weight:600; margin-right:10px; }
+h3 { font-family:var(--font-display); font-size:19px; font-weight:600; color:var(--ink); margin:38px 0 14px; letter-spacing:-.005em; }
+h4 { font-family:var(--font-body); font-size:15.5px; font-weight:700; color:var(--charcoal); margin:22px 0 8px; }
+p { margin-bottom:17px; }
+strong { color:var(--ink); font-weight:700; }
+.lead { font-size:18px; color:var(--charcoal); font-weight:400; }
+.section-cap { font-size:14px; color:var(--mute); margin:-8px 0 22px; }
+.hl-primary { color:var(--primary); font-weight:700; }
+.hl-warning { color:var(--accent-warning); font-weight:700; }
+.hl-danger { color:var(--accent-danger); font-weight:700; }
+
+/* ---- Input Briefing (히어로 다크 밴드 내부) ---- */
+.brief-box { margin:8px 0 0; }
+.brief-box .brief-label { font-size:11.5px; font-weight:700; letter-spacing:.1em; color:var(--on-dark-mute); margin-bottom:18px; text-transform:uppercase; }
+.brief-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.brief-item { background:var(--surface-elevated); border-radius:var(--radius-lg); padding:26px 28px; }
+.brief-item .bi-label { font-size:12px; font-weight:700; color:var(--primary-bright); letter-spacing:.04em; margin-bottom:9px; }
+.brief-item .bi-val { font-size:14.5px; color:var(--on-dark); line-height:1.65; font-weight:400; }
+.brief-item.span2 { grid-column:1/-1; }
+.brief-item .goal-tag { display:inline-block; font-size:11.5px; font-weight:700; padding:4px 12px;
+  border-radius:var(--radius-full); background:var(--primary); color:var(--on-primary); margin-right:7px; margin-bottom:6px; }
+
+/* ---- Coverage Map (커버리지 축) ---- */
+.cov-wrap { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 4px; }
+.cov-chip { font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:var(--radius-full);
+  border:1px solid var(--hairline-light); color:var(--faint); background:var(--canvas-light); display:inline-flex; align-items:center; gap:7px; }
+.cov-chip.on { color:var(--ink); }
+.cov-chip .dot { width:8px; height:8px; border-radius:var(--radius-full); background:var(--hairline-light); }
+.cov-chip.on.c-primary { border-color:var(--arch-primary); background:var(--arch-primary-tint); } .cov-chip.on.c-primary .dot { background:var(--arch-primary); }
+.cov-chip.on.c-secondary { border-color:var(--arch-secondary); background:var(--arch-secondary-tint); } .cov-chip.on.c-secondary .dot { background:var(--arch-secondary); }
+.cov-chip.on.c-extreme { border-color:var(--arch-extreme); background:var(--arch-extreme-tint); } .cov-chip.on.c-extreme .dot { background:var(--arch-extreme); }
+.cov-chip.on.c-a11y { border-color:var(--arch-a11y); background:var(--arch-a11y-tint); } .cov-chip.on.c-a11y .dot { background:var(--arch-a11y); }
+.cov-chip.on.c-stake { border-color:var(--arch-stake); background:var(--arch-stake-tint); } .cov-chip.on.c-stake .dot { background:var(--arch-stake); }
+
+/* ---- Persona Cards ---- */
+.persona-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:26px 0; }
+.pcard { border:1px solid var(--hairline-light); border-radius:var(--radius-lg); padding:28px 28px 26px; background:var(--surface-card); }
+.pcard.wide { grid-column:1/-1; }
+.pcard-top { display:flex; align-items:flex-start; gap:14px; margin-bottom:18px; }
+.avatar { flex:0 0 44px; width:44px; height:44px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:18px; font-weight:600; color:#fff; }
+.av-primary { background:var(--arch-primary); } .av-secondary { background:var(--arch-secondary); }
+.av-extreme { background:var(--arch-extreme); } .av-a11y { background:var(--arch-a11y); } .av-stake { background:var(--arch-stake); }
+.avatar.sm { width:32px; height:32px; flex:0 0 32px; border-radius:50%; font-size:13px; }
+.avatar.xs { width:26px; height:26px; flex:0 0 26px; border-radius:50%; font-size:11px; border:2px solid var(--canvas-light); margin-left:-9px; }
+.avatar.xs:first-child { margin-left:0; }
+.pcard-id { flex:1; }
+.pcard-name { font-family:var(--font-display); font-size:17px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.arch-badge { font-size:11px; font-weight:700; padding:3px 10px; border-radius:var(--radius-full); letter-spacing:.02em; }
+.ab-primary { background:var(--arch-primary-tint); color:var(--arch-primary); } .ab-secondary { background:var(--arch-secondary-tint); color:var(--arch-secondary); }
+.ab-extreme { background:var(--arch-extreme-tint); color:var(--arch-extreme); } .ab-a11y { background:var(--arch-a11y-tint); color:var(--arch-a11y); } .ab-stake { background:var(--arch-stake-tint); color:var(--arch-stake); }
+.pcard-sub { font-size:13px; color:var(--stone); margin-top:4px; }
+.pcard-oneline { font-size:14.5px; color:var(--charcoal); line-height:1.6; margin-bottom:16px; }
+.tech-row { display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--stone); margin-bottom:18px; }
+.tech-meter { display:inline-flex; gap:4px; }
+.tech-meter i { width:9px; height:9px; border-radius:var(--radius-full); background:var(--faint); display:inline-block; }
+.tech-meter i.f { background:var(--primary); }
+.pcard-quote { font-size:14.5px; font-style:italic; color:var(--ink); background:var(--surface-soft); border-radius:var(--radius-md);
+  padding:14px 17px; margin-bottom:18px; line-height:1.6; font-weight:400; }
+.np-block { margin-bottom:13px; }
+.np-label { font-size:11px; font-weight:700; letter-spacing:.07em; color:var(--stone); margin-bottom:8px; text-transform:uppercase; }
+.np-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.np-list li { font-size:14px; color:var(--charcoal); line-height:1.55; padding-left:16px; position:relative; }
+.np-list li::before { content:''; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:var(--radius-full); }
+.np-need li::before { background:var(--primary); }
+.np-pain li::before { background:var(--accent-warning); }
+.sev { font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:var(--radius-full); margin-left:6px; vertical-align:1px; }
+.sev-hi { background:var(--accent-danger-tint); color:var(--accent-danger); } .sev-mid { background:var(--accent-warning-tint); color:var(--accent-warning); } .sev-lo { background:var(--surface-soft); color:var(--stone); }
+.jtbd { font-size:13.5px; color:var(--charcoal); background:var(--arch-primary-tint); border-radius:var(--radius-md); padding:12px 15px; line-height:1.6; }
+.jtbd b { color:var(--primary); }
+
+/* ---- User Flow (퍼소나별 플로우) ---- */
+.flow-block { border:1px solid var(--hairline-light); border-radius:var(--radius-lg); padding:24px 26px; margin:16px 0; }
+.flow-head { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.flow-head .avatar { width:34px; height:34px; flex:0 0 34px; border-radius:var(--radius-sm); font-size:14px; }
+.flow-head .fh-name { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--ink); }
+.flow-head .fh-task { font-size:13px; color:var(--stone); }
+.flow-chain { display:flex; flex-wrap:wrap; align-items:stretch; gap:0; }
+.fstep { flex:1 1 0; min-width:120px; border-radius:var(--radius-md); padding:13px 14px; margin-right:26px; position:relative; }
+.fstep:last-child { margin-right:0; }
+.fstep::after { content:'→'; position:absolute; right:-20px; top:50%; transform:translateY(-50%); color:var(--faint); font-size:15px; font-weight:700; }
+.fstep:last-child::after { content:''; }
+.fs-n { font-size:10.5px; font-weight:700; color:var(--stone); margin-bottom:5px; letter-spacing:.03em; }
+.fs-name { font-size:13.5px; font-weight:600; color:var(--ink); line-height:1.4; margin-bottom:5px; }
+.fs-note { font-size:12px; line-height:1.5; }
+.fs-ok { background:var(--arch-primary-tint); } .fs-ok .fs-note { color:var(--primary); }
+.fs-friction { background:var(--accent-warning-tint); } .fs-friction .fs-note { color:var(--accent-warning); }
+.fs-drop { background:var(--accent-danger-tint); } .fs-drop .fs-note { color:var(--accent-danger); }
+.fs-tag { display:inline-block; font-size:10px; font-weight:700; padding:2px 8px; border-radius:var(--radius-full); margin-top:7px; }
+.fs-friction .fs-tag { background:#fff; color:var(--accent-warning); } .fs-drop .fs-tag { background:#fff; color:var(--accent-danger); }
+
+/* ---- Debate: Chat App (실제 메신저 UI) ---- */
+.chat-app { border:1px solid var(--hairline-light); border-radius:var(--radius-lg); overflow:hidden; margin:22px 0; background:var(--canvas-light); }
+.chat-app-header { display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--hairline-light); }
+.chat-app-avatars { display:flex; }
+.chat-app-id { flex:1; }
+.chat-app-title { font-family:var(--font-display); font-size:14.5px; font-weight:600; color:var(--ink); }
+.chat-app-sub { font-size:12px; color:var(--stone); margin-top:2px; }
+.chat-app-live { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--accent-light-blue); }
+.chat-app-live .dot { width:7px; height:7px; border-radius:50%; background:var(--accent-light-blue); }
+.chat-app-body { background:var(--surface-soft); padding:24px 22px; display:flex; flex-direction:column; gap:16px; }
+.chat-app-input { display:flex; align-items:center; gap:10px; padding:14px 18px; border-top:1px solid var(--hairline-light); background:var(--canvas-light); }
+.chat-app-input .fake-field { flex:1; background:var(--surface-soft); border-radius:var(--radius-full); padding:11px 16px; font-size:13.5px; color:var(--faint); }
+.chat-app-input .send-btn { flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:var(--primary); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:13px; }
+
+.chat-topic { display:flex; align-items:center; gap:12px; font-size:11.5px; font-weight:700; color:var(--stone); letter-spacing:.03em; margin:2px 0; }
+.chat-topic::before, .chat-topic::after { content:''; flex:1; height:1px; background:var(--hairline-light); }
+
+.msg-row { display:flex; gap:9px; }
+.msg-row.side-right { justify-content:flex-end; }
+.msg-col { display:inline-flex; flex-direction:column; max-width:72%; align-items:flex-start; }
+.msg-row.side-right .msg-col { align-items:flex-end; }
+.msg-meta { display:flex; align-items:baseline; gap:6px; margin-bottom:5px; padding:0 2px; }
+.msg-meta .cm-name { font-family:var(--font-display); font-size:12.5px; font-weight:600; }
+.msg-meta .msg-role { font-size:11px; color:var(--stone); }
+.msg-meta .msg-time { font-size:10.5px; color:var(--faint); }
+.cm-name.n-primary { color:var(--arch-primary); } .cm-bubble.b-primary { background:var(--arch-primary-tint); --bubble-bg:var(--arch-primary-tint); }
+.cm-name.n-secondary { color:var(--arch-secondary); } .cm-bubble.b-secondary { background:var(--arch-secondary-tint); --bubble-bg:var(--arch-secondary-tint); }
+.cm-name.n-extreme { color:var(--arch-extreme); } .cm-bubble.b-extreme { background:var(--arch-extreme-tint); --bubble-bg:var(--arch-extreme-tint); }
+.cm-name.n-a11y { color:var(--arch-a11y); } .cm-bubble.b-a11y { background:var(--arch-a11y-tint); --bubble-bg:var(--arch-a11y-tint); }
+.cm-name.n-stake { color:var(--arch-stake); } .cm-bubble.b-stake { background:var(--arch-stake-tint); --bubble-bg:var(--arch-stake-tint); }
+.cm-bubble { position:relative; font-size:14.5px; line-height:1.6; padding:12px 16px; border-radius:var(--radius-lg); color:var(--charcoal); font-weight:400; }
+.msg-row.side-left .cm-bubble::before { content:''; position:absolute; left:-6px; bottom:11px; width:0; height:0;
+  border-top:6px solid transparent; border-bottom:6px solid transparent; border-right:7px solid var(--bubble-bg); }
+.msg-row.side-right .cm-bubble::before { content:''; position:absolute; right:-6px; bottom:11px; width:0; height:0;
+  border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:7px solid var(--bubble-bg); }
+
+.chat-facil { background:var(--canvas-dark); border-radius:var(--radius-lg); padding:18px 22px; }
+.chat-facil .cf-label { display:flex; align-items:center; gap:7px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--primary-bright); margin-bottom:10px; }
+.chat-facil .cf-body { font-size:14px; line-height:1.65; color:var(--on-dark-mute); }
+.chat-facil .cf-body strong { color:var(--on-dark); }
+
+.chat-clash { align-self:center; font-size:12px; font-weight:700; color:var(--accent-danger); background:var(--canvas-light);
+  border:1px solid var(--accent-danger-tint); padding:6px 15px; border-radius:var(--radius-full); }
+
+/* ---- Tables (쟁점 매트릭스 / 우선순위 / 솔루션) ---- */
+.tbl-wrap { overflow-x:auto; }
+.dtable { width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:14px; }
+.dtable th { text-align:left; font-size:12px; font-weight:600; color:var(--on-dark); letter-spacing:.02em; background:var(--canvas-dark); padding:13px 16px; white-space:nowrap; font-family:var(--font-body); }
+.dtable td { padding:14px 16px; vertical-align:top; border-bottom:1px solid var(--hairline-light); color:var(--charcoal); line-height:1.6; }
+.dtable tr:nth-child(even) td { background:var(--surface-soft); }
+.dtable td strong { color:var(--ink); }
+.tbl-cap { font-size:13px; color:var(--stone); margin:9px 2px 0; }
+.tag-must { font-size:11px; font-weight:700; padding:2px 9px; border-radius:var(--radius-full); background:var(--accent-danger-tint); color:var(--accent-danger); }
+.tag-should { font-size:11px; font-weight:700; padding:2px 9px; border-radius:var(--radius-full); background:var(--accent-warning-tint); color:var(--accent-warning); }
+.tag-could { font-size:11px; font-weight:700; padding:2px 9px; border-radius:var(--radius-full); background:var(--surface-soft); color:var(--stone); }
+.who { font-size:11px; font-weight:700; padding:2px 9px; border-radius:var(--radius-full); margin:1px 3px 1px 0; display:inline-block; }
+.who-primary { background:var(--arch-primary-tint); color:var(--arch-primary); } .who-secondary { background:var(--arch-secondary-tint); color:var(--arch-secondary); }
+.who-extreme { background:var(--arch-extreme-tint); color:var(--arch-extreme); } .who-a11y { background:var(--arch-a11y-tint); color:var(--arch-a11y); } .who-stake { background:var(--arch-stake-tint); color:var(--arch-stake); }
+
+/* ---- Logic Audit (근거 검증 체크리스트) ---- */
+.audit { list-style:none; display:flex; flex-direction:column; gap:8px; margin:18px 0; }
+.audit li { display:flex; gap:12px; align-items:flex-start; padding:14px 17px; border-radius:var(--radius-md); font-size:14px; line-height:1.55; background:var(--arch-a11y-tint); color:#2E5C13; }
+.audit li.gap { background:var(--accent-warning-tint); color:#9A5400; }
+.audit li .a-icon { flex:0 0 20px; width:20px; height:20px; border-radius:var(--radius-full); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; margin-top:1px; }
+.audit li .a-icon { background:var(--arch-a11y); } .audit li.gap .a-icon { background:var(--accent-warning); }
+.audit li .a-text strong { display:block; color:var(--ink); font-weight:700; margin-bottom:2px; }
+.audit li.gap .a-text strong { color:#9A5400; }
+
+/* ---- Source Citations (출처 · 근거 자료) ---- */
+.source-list { list-style:none; display:flex; flex-direction:column; margin:16px 0 4px; border-top:1px solid var(--hairline-light); }
+.source-item { display:flex; gap:14px; align-items:flex-start; padding:16px 4px; border-bottom:1px solid var(--hairline-light); }
+.src-num { flex:0 0 20px; font-family:var(--font-display); font-size:12.5px; font-weight:600; color:var(--stone); margin-top:2px; }
+.src-body { flex:1; }
+.src-title { display:inline-block; font-size:14.5px; font-weight:600; color:var(--link); text-decoration:none; line-height:1.5; }
+.src-title:hover { text-decoration:underline; }
+.src-title.src-internal { color:var(--ink); cursor:default; }
+.src-title.src-internal:hover { text-decoration:none; }
+.src-meta { font-size:12.5px; color:var(--stone); margin-top:4px; line-height:1.5; }
+.src-ref { font-size:11px; font-weight:700; color:var(--link); margin-left:5px; text-decoration:none; }
+.src-ref:hover { text-decoration:underline; }
+
+/* ---- Callout / Verdict ---- */
+.callout { border-radius:var(--radius-lg); padding:24px 28px; margin:22px 0; background:var(--surface-soft); }
+.callout .co-label { font-size:11.5px; font-weight:700; letter-spacing:.06em; margin-bottom:10px; text-transform:uppercase; }
+.callout p { margin-bottom:0; font-size:14.5px; line-height:1.7; }
+.callout.verdict { background:var(--primary); } .callout.verdict .co-label { color:rgba(255,255,255,.68); } .callout.verdict p { color:#fff; } .callout.verdict p strong { color:#fff; }
+.callout.tradeoff { background:var(--surface-soft); border:1px solid var(--hairline-light); } .callout.tradeoff .co-label { color:var(--accent-warning); } .callout.tradeoff p { color:var(--charcoal); }
+
+/* ---- Insight cards (Key Results) ---- */
+.insight-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:24px 0; }
+.insight { border:1px solid var(--hairline-light); border-radius:var(--radius-lg); padding:26px 26px; background:var(--surface-card); }
+.insight .in-kicker { font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--primary); margin-bottom:9px; text-transform:uppercase; }
+.insight .in-title { font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--ink); line-height:1.45; margin-bottom:9px; }
+.insight .in-body { font-size:14px; color:var(--mute); line-height:1.65; }
+
+/* ---- Design Principles (원칙 리스트) ---- */
+.principle-list { list-style:none; display:flex; flex-direction:column; gap:10px; margin:20px 0; }
+.principle-list li { display:flex; gap:14px; align-items:flex-start; padding:17px 20px; background:var(--surface-soft); border-radius:var(--radius-md); }
+.principle-list .pl-num { flex:0 0 30px; width:30px; height:30px; border-radius:var(--radius-md); background:var(--canvas-dark); color:#fff;
+  font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); }
+.principle-list .pl-body { flex:1; }
+.principle-list .pl-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--ink); }
+.principle-list .pl-desc { font-size:13.5px; color:var(--mute); line-height:1.6; margin-top:3px; }
+
+/* ---- Conclusion Banner (풀블리드 다크 클로징 밴드) ---- */
+.conclusion { background:var(--canvas-dark); width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+  padding:88px 24px; padding-inline:max(24px, calc((100vw - 1160px)/2)); margin-top:56px; text-align:center; }
+.conclusion .cc-label { font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--primary-bright); margin-bottom:20px; text-transform:uppercase; }
+.conclusion .cc-headline { font-family:var(--font-display); font-size:clamp(22px,3vw,34px); font-weight:500; color:var(--on-dark); line-height:1.42; letter-spacing:-.015em; }
+.conclusion .cc-headline .hl { color:var(--primary-bright); }
+.conclusion .cc-sub { font-size:14.5px; color:var(--on-dark-mute); line-height:1.75; margin-top:20px; max-width:720px; margin-left:auto; margin-right:auto; }
+
+/* ---- misc ---- */
+.confirm { font-size:13px; font-weight:600; color:var(--accent-warning); background:var(--accent-warning-tint); border:1px solid rgba(236,126,0,.28);
+  padding:1px 8px; border-radius:var(--radius-sm); }
+.divider { height:1px; background:var(--hairline-light); margin:8px 0; border:0; }
+
+/* ---- responsive ---- */
+@media (max-width:820px){
+  .wrap { padding:44px 18px 80px; }
+  .hero-dark { padding:64px 18px 40px; }
+  h1 { font-size:26px; }
+  .brief-grid, .persona-grid, .insight-grid { grid-template-columns:1fr; }
+  .fstep { flex:1 1 100%; margin-right:0; margin-bottom:22px; }
+  .fstep::after { content:'↓'; right:50%; top:auto; bottom:-19px; transform:translateX(50%); }
+  .fstep:last-child::after { content:''; }
+  .chat-msg { max-width:92%; }
+  .conclusion { padding:56px 18px; } .conclusion .cc-headline { font-size:20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO (풀블리드 다크 밴드) ============ -->
+<div class="hero-dark">
+  <span class="eyebrow">Persona Lab · 퍼소나 회의 리포트</span>
+  <h1>이체 첫 화면의 문제는 '기능 부족'이 아니라<br>사용자마다 다른 진입 목적을 하나의 흐름에 욱여넣은 것이다</h1>
+  <div class="meta">
+    <span>모바일뱅킹 앱 · 이체 플로우 개편</span>
+    <span class="sep">|</span>
+    <span>퍼소나 5인 회의</span>
+    <span class="sep">|</span>
+    <span>2026-08-10</span>
+    <span class="badge badge-final">FINAL</span>
+  </div>
+
+  <div class="brief-box">
+    <div class="brief-label">Input Briefing · 무엇을 분석했나</div>
+    <div class="brief-grid">
+      <div class="brief-item">
+        <div class="bi-label">상황 / 맥락</div>
+        <div class="bi-val">기존 이체 화면 이탈률이 높고, 콜센터 이체 문의가 전체 문의의 22%.<a class="src-ref" href="#src-3">[3]</a> "이체가 어렵다"는 정성 피드백 다수.</div>
+      </div>
+      <div class="brief-item">
+        <div class="bi-label">도메인 / 규제</div>
+        <div class="bi-val">은행 · 여신 / 전자금융거래법(고액이체 추가확인), 금소법, KWCAG 2.2</div>
+      </div>
+      <div class="brief-item span2">
+        <div class="bi-label">개선 목표 (Business Goal)</div>
+        <div class="bi-val">
+          <span class="goal-tag">이체 완료율 ↑</span>
+          <span class="goal-tag">콜센터 이체 문의 ↓</span>
+          <span class="goal-tag">고령·취약 사용자 접근성 확보</span>
+        </div>
+      </div>
+      <div class="brief-item span2">
+        <div class="bi-label">핵심 과업 (Primary Task)</div>
+        <div class="bi-val">홈 → 이체 진입 → 대상 선택 → 금액 입력 → 인증 → 완료. 반복 이체·최초 이체·고액 이체가 한 흐름에 공존.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ 01. 퍼소나 셋 ============ -->
+  <h2><span class="num">01</span>퍼소나 셋 · 누가 이 화면을 쓰는가</h2>
+  <p class="section-cap">커버리지 프레임에 따라 맥락 관련성이 높은 5개 유형을 선정했다. 각 니즈·페인은 상황/피드백에 근거하며, 근거가 없는 항목은 <span class="confirm">[가정]</span>으로 표시했다.</p>
+
+  <div class="cov-wrap">
+    <span class="cov-chip on c-primary"><span class="dot"></span>핵심</span>
+    <span class="cov-chip on c-secondary"><span class="dot"></span>보조</span>
+    <span class="cov-chip on c-extreme"><span class="dot"></span>극단(고령)</span>
+    <span class="cov-chip on c-a11y"><span class="dot"></span>접근성·취약</span>
+    <span class="cov-chip on c-stake"><span class="dot"></span>이해관계자(운영)</span>
+  </div>
+
+  <div class="persona-grid">
+
+    <!-- Persona 1 -->
+    <div class="pcard">
+      <div class="pcard-top">
+        <div class="avatar av-primary">서</div>
+        <div class="pcard-id">
+          <div class="pcard-name">김서연 <span class="arch-badge ab-primary">핵심</span></div>
+          <div class="pcard-sub">34세 · 직장인 · 주 4회 이체 · 반복 송금 위주</div>
+        </div>
+      </div>
+      <div class="pcard-oneline">늘 같은 사람에게 보낸다. 손이 기억하는 속도로 끝내고 싶다.</div>
+      <div class="tech-row">디지털 친숙도 <span class="tech-meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span> 상</div>
+      <div class="pcard-quote">"매번 계좌 다시 고르고 확인 팝업 세 번 누르는 게 제일 짜증나요."</div>
+      <div class="np-block">
+        <div class="np-label">Needs</div>
+        <ul class="np-list np-need">
+          <li>최근/즐겨찾기 대상 2탭 내 재이체</li>
+          <li>금액 입력 후 흐름 끊김 없는 완료</li>
+        </ul>
+      </div>
+      <div class="np-block">
+        <div class="np-label">Pains</div>
+        <ul class="np-list np-pain">
+          <li>반복 이체에도 매번 전체 단계 반복 <span class="sev sev-hi">심각</span></li>
+          <li>확인 모달 과다로 리듬 끊김 <span class="sev sev-mid">중간</span></li>
+        </ul>
+      </div>
+      <div class="jtbd"><b>JTBD</b> 월세·정기 송금처럼 <b>정해진 대상에게 보낼 때</b>, 최소 조작으로 <b>빠르게 끝내고</b> 싶다.</div>
+    </div>
+
+    <!-- Persona 2 -->
+    <div class="pcard">
+      <div class="pcard-top">
+        <div class="avatar av-secondary">민</div>
+        <div class="pcard-id">
+          <div class="pcard-name">이민재 <span class="arch-badge ab-secondary">보조</span></div>
+          <div class="pcard-sub">41세 · 자영업 · 매일 다수 거래처 이체 · 고액 잦음</div>
+        </div>
+      </div>
+      <div class="pcard-oneline">보내는 곳이 매번 다르고 금액이 크다. 틀리면 큰일 난다.</div>
+      <div class="tech-row">디지털 친숙도 <span class="tech-meter"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span> 중상</div>
+      <div class="pcard-quote">"금액이랑 받는 분 계좌, 보내기 직전에 크게 한 번 더 보여줬으면 좋겠어요."</div>
+      <div class="np-block">
+        <div class="np-label">Needs</div>
+        <ul class="np-list np-need">
+          <li>이체 직전 대상·금액 명확한 최종 검토</li>
+          <li>거래처별 이체 이력·메모 관리</li>
+        </ul>
+      </div>
+      <div class="np-block">
+        <div class="np-label">Pains</div>
+        <ul class="np-list np-pain">
+          <li>고액 추가 인증 절차가 매번 위치가 달라 헷갈림 <span class="sev sev-mid">중간</span></li>
+          <li>오입금 불안 — 되돌릴 수 없음 <span class="sev sev-hi">심각</span></li>
+        </ul>
+      </div>
+      <div class="jtbd"><b>JTBD</b> 큰 금액을 <b>새 거래처에 보낼 때</b>, 실수 없이 <b>확실히 확인하고</b> 보내고 싶다.</div>
+    </div>
+
+    <!-- Persona 3 -->
+    <div class="pcard">
+      <div class="pcard-top">
+        <div class="avatar av-extreme">순</div>
+        <div class="pcard-id">
+          <div class="pcard-name">박순자 <span class="arch-badge ab-extreme">극단·고령</span></div>
+          <div class="pcard-sub">68세 · 가끔 이체 · 자녀·손주에게 송금</div>
+        </div>
+      </div>
+      <div class="pcard-oneline">버튼이 많으면 손이 멈춘다. 틀릴까 봐 중간에 그만둔다.</div>
+      <div class="tech-row">디지털 친숙도 <span class="tech-meter"><i class="f"></i><i></i><i></i><i></i><i></i></span> 하</div>
+      <div class="pcard-quote">"뭘 눌러야 다음으로 가는지 모르겠어서 그냥 딸한테 전화해요."</div>
+      <div class="np-block">
+        <div class="np-label">Needs</div>
+        <ul class="np-list np-need">
+          <li>한 화면 한 행동, 큰 글씨·명확한 다음 버튼</li>
+          <li>실수해도 되돌아갈 수 있다는 안심</li>
+        </ul>
+      </div>
+      <div class="np-block">
+        <div class="np-label">Pains</div>
+        <ul class="np-list np-pain">
+          <li>한 화면에 정보·선택지 과다로 다음 행동 못 찾음 <span class="sev sev-hi">심각</span><a class="src-ref" href="#src-1">[1]</a></li>
+          <li>중단 시 처음부터 다시 <span class="sev sev-hi">심각</span></li>
+        </ul>
+      </div>
+      <div class="jtbd"><b>JTBD</b> 자녀에게 <b>가끔 송금할 때</b>, 헤매지 않고 <b>끝까지 혼자 완료</b>하고 싶다.</div>
+    </div>
+
+    <!-- Persona 4 -->
+    <div class="pcard">
+      <div class="pcard-top">
+        <div class="avatar av-a11y">현</div>
+        <div class="pcard-id">
+          <div class="pcard-name">정현우 <span class="arch-badge ab-a11y">접근성·저시력</span></div>
+          <div class="pcard-sub">29세 · 저시력 · 스크린리더·확대 사용</div>
+        </div>
+      </div>
+      <div class="pcard-oneline">화면을 '보는' 게 아니라 '듣고 더듬어' 이동한다.</div>
+      <div class="tech-row">디지털 친숙도 <span class="tech-meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span> 상(보조기술 능숙)</div>
+      <div class="pcard-quote">"확인 팝업이 뜬 걸 스크린리더가 안 읽어주면, 제가 뭘 눌렀는지 알 수가 없어요."</div>
+      <div class="np-block">
+        <div class="np-label">Needs</div>
+        <ul class="np-list np-need">
+          <li>모든 단계·모달의 스크린리더 포커스·읽기 순서</li>
+          <li>오류·상태 변화의 즉시 음성 안내</li>
+        </ul>
+      </div>
+      <div class="np-block">
+        <div class="np-label">Pains</div>
+        <ul class="np-list np-pain">
+          <li>모달·토스트가 포커스를 뺏거나 안 읽힘 <span class="sev sev-hi">심각</span><a class="src-ref" href="#src-2">[2]</a></li>
+          <li>금액 등 핵심 정보가 이미지·색으로만 전달 <span class="sev sev-mid">중간</span></li>
+        </ul>
+      </div>
+      <div class="jtbd"><b>JTBD</b> 보조기술로 <b>이체를 진행할 때</b>, 지금 상태와 다음 행동을 <b>소리로 확실히 파악</b>하고 싶다.</div>
+    </div>
+
+    <!-- Persona 5 (wide) -->
+    <div class="pcard wide">
+      <div class="pcard-top">
+        <div class="avatar av-stake">콜</div>
+        <div class="pcard-id">
+          <div class="pcard-name">콜센터 상담사 (운영자) <span class="arch-badge ab-stake">이해관계자</span></div>
+          <div class="pcard-sub">이체 문의 응대 · 전체 문의의 22%가 이체 관련</div>
+        </div>
+      </div>
+      <div class="pcard-oneline">사용자가 어디서 막혔는지 전화로 되짚어줘야 한다. 화면 단계가 복잡할수록 통화가 길어진다.</div>
+      <div class="pcard-quote">"'지금 어느 화면이세요?'부터 물어봐야 해요. 단계 이름이 화면마다 달라서요."</div>
+      <div class="np-block">
+        <div class="np-label">Needs</div>
+        <ul class="np-list np-need">
+          <li>화면·단계에 일관되고 말로 안내 가능한 이름</li>
+          <li>사용자가 자주 막히는 지점의 자기해결 유도</li>
+        </ul>
+      </div>
+      <div class="np-block">
+        <div class="np-label">Pains</div>
+        <ul class="np-list np-pain">
+          <li>단계 명칭·구조가 제각각이라 유선 안내 난이도 상승 <span class="sev sev-mid">중간</span></li>
+          <li>고령 사용자 중도 이탈이 곧바로 문의 인입으로 <span class="sev sev-hi">심각</span></li>
+        </ul>
+      </div>
+      <div class="jtbd"><b>JTBD</b> 이체 문의를 <b>응대할 때</b>, 사용자 화면을 빠르게 특정해 <b>짧게 해결</b>하고 싶다.</div>
+    </div>
+
+  </div>
+
+  <h3>출처 · 이 퍼소나들의 근거 자료</h3>
+  <p class="section-cap">퍼소나의 니즈·페인·수치를 뒷받침한 자료. 외부 URL이 있으면 실제 링크로, 내부 자료거나 근거가 약하면 그대로 밝힌다 — 없는 링크를 지어내지 않는다. (아래는 예시 URL이며, 실제 산출물에서는 검증된 링크로 교체된다)</p>
+  <ol class="source-list">
+    <li class="source-item" id="src-1">
+      <span class="src-num">1</span>
+      <div class="src-body">
+        <a class="src-title" href="https://example.com/research/mobile-banking-2025" target="_blank" rel="noopener">2025 모바일뱅킹 이용행태 조사 — OO금융연구원</a>
+        <div class="src-meta">example.com · 리서치 리포트 · 반영: 고령층 이체 화면 이탈 경향 (박순자 pain#1)</div>
+      </div>
+    </li>
+    <li class="source-item" id="src-2">
+      <span class="src-num">2</span>
+      <div class="src-body">
+        <a class="src-title" href="https://example.com/standards/kwcag-2-2" target="_blank" rel="noopener">KWCAG 2.2 — 오류 예방 기준 (금융 거래 화면)</a>
+        <div class="src-meta">example.com · 공식 지침 · 반영: 접근성 통과 기준 (정현우 pain#1)</div>
+      </div>
+    </li>
+    <li class="source-item" id="src-3">
+      <span class="src-num">3</span>
+      <div class="src-body">
+        <span class="src-title src-internal">콜센터 이체 문의 비중 22% — 사내 CS 분류 리포트 (2026-07)</span>
+        <div class="src-meta">내부 자료 · 공개 링크 없음 · 반영: Input Briefing 상황/맥락</div>
+      </div>
+    </li>
+  </ol>
+
+  <!-- ============ 02. 퍼소나별 유저 플로우 ============ -->
+  <h2><span class="num">02</span>퍼소나별 유저 플로우 · 각자 어디서 막히는가</h2>
+  <p class="section-cap">동일한 이체 과업을 퍼소나별로 밟았을 때의 흐름과 마찰 지점. <span class="hl-primary">파랑=순조</span> · <span class="hl-warning">주황=마찰</span> · <span class="hl-danger">빨강=이탈 위험</span>.</p>
+
+  <div class="flow-block">
+    <div class="flow-head"><div class="avatar av-primary">서</div><div><div class="fh-name">김서연 · 반복 송금</div><div class="fh-task">월세 자동 이체 대상에게 재이체</div></div></div>
+    <div class="flow-chain">
+      <div class="fstep fs-ok"><div class="fs-n">STEP 1</div><div class="fs-name">홈 → 이체</div><div class="fs-note">진입은 명확</div></div>
+      <div class="fstep fs-friction"><div class="fs-n">STEP 2</div><div class="fs-name">대상 선택</div><div class="fs-note">최근 대상이 상단에 없어 검색</div><span class="fs-tag">마찰</span></div>
+      <div class="fstep fs-ok"><div class="fs-n">STEP 3</div><div class="fs-name">금액 입력</div><div class="fs-note">직전 금액 기억 없음</div></div>
+      <div class="fstep fs-friction"><div class="fs-n">STEP 4</div><div class="fs-name">확인 모달 ×3</div><div class="fs-note">반복 이체에도 전체 확인</div><span class="fs-tag">마찰</span></div>
+      <div class="fstep fs-ok"><div class="fs-n">STEP 5</div><div class="fs-name">완료</div><div class="fs-note">완료는 명확</div></div>
+    </div>
+  </div>
+
+  <div class="flow-block">
+    <div class="flow-head"><div class="avatar av-secondary">민</div><div><div class="fh-name">이민재 · 고액 신규 이체</div><div class="fh-task">새 거래처에 500만원 송금</div></div></div>
+    <div class="flow-chain">
+      <div class="fstep fs-ok"><div class="fs-n">STEP 1</div><div class="fs-name">홈 → 이체</div><div class="fs-note">문제 없음</div></div>
+      <div class="fstep fs-ok"><div class="fs-n">STEP 2</div><div class="fs-name">계좌 직접 입력</div><div class="fs-note">신규라 수기 입력</div></div>
+      <div class="fstep fs-drop"><div class="fs-n">STEP 3</div><div class="fs-name">고액 추가 인증</div><div class="fs-note">인증 위치·순서가 예측 밖 → 중단 위험</div><span class="fs-tag">이탈 위험</span></div>
+      <div class="fstep fs-friction"><div class="fs-n">STEP 4</div><div class="fs-name">최종 확인</div><div class="fs-note">받는분·금액이 작게 표기</div><span class="fs-tag">마찰</span></div>
+      <div class="fstep fs-ok"><div class="fs-n">STEP 5</div><div class="fs-name">완료</div><div class="fs-note">이력 저장</div></div>
+    </div>
+  </div>
+
+  <div class="flow-block">
+    <div class="flow-head"><div class="avatar av-extreme">순</div><div><div class="fh-name">박순자 · 가끔 송금</div><div class="fh-task">딸에게 용돈 이체</div></div></div>
+    <div class="flow-chain">
+      <div class="fstep fs-friction"><div class="fs-n">STEP 1</div><div class="fs-name">홈 → 이체</div><div class="fs-note">'이체' 버튼 찾기 어려움</div><span class="fs-tag">마찰</span></div>
+      <div class="fstep fs-drop"><div class="fs-n">STEP 2</div><div class="fs-name">대상 선택</div><div class="fs-note">선택지·정보 과다 → 다음 못 찾음</div><span class="fs-tag">이탈 위험</span></div>
+      <div class="fstep fs-drop"><div class="fs-n">STEP 3</div><div class="fs-name">금액 입력</div><div class="fs-note">오타 시 되돌리기 불안 → 중단, 전화</div><span class="fs-tag">이탈 위험</span></div>
+      <div class="fstep fs-ok"><div class="fs-n">STEP 4</div><div class="fs-name">인증</div><div class="fs-note">간편인증은 익숙</div></div>
+      <div class="fstep fs-ok"><div class="fs-n">STEP 5</div><div class="fs-name">완료</div><div class="fs-note">—</div></div>
+    </div>
+  </div>
+
+  <div class="flow-block">
+    <div class="flow-head"><div class="avatar av-a11y">현</div><div><div class="fh-name">정현우 · 스크린리더 이체</div><div class="fh-task">지인에게 송금</div></div></div>
+    <div class="flow-chain">
+      <div class="fstep fs-ok"><div class="fs-n">STEP 1</div><div class="fs-name">홈 → 이체</div><div class="fs-note">레이블 읽힘</div></div>
+      <div class="fstep fs-ok"><div class="fs-n">STEP 2</div><div class="fs-name">대상 선택</div><div class="fs-note">목록 탐색 가능</div></div>
+      <div class="fstep fs-friction"><div class="fs-n">STEP 3</div><div class="fs-name">금액 입력</div><div class="fs-note">단위·통화가 색으로만 구분</div><span class="fs-tag">마찰</span></div>
+      <div class="fstep fs-drop"><div class="fs-n">STEP 4</div><div class="fs-name">확인 모달</div><div class="fs-note">모달 등장을 스크린리더가 안 읽음 → 갇힘</div><span class="fs-tag">이탈 위험</span></div>
+      <div class="fstep fs-friction"><div class="fs-n">STEP 5</div><div class="fs-name">완료</div><div class="fs-note">성공 토스트 미읽힘</div><span class="fs-tag">마찰</span></div>
+    </div>
+  </div>
+
+  <div class="callout tradeoff">
+    <div class="co-label">⚑ 교차 패턴</div>
+    <p><strong>STEP 3~4(금액·확인 구간)에서 4개 퍼소나 중 4명 모두 마찰 또는 이탈 위험을 겪는다.</strong> 원인은 서로 다르다 — 서연은 '과잉 확인', 민재는 '인증 예측 불가', 순자는 '되돌리기 불안', 현우는 '모달 미읽힘'. 즉 <strong>확인/인증 구간이 단일 설계로 모든 유형을 동시에 실패시키고 있다.</strong></p>
+  </div>
+
+  <!-- ============ 03. 퍼소나 회의 ============ -->
+  <h2><span class="num">03</span>퍼소나 회의 · 니즈가 충돌하는 지점을 판정한다</h2>
+  <p class="section-cap">각 퍼소나의 주장을 맞붙여 갈등을 드러내고(대화), 쟁점별로 근거와 판정을 정리하고(매트릭스), 각 주장이 실제 페인/니즈에 연결되는지 검증한다(논리 감사).</p>
+
+  <h3>3-1. 대화 하이라이트</h3>
+  <div class="chat-app">
+    <div class="chat-app-header">
+      <div class="chat-app-avatars">
+        <span class="avatar av-primary xs">서</span>
+        <span class="avatar av-secondary xs">민</span>
+        <span class="avatar av-extreme xs">순</span>
+        <span class="avatar av-a11y xs">현</span>
+        <span class="avatar av-stake xs">콜</span>
+      </div>
+      <div class="chat-app-id">
+        <div class="chat-app-title">퍼소나 회의 · 이체 첫 화면 쟁점</div>
+        <div class="chat-app-sub">참여자 5명 · 진행자 1명</div>
+      </div>
+      <div class="chat-app-live"><span class="dot"></span>LIVE</div>
+    </div>
+
+    <div class="chat-app-body">
+      <div class="chat-topic">쟁점 A · 확인 모달을 줄일 것인가, 강화할 것인가</div>
+
+      <div class="msg-row side-left">
+        <span class="avatar av-primary sm">서</span>
+        <div class="msg-col">
+          <div class="msg-meta"><span class="cm-name n-primary">김서연</span><span class="msg-role">핵심</span><span class="msg-time">오후 2:14</span></div>
+          <div class="cm-bubble b-primary">반복 이체엔 확인을 줄여줘요. 세 번씩 누르는 건 낭비예요. (pain #1)</div>
+        </div>
+      </div>
+      <div class="msg-row side-right">
+        <div class="msg-col">
+          <div class="msg-meta"><span class="cm-name n-secondary">이민재</span><span class="msg-role">보조</span><span class="msg-time">오후 2:14</span></div>
+          <div class="cm-bubble b-secondary">난 반대예요. 고액 신규 이체는 오히려 크게 한 번 더 확인해야 안심돼요. (pain #2)</div>
+        </div>
+        <span class="avatar av-secondary sm">민</span>
+      </div>
+      <div class="chat-clash">↯ 충돌: 속도(서연) vs 안전(민재)</div>
+      <div class="msg-row side-left">
+        <span class="avatar av-extreme sm">순</span>
+        <div class="msg-col">
+          <div class="msg-meta"><span class="cm-name n-extreme">박순자</span><span class="msg-role">고령</span><span class="msg-time">오후 2:15</span></div>
+          <div class="cm-bubble b-extreme">난 확인이 있고 없고보다, <strong>되돌릴 수 있는지</strong>가 제일 무서워요.</div>
+        </div>
+      </div>
+      <div class="chat-facil">
+        <div class="cf-label">◆ 퍼실리테이터 노트</div>
+        <div class="cf-body">세 사람이 원하는 건 '확인 횟수'가 아니라 <strong>맥락에 맞는 확인의 세기</strong>다. 반복=약하게, 고액·신규=강하게, 모두에게 되돌리기 안전망. 횟수 논쟁은 프레임이 틀렸다.</div>
+      </div>
+
+      <div class="chat-topic">쟁점 B · 첫 화면을 무엇 기준으로 구성할 것인가</div>
+      <div class="msg-row side-left">
+        <span class="avatar av-primary sm">서</span>
+        <div class="msg-col">
+          <div class="msg-meta"><span class="cm-name n-primary">김서연</span><span class="msg-role">핵심</span><span class="msg-time">오후 2:17</span></div>
+          <div class="cm-bubble b-primary">최근·즐겨찾기 대상을 맨 위에요. 90%가 늘 같은 사람이니까. (need #1)</div>
+        </div>
+      </div>
+      <div class="msg-row side-right">
+        <div class="msg-col">
+          <div class="msg-meta"><span class="cm-name n-extreme">박순자</span><span class="msg-role">고령</span><span class="msg-time">오후 2:18</span></div>
+          <div class="cm-bubble b-extreme">난 목록이 길면 못 골라요. 한 번에 하나씩 물어봐 주세요. (pain #1)</div>
+        </div>
+        <span class="avatar av-extreme sm">순</span>
+      </div>
+      <div class="chat-clash">↯ 충돌: 밀도(서연) vs 단순성(순자)</div>
+      <div class="msg-row side-left">
+        <span class="avatar av-stake sm">콜</span>
+        <div class="msg-col">
+          <div class="msg-meta"><span class="cm-name n-stake">상담사</span><span class="msg-role">운영</span><span class="msg-time">오후 2:19</span></div>
+          <div class="cm-bubble b-stake">전화로 안내하려면 화면 단계에 <strong>부를 수 있는 이름</strong>이 있어야 해요.</div>
+        </div>
+      </div>
+      <div class="chat-facil">
+        <div class="cf-label">◆ 퍼실리테이터 노트</div>
+        <div class="cf-body">밀도와 단순성은 <strong>기본 노출 vs 점진적 확장</strong>으로 양립한다. 기본은 '최근 1인 + 다음' 최소형, 원하면 전체 목록 확장. 단계 명칭은 고정한다.</div>
+      </div>
+
+      <div class="chat-topic">쟁점 C · 확인은 시각으로 충분한가</div>
+      <div class="msg-row side-left">
+        <span class="avatar av-a11y sm">현</span>
+        <div class="msg-col">
+          <div class="msg-meta"><span class="cm-name n-a11y">정현우</span><span class="msg-role">접근성</span><span class="msg-time">오후 2:21</span></div>
+          <div class="cm-bubble b-a11y">모달이 떠도 스크린리더가 안 읽으면 저에겐 없는 화면이에요. 색·이미지로만 된 확인은 무의미해요. (pain #1)</div>
+        </div>
+      </div>
+      <div class="chat-facil">
+        <div class="cf-label">◆ 퍼실리테이터 노트</div>
+        <div class="cf-body">이건 취향 충돌이 아니라 <strong>전제 조건</strong>이다. 포커스 이동·음성 안내·텍스트 대안은 협상 대상이 아니라 모든 안의 통과 기준(KWCAG 2.2)으로 못 박는다.</div>
+      </div>
+    </div>
+
+    <div class="chat-app-input">
+      <span class="fake-field">메시지를 입력하세요...</span>
+      <span class="send-btn">➤</span>
+    </div>
+  </div>
+
+  <h3>3-2. 쟁점 매트릭스</h3>
+  <div class="tbl-wrap">
+    <table class="dtable">
+      <thead><tr><th>쟁점</th><th>찬성 · 근거</th><th>반대 · 근거</th><th>판정 &amp; 근거</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>A. 확인 강도</strong></td>
+          <td><span class="who who-primary">서연</span> 확인 축소<br><span style="color:var(--stone);font-size:13px;">pain#1 과잉 확인</span></td>
+          <td><span class="who who-secondary">민재</span> 확인 강화<br><span style="color:var(--stone);font-size:13px;">pain#2 오입금 불안</span></td>
+          <td><strong>맥락 적응형 확인</strong> — 반복=간소, 고액·신규=강화. 프레임을 '횟수'→'세기'로 전환. <span class="who who-extreme">순자</span> 되돌리기 안전망 공통 적용</td>
+        </tr>
+        <tr>
+          <td><strong>B. 첫 화면 밀도</strong></td>
+          <td><span class="who who-primary">서연</span> 최근·즐겨찾기 상단<br><span style="color:var(--stone);font-size:13px;">need#1 2탭 재이체</span></td>
+          <td><span class="who who-extreme">순자</span> 한 화면 한 행동<br><span style="color:var(--stone);font-size:13px;">pain#1 선택지 과다</span></td>
+          <td><strong>기본 최소 + 점진 확장</strong> — 기본 '최근 1인+다음', 확장 시 전체 목록. 단계 명칭 고정(<span class="who who-stake">상담사</span> need#1)</td>
+        </tr>
+        <tr>
+          <td><strong>C. 확인 전달 방식</strong></td>
+          <td colspan="2"><span class="who who-a11y">현우</span> 시각만으로는 불가 — 포커스·음성·텍스트 대안 필요 <span style="color:var(--stone);font-size:13px;">pain#1 모달 미읽힘</span></td>
+          <td><strong>통과 기준으로 승격</strong> — 협상 대상 아님. 모든 안이 KWCAG 2.2 충족해야 채택</td>
+        </tr>
+        <tr>
+          <td><strong>D. 인증 위치</strong></td>
+          <td><span class="who who-secondary">민재</span> 예측 가능한 고정 위치<br><span style="color:var(--stone);font-size:13px;">pain#1 인증 위치 혼란</span></td>
+          <td><span style="color:var(--stone);">— (반대 없음)</span></td>
+          <td><strong>인증 단계 위치·표기 표준화</strong> — 이견 없어 즉시 확정</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-cap">근거 표기 규칙: 각 입장은 해당 퍼소나의 pain/need 번호에 연결. 연결이 없으면 논리 감사에서 '근거 부족'으로 표시.</p>
+
+  <h3>3-3. 논리 감사 · 주장이 실제 페인에 닿아 있는가</h3>
+  <ul class="audit">
+    <li><span class="a-icon">✓</span><div class="a-text"><strong>쟁점 A·B·C·D 모두 페인/니즈에 연결됨</strong>4개 쟁점 전부 특정 퍼소나의 명시된 pain/need에서 출발 — 근거 확보.</div></li>
+    <li><span class="a-icon">✓</span><div class="a-text"><strong>'모두 만족' 결론을 피함</strong>A·B는 trade-off를 프레임 전환(횟수→세기, 밀도→점진노출)으로 해소 — 한쪽을 포기하지 않되 충돌을 봉합하지도 않음.</div></li>
+    <li class="gap"><span class="a-icon">!</span><div class="a-text"><strong>근거 부족: 서연의 '90%가 같은 대상' 수치</strong>정성 인상에 기반 — 로그 데이터로 검증 필요. <span class="confirm">[확인 필요: 반복 이체 비율 실측]</span></div></li>
+    <li class="gap"><span class="a-icon">!</span><div class="a-text"><strong>미검증 가정: 콜센터 문의 22% 중 이탈 기인 비율</strong>고령 이탈→문의 인과는 <span class="confirm">[가정]</span>. 문의 사유 분류 데이터로 확인 권장.</div></li>
+  </ul>
+
+  <div class="callout verdict">
+    <div class="co-label">⚑ 퍼실리테이터 최종 판정</div>
+    <p>이체 화면의 핵심 문제는 <strong>기능의 많고 적음이 아니라, 서로 다른 진입 목적(반복·고액·최초·보조기술)을 단일 확인/인증 흐름에 묶어둔 것</strong>이다. 해법의 축은 하나 — <strong>맥락에 따라 흐름의 세기를 바꾸는 적응형 이체</strong>. 접근성은 선택이 아닌 전 안의 통과 기준으로 고정한다.</p>
+  </div>
+
+  <!-- ============ 04. Key Results ============ -->
+  <h2><span class="num">04</span>Key Results · 회의가 확정한 것</h2>
+  <div class="insight-grid">
+    <div class="insight">
+      <div class="in-kicker">Key Insight 1</div>
+      <div class="in-title">문제는 '기능 부족'이 아니라 '맥락 무시'다</div>
+      <div class="in-body">반복·고액·최초·보조기술 사용자가 같은 확인/인증 흐름을 강제로 통과한다. 하나의 흐름이 네 유형을 동시에 실패시킨다.</div>
+    </div>
+    <div class="insight">
+      <div class="in-kicker">Key Insight 2</div>
+      <div class="in-title">'확인 횟수' 논쟁은 프레임이 틀렸다</div>
+      <div class="in-body">줄이자(서연) vs 늘리자(민재)의 답은 '세기의 맥락 적응'. 반복은 간소, 고액·신규는 강화, 되돌리기는 공통.</div>
+    </div>
+    <div class="insight">
+      <div class="in-kicker">Key Insight 3</div>
+      <div class="in-title">밀도와 단순성은 '점진적 노출'로 양립한다</div>
+      <div class="in-body">기본은 최소형(최근 1인+다음), 원하는 사람만 전체 목록으로 확장. 파워유저와 고령 사용자를 한 화면에서 동시 수용.</div>
+    </div>
+    <div class="insight">
+      <div class="in-kicker">Key Insight 4</div>
+      <div class="in-title">접근성은 옵션이 아니라 채택의 전제다</div>
+      <div class="in-body">포커스 이동·음성 안내·텍스트 대안 미충족 안은 후보에서 제외. KWCAG 2.2를 게이트로 사용.</div>
+    </div>
+  </div>
+
+  <h3>우선순위 문제 정의</h3>
+  <div class="tbl-wrap">
+    <table class="dtable">
+      <thead><tr><th>우선순위</th><th>문제</th><th>영향 퍼소나</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag-must">MUST</span></td><td><strong>확인/인증 구간이 맥락과 무관하게 단일 설계</strong></td><td><span class="who who-primary">서연</span><span class="who who-secondary">민재</span><span class="who who-extreme">순자</span></td><td>STEP 3~4에서 전 퍼소나 마찰·이탈</td></tr>
+        <tr><td><span class="tag-must">MUST</span></td><td><strong>모달·상태 변화가 스크린리더에 전달되지 않음</strong></td><td><span class="who who-a11y">현우</span></td><td>KWCAG 2.2 위반 · 이탈 위험</td></tr>
+        <tr><td><span class="tag-should">SHOULD</span></td><td><strong>첫 화면 정보 밀도가 고령 사용자에 과함</strong></td><td><span class="who who-extreme">순자</span><span class="who who-stake">상담사</span></td><td>선택 불가 → 중단 → 문의 인입</td></tr>
+        <tr><td><span class="tag-should">SHOULD</span></td><td><strong>단계 명칭 불일치로 유선 안내 난이도 상승</strong></td><td><span class="who who-stake">상담사</span></td><td>문의 통화 시간 증가</td></tr>
+        <tr><td><span class="tag-could">COULD</span></td><td><strong>거래처별 이체 이력·메모 부재</strong></td><td><span class="who who-secondary">민재</span></td><td>need이나 비차단 요소</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ 05. 개선 솔루션 ============ -->
+  <h2><span class="num">05</span>개선 솔루션 · 문제를 무엇으로 푸는가</h2>
+  <div class="tbl-wrap">
+    <table class="dtable">
+      <thead><tr><th>문제</th><th>솔루션</th><th>해소 퍼소나</th><th>기대 효과</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>단일 확인/인증 흐름</strong></td>
+          <td><strong>맥락 적응형 이체</strong> — 반복 대상·소액은 확인 간소화(1스텝), 고액·신규는 최종 검토 카드 + 인증 강화. 모든 이체에 <em>취소 가능 유예/되돌리기 안내</em>.</td>
+          <td><span class="who who-primary">서연</span><span class="who who-secondary">민재</span><span class="who who-extreme">순자</span></td>
+          <td>완료율↑ · 오입금 불안↓</td>
+        </tr>
+        <tr>
+          <td><strong>모달 접근성 결손</strong></td>
+          <td><strong>접근성 게이트 표준</strong> — 모달 등장 시 포커스 이동, role/aria-live로 상태 즉시 음성 안내, 금액·통화 텍스트 대안 명시. QA 체크리스트화.</td>
+          <td><span class="who who-a11y">현우</span></td>
+          <td>KWCAG 2.2 충족 · 이탈 제거</td>
+        </tr>
+        <tr>
+          <td><strong>첫 화면 과밀</strong></td>
+          <td><strong>점진적 노출 홈</strong> — 기본은 '최근 1인 + 큰 다음 버튼', '전체 대상 보기'로 확장. 큰 글씨·한 화면 한 행동을 기본 모드로.</td>
+          <td><span class="who who-extreme">순자</span><span class="who who-primary">서연</span></td>
+          <td>고령 자기완결률↑</td>
+        </tr>
+        <tr>
+          <td><strong>단계 명칭 불일치</strong></td>
+          <td><strong>이체 단계 네이밍 표준</strong> — 대상선택·금액입력·확인·인증·완료 명칭 고정, 화면 상단 단계 표시. 상담 스크립트와 일치.</td>
+          <td><span class="who who-stake">상담사</span></td>
+          <td>문의 통화 시간↓</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>이 개편이 지켜야 할 설계 원칙</h3>
+  <ul class="principle-list">
+    <li><span class="pl-num">1</span><div class="pl-body"><div class="pl-title">흐름의 세기는 맥락이 정한다</div><div class="pl-desc">반복·소액은 마찰 최소, 고액·신규는 확인 강화. 모든 사용자에게 같은 관문을 강요하지 않는다.</div></div></li>
+    <li><span class="pl-num">2</span><div class="pl-body"><div class="pl-title">기본은 최소, 확장은 선택</div><div class="pl-desc">첫 화면은 가장 단순한 형태를 기본값으로. 밀도는 원하는 사용자가 스스로 꺼내게 한다.</div></div></li>
+    <li><span class="pl-num">3</span><div class="pl-body"><div class="pl-title">되돌릴 수 있다는 안심을 설계한다</div><div class="pl-desc">확인을 줄이는 대신, 취소 유예·되돌리기 안내로 실수의 비용을 낮춘다.</div></div></li>
+    <li><span class="pl-num">4</span><div class="pl-body"><div class="pl-title">접근성은 통과 기준이지 기능이 아니다</div><div class="pl-desc">포커스·음성·텍스트 대안을 충족하지 못한 안은 채택하지 않는다.</div></div></li>
+  </ul>
+
+  <h3>성공 지표 제안</h3>
+  <div class="tbl-wrap">
+    <table class="dtable">
+      <thead><tr><th>지표</th><th>현재</th><th>목표</th><th>측정 방식</th></tr></thead>
+      <tbody>
+        <tr><td><strong>이체 완료율</strong></td><td><span class="confirm">[확인 필요: 기준값]</span></td><td>+8%p</td><td>진입 대비 완료 퍼널</td></tr>
+        <tr><td><strong>콜센터 이체 문의 비중</strong></td><td>22%</td><td>15% 이하</td><td>문의 사유 분류 로그</td></tr>
+        <tr><td><strong>고령 사용자 자기완결률</strong></td><td><span class="confirm">[확인 필요]</span></td><td>+15%p</td><td>연령 코호트 완료율</td></tr>
+        <tr><td><strong>접근성 자동·수동 검사 통과</strong></td><td>부분</td><td>KWCAG 2.2 AA 100%</td><td>스크린리더 시나리오 QA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ 결론 배너 (풀블리드 다크 클로징 밴드) ============ -->
+  <div class="conclusion">
+    <div class="cc-label">Conclusion</div>
+    <div class="cc-headline">이체를 다시 만들지 말고,<br><span class="hl">사용자의 진입 목적에 따라 흐름의 세기를 바꿔라.</span></div>
+    <div class="cc-sub">기능을 더하는 개편이 아니라, 하나의 흐름을 맥락별로 분기시키는 개편이다. 5인의 니즈 충돌은 '적응형 확인 · 점진적 노출 · 되돌리기 안심 · 접근성 게이트' 네 원칙으로 수렴했다.</div>
+  </div>
+
+</div>
+</body>
+</html>
