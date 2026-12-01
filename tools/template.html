@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>UPLEAT 스킬 모음</title>
 <meta name="description" content="유플리트 Claude Code에 설치된 스킬 {{TOTAL}}개를 한 표로 정리했습니다. 직접 만든 스킬은 zip으로 받을 수 있습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23101010%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2215%22 fill=%22white%22 text-anchor=%22middle%22%3EU%3C/text%3E%3C/svg%3E">
@@ -126,6 +127,7 @@ table.sk{width:100%;border-collapse:collapse;table-layout:fixed}
 .how code{font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--raise);border-radius:8px;padding:6px 10px;line-height:1.7}
 .how.note{color:var(--sub2)}
 .how.pack{margin-top:8px}
+.page-head .lead b.warn{font-weight:600;color:var(--ink-strong)}
 .how.pack a.dl{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:4px 12px 4px 10px}
 .how.pack a.dl svg{width:12px;height:12px}
 .how.pack a.dl:hover{background:var(--accent-hover)}
@@ -193,7 +195,7 @@ footer code{font-family:var(--mono)}
   <section class="page-head">
     <h1>Skills</h1>
     <div class="lead">
-      <p>유플리트 Claude Code에 설치된 스킬 {{TOTAL}}개를 한 표로 정리했어요. 그룹 안에서는 최근에 쓴 순서로 놓았습니다.<br>파란 zip 버튼은 누구나 바로 받을 수 있어요(직접 만든 스킬과 MIT·Apache 스킬). 자물쇠가 붙은 테두리 버튼은 비공개 저장소 파일이라, 초대받은 팀원이 GitHub에 로그인한 상태에서만 받아져요.</p>
+      <p>유플리트 Claude Code에 설치된 스킬 {{TOTAL}}개를 한 표로 정리했어요. 그룹 안에서는 최근에 쓴 순서로 놓았습니다.<br>zip 버튼을 누르면 바로 받아져요. <b class="warn">팀 내부 공유용 페이지라 링크를 외부에 전하지 말아 주세요.</b></p>
       <div class="btns">
         <a class="btn solid" href="skills/upleat-skills-all.zip" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
@@ -227,7 +229,7 @@ footer code{font-family:var(--mono)}
 {{TBODIES}}
     </table>
     <p class="empty" id="empty">찾는 스킬이 없어요.</p>
-    <p class="note-src">마지막 사용과 횟수는 이 컴퓨터의 Claude Code 세션 기록(2026.10.30~)과 슬래시 명령 입력 기록(2026.06~)으로 셌어요. 데스크톱 앱·웹에서 쓴 기록은 빠져 있고, 파란 점은 11월 이후에 쓴 스킬이에요. 재배포가 허용된 외부 스킬은 라이선스 파일과 함께 이 저장소에 올렸고, 라이선스 표시가 없는 스킬은 팀 내부용 비공개 저장소(upleat-skills-internal)에 따로 두었어요. 자물쇠 버튼이 안 받아지면 GitHub 로그인과 저장소 초대 여부를 확인하세요.</p>
+    <p class="note-src">마지막 사용과 횟수는 이 컴퓨터의 Claude Code 세션 기록(2026.10.30~)과 슬래시 명령 입력 기록(2026.06~)으로 셌어요. 데스크톱 앱·웹에서 쓴 기록은 빠져 있고, 파란 점은 11월 이후에 쓴 스킬이에요. 외부 스킬 중 MIT·Apache 스킬은 라이선스 파일을 함께 넣었고, 라이선스 표시가 없는 스킬은 팀 내부 공유용으로만 올렸어요. Anthropic 전용 3개는 claude.ai 계정에서 켜면 됩니다.</p>
   </section>
 
   <section class="inst" id="install">
